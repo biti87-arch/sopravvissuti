@@ -141,15 +141,18 @@
 
   // ---------------------------------------------------------------- iniziativa (cap. 8 §3)
   // Ordine: Strategia + 1d10; pari: Strategia, poi Percezione, poi un dado (spareggio).
-  function tiraIniziativa(lista, rnd) {
+  // perGruppo: le creature con lo stesso "gruppo" (es. tutti gli zombi comuni) tirano un solo d10 e restano vicine nell'ordine
+  function tiraIniziativa(lista, rnd, perGruppo) {
+    var tiri = {};
     return lista.map(function (x) {
-      var dado = x.dadoFisso ? x.dado : d(10, rnd);
-      return Object.assign({}, x, { dado: dado, punteggio: (x.strategia || 0) + dado, spareggio: rnd() });
+      var k = perGruppo && x.gruppo ? x.gruppo : null, t = k && tiri[k];
+      if (!t) { t = { dado: x.dadoFisso ? x.dado : d(10, rnd), sp: rnd() }; if (k) tiri[k] = t; }
+      return Object.assign({}, x, { dado: t.dado, punteggio: (x.strategia || 0) + t.dado, spareggio: t.sp });
     });
   }
   function ordinaIniziativa(lista) {
     return lista.slice().sort(function (a, b) {
-      return (b.punteggio - a.punteggio) || ((b.strategia || 0) - (a.strategia || 0)) || ((b.per || 0) - (a.per || 0)) || ((b.spareggio || 0) - (a.spareggio || 0));
+      return (b.punteggio - a.punteggio) || ((b.strategia || 0) - (a.strategia || 0)) || ((b.per || 0) - (a.per || 0)) || ((b.spareggio || 0) - (a.spareggio || 0)) || ((a.n || 0) - (b.n || 0));
     });
   }
 

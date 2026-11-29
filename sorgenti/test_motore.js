@@ -50,6 +50,9 @@ var ord = M.ordinaIniziativa([{ nome: 'a', punteggio: 30, strategia: 25, per: 10
 eq(ord.map(function (x) { return x.nome; }), ['c', 'b', 'a'], 'spareggi');
 eq(M.zonaDaD10(prof('Zombi comune').zone, 10), 6, 'd10 0 = testa'); eq(M.zonaDaD10(prof('Cane medio').zone, 2), 0, 'zampe ant.');
 
+var g = M.tiraIniziativa([{ nome: 'z1', strategia: 24, gruppo: 'z', n: 1 }, { nome: 'p', strategia: 24 }, { nome: 'z2', strategia: 24, gruppo: 'z', n: 2 }, { nome: 'z3', strategia: 24, gruppo: 'z', n: 3 }], seq([0.1, 0.5, 0.9, 0.3]), true);
+eq([g[0].dado, g[2].dado, g[3].dado, g[1].dado], [2, 2, 2, 10], 'un tiro per gruppo');
+var og = M.ordinaIniziativa(g).map(function (x) { return x.nome; }); eq(og, ['p', 'z1', 'z2', 'z3'], 'gruppo unito e in ordine');
 // ricerca
 var ris = M.cercaRegole(D.regole, 'azione scatenante');
 eq(ris.length > 0 && ris[0].capitolo, 'c8', 'ricerca azione scatenante');

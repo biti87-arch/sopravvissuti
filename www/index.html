@@ -370,15 +370,18 @@ dialog::backdrop{background:rgba(0,0,0,.5)}
 
   // ---------------------------------------------------------------- iniziativa (cap. 8 §3)
   // Ordine: Strategia + 1d10; pari: Strategia, poi Percezione, poi un dado (spareggio).
-  function tiraIniziativa(lista, rnd) {
+  // perGruppo: le creature con lo stesso "gruppo" (es. tutti gli zombi comuni) tirano un solo d10 e restano vicine nell'ordine
+  function tiraIniziativa(lista, rnd, perGruppo) {
+    var tiri = {};
     return lista.map(function (x) {
-      var dado = x.dadoFisso ? x.dado : d(10, rnd);
-      return Object.assign({}, x, { dado: dado, punteggio: (x.strategia || 0) + dado, spareggio: rnd() });
+      var k = perGruppo && x.gruppo ? x.gruppo : null, t = k && tiri[k];
+      if (!t) { t = { dado: x.dadoFisso ? x.dado : d(10, rnd), sp: rnd() }; if (k) tiri[k] = t; }
+      return Object.assign({}, x, { dado: t.dado, punteggio: (x.strategia || 0) + t.dado, spareggio: t.sp });
     });
   }
   function ordinaIniziativa(lista) {
     return lista.slice().sort(function (a, b) {
-      return (b.punteggio - a.punteggio) || ((b.strategia || 0) - (a.strategia || 0)) || ((b.per || 0) - (a.per || 0)) || ((b.spareggio || 0) - (a.spareggio || 0));
+      return (b.punteggio - a.punteggio) || ((b.strategia || 0) - (a.strategia || 0)) || ((b.per || 0) - (a.per || 0)) || ((b.spareggio || 0) - (a.spareggio || 0)) || ((a.n || 0) - (b.n || 0));
     });
   }
 
@@ -521,7 +524,7 @@ var DATI = {"regole":[{"id":"c1","titolo":"Capitolo 1. Introduzione","gruppo":"m
 var M = window.Motore, R = Math.random;
 var CHIAVE = 'sopravvissuti-v1';
 var S = { modo: 'master', pin: '', segnalibri: [], storicoSacc: [], luogo: { zona: 'Casa o appartamento', scorte: 'Toccato', trovati: 0 },
-  creature: [], scontro: { lista: [], round: 0, turno: -1 }, dadi: [], tema: '', tavolo: { aperto: false, rot: 0, x: null, y: null, w: 380, h: 300, pieno: false } };
+  creature: [], scontro: { lista: [], round: 0, turno: -1 }, dadi: [], tema: '', pgSalvati: [], perGruppo: true, tavolo: { aperto: false, rot: 0, x: null, y: null, w: 380, h: 300, pieno: false } };
 try { var sv = JSON.parse(localStorage.getItem(CHIAVE) || 'null'); if (sv) Object.assign(S, sv); } catch (e) {}
 function salva() { try { localStorage.setItem(CHIAVE, JSON.stringify(S)); } catch (e) {} if (window.aggiornaTavolo) aggiornaTavolo(); }
 if (S.tema) document.documentElement.setAttribute('data-theme', S.tema);
@@ -960,7 +963,7 @@ function aggiungiCreatureScontro(c, n) {
   var esist = S.scontro.lista.filter(function (x) { return x.base === c.id; }).length;
   for (var i = 0; i < n; i++) {
     var sal = c.sal || (c.testo.match(/Salute (\d+)/) || [0, 10])[1];
-    S.scontro.lista.push({ id: uid(), base: c.id, nome: c.nome + (n > 1 || esist ? ' ' + (esist + i + 1) : ''), tipo: 'creatura', strategia: c.strategia || 0, per: c.per || 0,
+    S.scontro.lista.push({ id: uid(), base: c.id, gruppo: c.id, n: esist + i + 1, nome: c.nome + (n > 1 || esist ? ' ' + (esist + i + 1) : ''), tipo: 'creatura', strategia: c.strategia || 0, per: c.per || 0,
       pf: c.pf || 0, pfMax: c.pf || 0, sal: +sal, zone: (c.zone || []).map(function (z) { return { nome: z.nome, cifre: z.cifre, pr: z.pr, max: z.pr }; }), zombi: eZombi(c),
       attacchi: c.attacchi || [], punteggio: null, dado: null, stato: '', rialza: 0, note: '', aperto: false });
   }
@@ -974,7 +977,11 @@ function vistaIniziativa() {
     '<div class="riga"><label class="campo" style="flex:2 1 140px"><span>Personaggio</span><input type="text" id="pg-nome" placeholder="Nome del PG"></label>' +
     '<label class="campo" style="flex:1 1 80px"><span>Strategia</span><input type="number" id="pg-str"></label><label class="campo" style="flex:1 1 80px"><span>Percezione</span><input type="number" id="pg-per"></label>' +
     '<label class="campo" style="flex:1 1 70px"><span>PF</span><input type="number" id="pg-pf"></label><button class="btn" id="pg-add">+ PG</button></div>' +
-    '<div class="riga"><label class="campo" style="flex:3 1 200px"><span>Creatura dal bestiario</span><select id="cr-sel">' + opzioni + '</select></label><label class="campo" style="width:80px"><span>Quanti</span><input type="number" id="cr-n" min="1" max="30" value="3"></label><button class="btn" id="cr-add">+ Creature</button></div></div>' +
+    '<label class="nota"><input type="checkbox" id="pg-ricorda" checked> Ricorda questo PG per i prossimi scontri</label>' +
+    (S.pgSalvati.length ? '<div class="stack" style="gap:6px"><div class="riga" style="align-items:center;justify-content:space-between"><span class="campo"><span>PG salvati</span></span><button class="btn picc" id="pg-tutti">Aggiungi tutti</button></div><div class="riga" style="gap:6px">' +
+      S.pgSalvati.map(function (p, i) { var dentro = l.some(function (x) { return x.tipo === 'pg' && x.nome === p.nome; }); return '<span class="seg"><button type="button" data-pgs="' + i + '"' + (dentro ? ' aria-pressed="true" title="Già nello scontro"' : ' title="Aggiungi allo scontro"') + '>' + esc(p.nome) + ' <span class="mono">Str ' + p.strategia + '</span></button><button type="button" data-pgx="' + i + '" title="Dimentica" aria-label="Dimentica ' + esc(p.nome) + '">×</button></span>'; }).join('') + '</div></div>' : '') +
+    '<div class="riga"><label class="campo" style="flex:3 1 200px"><span>Creatura dal bestiario</span><select id="cr-sel">' + opzioni + '</select></label><label class="campo" style="width:80px"><span>Quanti</span><input type="number" id="cr-n" min="1" max="30" value="3"></label><button class="btn" id="cr-add">+ Creature</button></div>' +
+    '<label class="nota"><input type="checkbox" id="per-gruppo"' + (S.perGruppo ? ' checked' : '') + '> Un solo tiro di iniziativa per ogni gruppo di creature uguali</label></div>' +
     '<div class="riga" style="align-items:center;justify-content:space-between"><div class="riga" style="align-items:center"><button class="btn prim" id="tira"' + (l.length ? '' : ' disabled') + '>Tira iniziativa</button>' +
     '<button class="btn" id="avanti"' + (l.length ? '' : ' disabled') + '>Turno successivo →</button>' +
     '<button class="btn" id="tv-apri">' + (S.tavolo.aperto ? 'Chiudi la vista tavolo' : 'Vista per il tavolo') + '</button></div>' +
@@ -983,12 +990,18 @@ function vistaIniziativa() {
   $('#pg-add').onclick = function () {
     var nome = $('#pg-nome').value.trim(); if (!nome) { $('#pg-nome').focus(); return; }
     var pf = parseInt($('#pg-pf').value, 10);
-    l.push({ id: uid(), nome: nome, tipo: 'pg', strategia: parseInt($('#pg-str').value, 10) || 0, per: parseInt($('#pg-per').value, 10) || 0, pf: isNaN(pf) ? null : pf, pfMax: isNaN(pf) ? null : pf, zone: [], punteggio: null, dado: null, stato: '', note: '', aperto: false });
+    var pg = { nome: nome, strategia: parseInt($('#pg-str').value, 10) || 0, per: parseInt($('#pg-per').value, 10) || 0, pf: isNaN(pf) ? null : pf };
+    aggiungiPG(pg);
+    if ($('#pg-ricorda').checked) { S.pgSalvati = S.pgSalvati.filter(function (p) { return p.nome !== nome; }).concat([pg]); }
     salva(); vistaIniziativa(); $('#pg-nome').focus();
   };
+  $$('[data-pgs]').forEach(function (b) { b.onclick = function () { var p = S.pgSalvati[+b.dataset.pgs]; if (l.some(function (x) { return x.tipo === 'pg' && x.nome === p.nome; })) { toast(p.nome + ' è già nello scontro'); return; } aggiungiPG(p); salva(); vistaIniziativa(); }; });
+  $$('[data-pgx]').forEach(function (b) { b.onclick = function () { S.pgSalvati.splice(+b.dataset.pgx, 1); salva(); vistaIniziativa(); }; });
+  if ($('#pg-tutti')) $('#pg-tutti').onclick = function () { S.pgSalvati.forEach(function (p) { if (!l.some(function (x) { return x.tipo === 'pg' && x.nome === p.nome; })) aggiungiPG(p); }); salva(); vistaIniziativa(); };
+  $('#per-gruppo').onchange = function () { S.perGruppo = this.checked; salva(); };
   $('#cr-add').onclick = function () { var c = creatura($('#cr-sel').value); if (c) { aggiungiCreatureScontro(c, Math.max(1, Math.min(30, +$('#cr-n').value || 1))); vistaIniziativa(); } };
   $('#tira').onclick = function () {
-    var t = M.tiraIniziativa(l, R); SCN.lista = M.ordinaIniziativa(t); SCN.round = 1; SCN.turno = 0; S.tavolo.aperto = true; salva(); vistaIniziativa(); toast('Round 1');
+    var t = M.tiraIniziativa(l, R, S.perGruppo); SCN.lista = M.ordinaIniziativa(t); SCN.round = 1; SCN.turno = 0; S.tavolo.aperto = true; salva(); vistaIniziativa(); toast('Round 1');
   };
   $('#avanti').onclick = avanzaTurno;
   $('#tv-apri').onclick = function () { S.tavolo.aperto = !S.tavolo.aperto; salva(); vistaIniziativa(); };
@@ -998,6 +1011,9 @@ function vistaIniziativa() {
     $('#no').onclick = function () { $('#conf-svuota').innerHTML = ''; };
   };
   disegnaCombattenti();
+}
+function aggiungiPG(p) {
+  S.scontro.lista.push({ id: uid(), nome: p.nome, tipo: 'pg', strategia: p.strategia || 0, per: p.per || 0, pf: p.pf == null ? null : p.pf, pfMax: p.pf == null ? null : p.pf, zone: [], punteggio: null, dado: null, stato: '', note: '', aperto: false });
 }
 function attivi() { return S.scontro.lista; }
 function avanzaTurno() {
