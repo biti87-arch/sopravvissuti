@@ -7,7 +7,7 @@ if (!S.pg) S.pg = [];
 
 function nuovoPG() {
   var abil = {}; SD.abilita.forEach(function (a) { abil[a] = { g: 0, mod: 0, temp: 0 }; });
-  abil.Vigore.g = 2; abil.Riflessi.g = 1;
+  abil.Vigore.g = 2; abil.Riflessi.g = 1; SD.abilita.forEach(function (a) { abil[a].sp = 0; });
   return { id: 'pg-' + uid(), nome: 'Nuovo sopravvissuto', giocatore: '', eta: '', mestiere: '', specialita: '', attitudine: '', debolezza: '', sangue: '',
     livello: 1, pc: 0, car: { FOR: 12, PRO: 12, SAL: 12, PER: 12, INT: 12 }, pf: null, ps: null, successi: 0,
     pred: { Vigore: 2, Riflessi: 1, 'Volontà': 0 }, abil: abil,
@@ -159,25 +159,59 @@ function tabPers(box) {
     '</tbody></table></div><div class="nota">Test di caratteristica = CAR ×5 + livello (già sommato) · test di abilità = CAR ×2 + abilità + livello.</div></div>' +
     '<div class="pann"><h3 class="sez">Attributi</h3><div class="striscia">' + [['PF max', k.pfMax], ['PS max', k.psMax], ['Strategia', k.strategia], ['Movimento', k.movimento + ' es.'], ['Danni CaC', sg(k.bonusCac) + ' / ' + sg(k.bonusCacMeta)], ['Colpi Mirati', sg(k.colpiMirati) + '%'], ['Peso Trasp.', k.pesoMax + ' kg'], ['Addestramento', k.addestramento]].map(function (x) { return '<div><small>' + x[0] + '</small><b>' + x[1] + '</b></div>'; }).join('') + '</div>' +
     '<div class="nota">Danni CaC: pieno con armi grandi, metà con medie e piccole. Iniziativa: Strategia + 1d10.</div></div>';
-  legaCampi(box, function (el) { if (/^car\.|^livello$|^mestiere$|^attitudine$/.test(el.dataset.k)) { if (el.dataset.k === 'mestiere') { var m = SD.mestieri.filter(function (x) { return x.nome === p.mestiere; })[0]; if (m && !p.specialita) p.specialita = m.specialita; salva(); } aggiornaTutto(); } else if (el.dataset.k === 'nome') $('.pg-nome').textContent = p.nome; });
+  legaCampi(box, function (el) { if (/^car\.|^livello$|^mestiere$|^attitudine$/.test(el.dataset.k)) { if (el.dataset.k === 'mestiere') { var m = SD.mestieri.filter(function (x) { return x.nome === p.mestiere; })[0]; if (m && !p.specialita) p.specialita = m.specialita; p.sceltaM = []; M.ricalcolaGradi(p); salva(); } if (el.dataset.k === 'attitudine') { p.sceltaA = {}; M.ricalcolaGradi(p); salva(); } if (/^car\.INT|^livello$/.test(el.dataset.k)) { M.ricalcolaGradi(p); salva(); } aggiornaTutto(); } else if (el.dataset.k === 'nome') $('.pg-nome').textContent = p.nome; });
 }
 
 // ---------- Abilità
+function vociMestiere(p) {
+  if (p.mestiere === 'personalizzato') return SD.abilita.filter(function (a) { return M.TS.indexOf(a) < 0 && a !== 'Conoscenza Infetti'; }).map(function (a) { return [a]; });
+  var m = SD.mestieri.filter(function (x) { return x.nome === p.mestiere; })[0];
+  return m ? M.vociAbilita(m.abilita) : [];
+}
+function vociAttitudine(p) { var a = SD.attitudini.filter(function (x) { return x.nome === p.attitudine; })[0]; return a ? M.vociAbilita(a.abilita) : []; }
+function contatore(etich, n, tot, nota) {
+  var cl = n > tot ? 'ko' : n === tot ? 'ok' : '';
+  return '<div class="conta ' + cl + '"><small>' + etich + '</small><b class="mono">' + n + '/' + tot + '</b>' + (nota ? '<span>' + nota + '</span>' : '') + '</div>';
+}
 function tabAbil(box) {
-  var p = pgAttivo(), k = M.calcolaPG(p, SD.tabellaPF);
-  box.innerHTML = '<div class="pann stack"><div class="nota">Alla creazione: predisposizione (Vigore, Riflessi, Volontà 2/1/0) + 2 passi di Mestiere + 2 di Attitudine + ' + k.addestramento + ' liberi. Massimo Esperto; Specialista dal 6°, Leggendario dal 12°. Tocca il nome per tirare.</div>' +
-    '<div class="riga" style="align-items:end">' + M.TS.map(function (t) { return campo('Pred. ' + t, 'pred.' + t, { select: [['2', '2 (tetto Leggendario)'], ['1', '1 (tetto Specialista)'], ['0', '0 (tetto Addestrato)']], flex: '1 1 150px' }); }).join('') + '</div>' +
+  var p = M.ricalcolaGradi(pgAttivo()), k = M.calcolaPG(p, SD.tabellaPF), ps = M.passiAbilita(p), lv1 = p.livello <= 1;
+  p.sceltaM = p.sceltaM || []; p.sceltaA = p.sceltaA || {};
+  var vm = vociMestiere(p), va = vociAttitudine(p);
+  var chipM = vm.length ? vm.map(function (v) { var voceUsata = v.some(function (a) { return p.sceltaM.indexOf(a) >= 0; }); return v.map(function (a) { var on = p.sceltaM.indexOf(a) >= 0; return '<button type="button" class="chip-sc' + (on ? ' on' : '') + '" data-sm="' + esc(a) + '"' + (!on && !voceUsata && p.sceltaM.length >= 2 ? ' disabled' : '') + ' aria-pressed="' + on + '">' + esc(a) + '</button>'; }).join(v.length > 1 ? '<span class="nota">o</span>' : ''); }).join(p.mestiere === 'personalizzato' ? '' : '<span class="sep-sc"></span>') : '<span class="nota">Scegli il Mestiere nella scheda Personaggio.</span>';
+  var chipA = va.length ? va.map(function (v, i) { return v.map(function (a) { var on = p.sceltaA[i] === a, piena = Object.keys(p.sceltaA).length >= 2 && p.sceltaA[i] == null; return '<button type="button" class="chip-sc att' + (on ? ' on' : '') + '" data-sa="' + i + '|' + esc(a) + '"' + (piena ? ' disabled' : '') + ' aria-pressed="' + on + '">' + esc(a) + '</button>'; }).join(v.length > 1 ? '<span class="nota">o</span>' : ''); }).join('<span class="sep-sc"></span>') : '<span class="nota">Scegli l\'Attitudine nella scheda Personaggio.</span>';
+  box.innerHTML = '<div class="pann stack"><div class="conte">' +
+      contatore('Mestiere', ps.mestiere, 2) + contatore('Attitudine', ps.attitudine, 2) +
+      contatore('Passi liberi', ps.usati, ps.liberi, (8 + k.parametri.INT) + ' alla creazione (8 ' + (k.parametri.INT < 0 ? '−' : '+') + ' ' + Math.abs(k.parametri.INT) + ' INT)' + (p.livello > 1 ? ' + ' + (p.livello - 1) + ' dai livelli' : '')) + '</div>' +
+      (ps.restano < 0 ? '<div class="avviso">Hai assegnato ' + (-ps.restano) + ' passi in più di quelli disponibili: togline qualcuno.</div>' : '') +
+      '<div class="stack" style="gap:6px"><span class="campo"><span>Passi del Mestiere' + (p.mestiere && p.mestiere !== 'personalizzato' ? ' · ' + esc(p.mestiere) : '') + ' (2 su ' + (p.mestiere === 'personalizzato' ? '3 concordate' : '3') + ')</span></span><div class="riga" style="gap:6px;align-items:center">' + chipM + '</div></div>' +
+      '<div class="stack" style="gap:6px"><span class="campo"><span>Passi dell\'Attitudine' + (p.attitudine ? ' · ' + esc(p.attitudine) : '') + ' (2 su 4, uno per voce)</span></span><div class="riga" style="gap:6px;align-items:center">' + chipA + '</div></div>' +
+      '<div class="nota">Mestiere e Attitudine sulla stessa abilità: due gradi, fino a Esperto. Passi liberi mai su Vigore, Riflessi e Volontà al 1° livello. Massimo Esperto; Specialista dal 6°, Leggendario dal 12°. Tocca il nome per tirare.</div></div>' +
+    '<div class="pann stack"><div class="riga" style="align-items:end">' + M.TS.map(function (t) { return campo('Pred. ' + t, 'pred.' + t, { select: [['2', '2 (tetto Leggendario)'], ['1', '1 (tetto Specialista)'], ['0', '0 (tetto Addestrato)']], flex: '1 1 150px' }); }).join('') + '</div>' +
+    '<div class="legenda nota"><span class="pallino fisso pieno"></span> Mestiere, Attitudine, predisposizione <span class="pallino pieno"></span> passo libero o di livello</div>' +
     '<div class="tbl"><table class="abil"><thead><tr><th>Abilità</th><th>Grado</th><th>Mod</th><th>Temp</th><th>Tot</th></tr></thead><tbody>' +
     SD.abilita.map(function (a) {
-      var x = p.abil[a] || (p.abil[a] = { g: 0, mod: 0, temp: 0 }), c = k.abil[a];
-      return '<tr' + (M.TS.indexOf(a) >= 0 ? ' class="ts"' : '') + '><td><button class="link-abil" data-tira="' + esc(a) + '">' + esc(a) + '</button></td><td><span class="gradi">' + [1, 2, 3, 4].map(function (g) {
-        var oltre = g > c.max;
-        return '<button type="button" class="pallino' + (x.g >= g ? ' pieno' : '') + (oltre ? ' oltre' : '') + '" data-g="' + esc(a) + ':' + g + '"' + (oltre ? ' disabled title="Oltre il limite per livello o predisposizione"' : ' title="' + M.NOMI_GRADI[g] + '"') + ' aria-label="' + esc(a) + ' ' + M.NOMI_GRADI[g] + '"></button>';
+      var x = p.abil[a] || (p.abil[a] = { g: 0, sp: 0, mod: 0, temp: 0 }), c = k.abil[a] || { max: 2, tot: -10 }, f = M.gradoFisso(p, a), ts = M.TS.indexOf(a) >= 0;
+      var daM = p.sceltaM.indexOf(a) >= 0, daA = Object.keys(p.sceltaA).some(function (i) { return p.sceltaA[i] === a; });
+      var tetto = ts && lv1 ? f : Math.min(c.max, x.g + Math.max(0, ps.restano));
+      return '<tr' + (ts ? ' class="ts"' : '') + '><td><button class="link-abil" data-tira="' + esc(a) + '">' + esc(a) + '</button>' +
+        (daM ? ' <span class="tag-sc" title="Passo del Mestiere">M</span>' : '') + (daA ? ' <span class="tag-sc att" title="Passo dell\'Attitudine">A</span>' : '') + '</td><td><span class="gradi">' + [1, 2, 3, 4].map(function (g) {
+        var fisso = g <= f, blocca = !fisso && g > x.g && g > tetto;
+        var tit = fisso ? (ts && g <= ((p.pred || {})[a] || 0) ? 'Predisposizione' : 'Mestiere o Attitudine') : blocca ? (g > c.max ? 'Oltre il limite per livello o predisposizione' : ts && lv1 ? 'Al 1° livello i tiri salvezza hanno solo la predisposizione' : 'Passi finiti') : M.NOMI_GRADI[g];
+        return '<button type="button" class="pallino' + (x.g >= g ? ' pieno' : '') + (fisso ? ' fisso' : '') + (blocca ? ' oltre' : '') + '" data-g="' + esc(a) + ':' + g + '"' + (blocca || fisso ? ' disabled' : '') + ' title="' + tit + '" aria-label="' + esc(a) + ' ' + M.NOMI_GRADI[g] + '"></button>';
       }).join('') + '<span class="nota" style="margin-left:4px">' + M.NOMI_GRADI[x.g] + '</span></span></td>' +
         '<td style="width:64px"><input type="number" data-k="abil.' + esc(a) + '.mod" data-num="1" value="' + (x.mod || 0) + '" aria-label="Modificatore ' + esc(a) + '"></td><td style="width:64px"><input type="number" data-k="abil.' + esc(a) + '.temp" data-num="1" value="' + (x.temp || 0) + '" aria-label="Temporaneo ' + esc(a) + '"></td><td class="mono"><b>' + sg(c.tot) + '%</b></td></tr>';
     }).join('') + '</tbody></table></div><div id="tiro-abil"></div></div>';
-  legaCampi(box, function (el) { if (/^pred\./.test(el.dataset.k)) { var t = el.dataset.k.slice(5); p.pred[t] = +el.value; if (p.livello <= 1) p.abil[t].g = +el.value; salva(); tabAbil(box); } else tabAbil(box); });
-  $$('[data-g]', box).forEach(function (b) { b.onclick = function () { var x = b.dataset.g.split(':'), a = p.abil[x[0]], g = +x[1]; a.g = a.g === g ? g - 1 : g; salva(); tabAbil(box); }; });
+  var rifai = function () { M.ricalcolaGradi(p); salva(); tabAbil(box); };
+  legaCampi(box, function (el) { if (/^pred\./.test(el.dataset.k)) { var t = el.dataset.k.slice(5); p.pred[t] = +el.value; rifai(); } else tabAbil(box); });
+  $$('[data-sm]', box).forEach(function (b) { b.onclick = function () { var a = b.dataset.sm, i = p.sceltaM.indexOf(a), voce = vm.filter(function (v) { return v.indexOf(a) >= 0; })[0] || [a];
+      if (i >= 0) p.sceltaM.splice(i, 1); else { p.sceltaM = p.sceltaM.filter(function (x) { return voce.indexOf(x) < 0; }); if (p.sceltaM.length < 2) p.sceltaM.push(a); } rifai(); }; });
+  $$('[data-sa]', box).forEach(function (b) { b.onclick = function () { var v = b.dataset.sa.split('|'), i = v[0]; if (p.sceltaA[i] === v[1]) delete p.sceltaA[i]; else p.sceltaA[i] = v[1]; rifai(); }; });
+  $$('[data-g]', box).forEach(function (b) { b.onclick = function () {
+    var v = b.dataset.g.split(':'), x = p.abil[v[0]], g = +v[1], f = M.gradoFisso(p, v[0]);
+    var nuovo = x.g === g ? g - 1 : g, sp = Math.max(0, nuovo - f);
+    if (sp - (x.sp || 0) > M.passiAbilita(p).restano) { toast('Passi di abilità finiti'); return; }
+    x.sp = sp; rifai();
+  }; });
   $$('[data-tira]', box).forEach(function (b) { b.onclick = function () { tiroAbilita(b.dataset.tira); }; });
 }
 function tiroAbilita(a) {

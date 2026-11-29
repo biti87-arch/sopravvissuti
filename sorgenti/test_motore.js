@@ -62,6 +62,14 @@ eq([k.limiti.fame, k.limiti.sete, k.limiti.sonno], [14, 3, 7], 'limiti bisogni')
 eq(M.morbo(14, 15).stadio, 2, 'morbo stadio 2'); eq(M.morbo(14, 0).amputazione, true, 'amputazione');
 eq(M.percArma(pg, M.calcolaPG(pg, tab), { abilita: 'Atletica', res: 2, resMax: 3 }), 53 - 10, 'arma danneggiata');
 eq(M.fineGiornata(k, { fame: 1 }, 'comodo', false), { ps: 6, pf: 6 }, 'fine giornata');
+// passi di abilità
+eq(M.vociAbilita('Armi da Fuoco o da Mischia, Imbroglio'), [['Armi da Fuoco', 'Armi da Mischia'], ['Imbroglio']], 'voci con o');
+eq(M.vociAbilita('una abilità di Armi, Natura')[0].length, 4, 'una abilità di Armi');
+var pp = { car: { INT: 14 }, livello: 1, pred: { Vigore: 2, Riflessi: 1, 'Volontà': 0 }, sceltaM: ['Guida'], sceltaA: { 1: 'Guida' }, abil: { Guida: { g: 0, sp: 1 }, Vigore: { g: 0, sp: 0 }, Atletica: { g: 3 } } };
+M.ricalcolaGradi(pp);
+eq(pp.abil.Guida.g, 3, 'mestiere + attitudine + libero'); eq(pp.abil.Vigore.g, 2, 'predisposizione'); eq(pp.abil.Atletica.sp, 3, 'scheda vecchia: gradi come passi liberi');
+eq(M.passiAbilita(pp), { liberi: 10, usati: 4, restano: 6, mestiere: 1, attitudine: 1 }, 'conteggio passi');
+pp.livello = 4; eq(M.passiAbilita(pp).liberi, 13, 'un passo per livello dal 2°');
 // ricerca
 var ris = M.cercaRegole(D.regole, 'azione scatenante');
 eq(ris.length > 0 && ris[0].capitolo, 'c8', 'ricerca azione scatenante');

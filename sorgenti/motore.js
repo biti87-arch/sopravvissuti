@@ -261,6 +261,39 @@
     return { ps: ps, pf: pf };
   }
 
+  // ---------------------------------------------------------------- passi di abilità (cap. 3 §1, §7-8; cap. 4 §5)
+  // Mestiere: 2 passi su 2 delle sue 3 abilità. Attitudine: 2 passi su 2 delle sue 4 voci (una voce può offrire più abilità).
+  // Liberi: 8 + parametro INT alla creazione (mai su Vigore, Riflessi, Volontà) + 1 per ogni livello dal 2°.
+  var ARMI = ['Armi a Distanza', 'Armi da Fuoco', 'Armi da Lotta', 'Armi da Mischia'];
+  function vociAbilita(testo) {
+    return String(testo || '').split(/,\s*/).map(function (v) { return v.trim(); }).filter(Boolean).map(function (v) {
+      if (/^una abilit. di Armi/i.test(v)) return ARMI.slice();
+      var m = v.match(/^(\S+)\s+(.+?)\s+o\s+((?:da|a)\s.+)$/);
+      return m ? [m[1] + ' ' + m[2], m[1] + ' ' + m[3]] : [v];
+    });
+  }
+  function passiLiberiTotali(pg) { return 8 + parametro((pg.car || {}).INT || 10) + Math.max(0, (pg.livello || 1) - 1); }
+  function gradoFisso(pg, nome) {
+    var base = TS.indexOf(nome) >= 0 ? ((pg.pred || {})[nome] || 0) : 0;
+    var m = (pg.sceltaM || []).indexOf(nome) >= 0 ? 1 : 0, sa = pg.sceltaA || {};
+    var a = Object.keys(sa).some(function (k) { return sa[k] === nome; }) ? 1 : 0;
+    return Math.min(4, base + Math.min(2, m + a));
+  }
+  // ricalcola i gradi dai passi; le schede vecchie (senza sp) diventano passi liberi
+  function ricalcolaGradi(pg) {
+    Object.keys(pg.abil || {}).forEach(function (n) {
+      var x = pg.abil[n], f = gradoFisso(pg, n);
+      if (x.sp == null) x.sp = Math.max(0, (x.g || 0) - f);
+      x.g = Math.min(4, f + x.sp);
+    });
+    return pg;
+  }
+  function passiAbilita(pg) {
+    var usati = 0; Object.keys(pg.abil || {}).forEach(function (n) { usati += pg.abil[n].sp || 0; });
+    var tot = passiLiberiTotali(pg);
+    return { liberi: tot, usati: usati, restano: tot - usati, mestiere: (pg.sceltaM || []).length, attitudine: Object.keys(pg.sceltaA || {}).length };
+  }
+
   var M = {
     d: d, tiraEspressione: tiraEspressione, esitoTest: esitoTest,
     ritrovamentiDaTest: ritrovamentiDaTest, voceDa: voceDa, quantita: quantita, tiraSpazzatura: tiraSpazzatura,
@@ -270,7 +303,8 @@
     tiraIniziativa: tiraIniziativa, ordinaIniziativa: ordinaIniziativa, zonaDaD10: zonaDaD10,
     normalizza: normalizza, cercaRegole: cercaRegole,
     GRADI: GRADI, NOMI_GRADI: NOMI_GRADI, TS: TS, TETTO_TS: TETTO_TS, CASELLE_TAGLIA: CASELLE_TAGLIA, gradoMassimo: gradoMassimo, pfTabella: pfTabella,
-    calcolaPG: calcolaPG, testAbilita: testAbilita, testCaratteristica: testCaratteristica, percArma: percArma, ingombro: ingombro, morbo: morbo, fineGiornata: fineGiornata
+    calcolaPG: calcolaPG, testAbilita: testAbilita, testCaratteristica: testCaratteristica, percArma: percArma, ingombro: ingombro, morbo: morbo, fineGiornata: fineGiornata,
+    ARMI: ARMI, vociAbilita: vociAbilita, passiLiberiTotali: passiLiberiTotali, gradoFisso: gradoFisso, ricalcolaGradi: ricalcolaGradi, passiAbilita: passiAbilita
   };
   if (typeof module !== 'undefined' && module.exports) module.exports = M; else root.Motore = M;
 })(this);
