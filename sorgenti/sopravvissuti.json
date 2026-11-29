@@ -1,4 +1,5447 @@
 {
+ "scheda": {
+  "abilita": [
+   "Accademia",
+   "Armi a Distanza",
+   "Armi da Fuoco",
+   "Armi da Lotta",
+   "Armi da Mischia",
+   "Atletica",
+   "Bestialismo",
+   "Conoscenza Infetti",
+   "Elettronica",
+   "Fabbricare",
+   "Furtività",
+   "Geografia",
+   "Guida",
+   "Imbroglio",
+   "Intuito",
+   "Manualità",
+   "Meccanica",
+   "Medicina",
+   "Natura",
+   "Persuasione",
+   "Riflessi",
+   "Rovistare",
+   "Sensorialità",
+   "Survivalismo",
+   "Vigore",
+   "Volontà"
+  ],
+  "livelli": {
+   "1": {
+    "pc": null,
+    "ottieni": "C + abilità (creazione)"
+   },
+   "12": {
+    "pc": 220,
+    "ottieni": "D + abilità"
+   },
+   "2": {
+    "pc": 50,
+    "ottieni": "D + abilità"
+   },
+   "13": {
+    "pc": 250,
+    "ottieni": "C + +1 + abilità"
+   },
+   "3": {
+    "pc": 60,
+    "ottieni": "C + abilità"
+   },
+   "14": {
+    "pc": 280,
+    "ottieni": "D + abilità"
+   },
+   "4": {
+    "pc": 70,
+    "ottieni": "D + abilità"
+   },
+   "15": {
+    "pc": 310,
+    "ottieni": "C + abilità"
+   },
+   "5": {
+    "pc": 80,
+    "ottieni": "C + +1 + abilità"
+   },
+   "16": {
+    "pc": 340,
+    "ottieni": "D + abilità"
+   },
+   "6": {
+    "pc": 90,
+    "ottieni": "D + abilità"
+   },
+   "17": {
+    "pc": 380,
+    "ottieni": "C + +1 + abilità"
+   },
+   "7": {
+    "pc": 110,
+    "ottieni": "C + abilità"
+   },
+   "18": {
+    "pc": 420,
+    "ottieni": "D + abilità"
+   },
+   "8": {
+    "pc": 130,
+    "ottieni": "D + abilità"
+   },
+   "19": {
+    "pc": 460,
+    "ottieni": "C + abilità"
+   },
+   "9": {
+    "pc": 150,
+    "ottieni": "C + +1 + abilità"
+   },
+   "20": {
+    "pc": 500,
+    "ottieni": "D + abilità"
+   },
+   "10": {
+    "pc": 170,
+    "ottieni": "D + abilità"
+   },
+   "21": {
+    "pc": 540,
+    "ottieni": "C + +1 + abilità"
+   },
+   "11": {
+    "pc": 190,
+    "ottieni": "C + abilità"
+   }
+  },
+  "tabellaPF": {
+   "1": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "2": [
+    4,
+    4,
+    4,
+    5,
+    5,
+    5,
+    6,
+    6,
+    6,
+    6
+   ],
+   "3": [
+    5,
+    5,
+    5,
+    6,
+    7,
+    7,
+    8,
+    8,
+    9,
+    9
+   ],
+   "4": [
+    6,
+    6,
+    6,
+    8,
+    8,
+    9,
+    10,
+    11,
+    11,
+    12
+   ],
+   "5": [
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+   ],
+   "6": [
+    7,
+    8,
+    9,
+    11,
+    12,
+    13,
+    15,
+    16,
+    17,
+    18
+   ],
+   "7": [
+    8,
+    9,
+    10,
+    12,
+    14,
+    15,
+    17,
+    18,
+    20,
+    21
+   ],
+   "8": [
+    9,
+    10,
+    11,
+    14,
+    15,
+    17,
+    19,
+    21,
+    22,
+    24
+   ],
+   "9": [
+    9,
+    11,
+    13,
+    15,
+    17,
+    19,
+    21,
+    23,
+    25,
+    27
+   ],
+   "10": [
+    10,
+    12,
+    14,
+    17,
+    19,
+    21,
+    24,
+    26,
+    28,
+    30
+   ],
+   "11": [
+    11,
+    13,
+    15,
+    18,
+    21,
+    23,
+    26,
+    28,
+    31,
+    33
+   ],
+   "12": [
+    12,
+    14,
+    16,
+    20,
+    22,
+    25,
+    28,
+    31,
+    33,
+    36
+   ],
+   "13": [
+    12,
+    15,
+    18,
+    21,
+    24,
+    27,
+    30,
+    33,
+    36,
+    39
+   ],
+   "14": [
+    13,
+    16,
+    19,
+    23,
+    26,
+    29,
+    33,
+    36,
+    39,
+    42
+   ],
+   "15": [
+    14,
+    17,
+    20,
+    24,
+    28,
+    31,
+    35,
+    38,
+    42,
+    45
+   ],
+   "16": [
+    15,
+    18,
+    21,
+    26,
+    29,
+    33,
+    37,
+    41,
+    44,
+    48
+   ],
+   "17": [
+    15,
+    19,
+    23,
+    27,
+    31,
+    35,
+    39,
+    43,
+    47,
+    51
+   ],
+   "18": [
+    16,
+    20,
+    24,
+    29,
+    33,
+    37,
+    42,
+    46,
+    50,
+    54
+   ],
+   "19": [
+    17,
+    21,
+    25,
+    30,
+    35,
+    39,
+    44,
+    48,
+    53,
+    57
+   ],
+   "20": [
+    18,
+    22,
+    26,
+    32,
+    36,
+    41,
+    46,
+    51,
+    55,
+    60
+   ],
+   "21": [
+    18,
+    23,
+    28,
+    33,
+    38,
+    43,
+    48,
+    53,
+    58,
+    63
+   ]
+  },
+  "mestieri": [
+   {
+    "nome": "Agente di polizia",
+    "abilita": "Armi da Fuoco, Guida, Intuito",
+    "specialita": "Conosci procedure, gerghi e luoghi delle forze dell'ordine (caserme, armerie, posti di blocco) e capisci quando qualcuno nasconde qualcosa durante un controllo."
+   },
+   {
+    "nome": "Militare",
+    "abilita": "Armi da Fuoco, Atletica, Sensorialità",
+    "specialita": "Valuti al volo qualità e condizioni di armi ed equipaggiamento, e sai muoverti con disciplina in gruppo."
+   },
+   {
+    "nome": "Medico o infermiere",
+    "abilita": "Accademia, Intuito, Medicina",
+    "specialita": "Riconosci farmaci e strumenti, sai dove cercarli in un ospedale o in una farmacia, e chi è ferito tende a fidarsi di te."
+   },
+   {
+    "nome": "Vigile del fuoco o soccorritore",
+    "abilita": "Atletica, Guida, Medicina",
+    "specialita": "Sai come si comportano fuoco, fumo ed edifici pericolanti e trovi sempre una via d'uscita da una struttura."
+   },
+   {
+    "nome": "Meccanico",
+    "abilita": "Fabbricare, Guida, Meccanica",
+    "specialita": "Capisci a orecchio cosa non va in un motore e sai quali pezzi si possono prendere da un mezzo per un altro."
+   },
+   {
+    "nome": "Elettricista o tecnico",
+    "abilita": "Elettronica, Manualità, Meccanica",
+    "specialita": "Esegui le operazioni più semplici anche senza qualche strumento indispensabile, improvvisando."
+   },
+   {
+    "nome": "Operaio o muratore",
+    "abilita": "Atletica, Fabbricare, Meccanica",
+    "specialita": "Reggi gli sforzi prolungati meglio degli altri (nei test di fatica per lavoro pesante e marce tiri due volte e tieni il migliore) e capisci quanto regge un muro, una porta o un'impalcatura."
+   },
+   {
+    "nome": "Artigiano",
+    "abilita": "Fabbricare, Manualità, Meccanica",
+    "specialita": "Possiedi (o possedevi) un laboratorio: ciò che fabbrichi interamente lì riesce meglio."
+   },
+   {
+    "nome": "Contadino o allevatore",
+    "abilita": "Bestialismo, Natura, Survivalismo",
+    "specialita": "Sai coltivare, allevare e conservare il cibo, e capisci dal terreno e dal tempo cosa crescerà."
+   },
+   {
+    "nome": "Cacciatore o guardia forestale",
+    "abilita": "Armi a Distanza o da Fuoco, Furtività, Survivalismo",
+    "specialita": "Nei boschi e in montagna viaggi rapido anche senza equipaggiamento e sai sempre come procurarti acqua e cibo."
+   },
+   {
+    "nome": "Camionista o corriere",
+    "abilita": "Geografia, Guida, Meccanica",
+    "specialita": "Conosci strade, scorciatoie, depositi e aree di servizio della tua regione e difficilmente ti perdi."
+   },
+   {
+    "nome": "Insegnante o ricercatore",
+    "abilita": "Accademia, Natura, Persuasione",
+    "specialita": "Hai buone possibilità di conoscere nozioni utili (chimica, storia, piante, malattie) e sai spiegarle agli altri."
+   },
+   {
+    "nome": "Commerciante",
+    "abilita": "Intuito, Persuasione, Rovistare",
+    "specialita": "Stimi il valore di un oggetto in pochi minuti e capisci quasi sempre quando qualcuno tenta di fregarti in una trattativa."
+   },
+   {
+    "nome": "Politico o dirigente",
+    "abilita": "Accademia, Imbroglio, Persuasione",
+    "specialita": "Sai parlare alla folla e farti ascoltare da chi comanda."
+   },
+   {
+    "nome": "Artista o atleta",
+    "abilita": "Atletica, Intuito, Persuasione",
+    "specialita": "Improvvisi spettacoli o esibizioni con poco materiale, per attirare l'attenzione (offerte o distrazione)."
+   },
+   {
+    "nome": "Maestro di arti marziali",
+    "abilita": "Armi da Lotta, Atletica, Intuito",
+    "specialita": "Leggi la postura di un avversario e capisci subito se sa combattere; chi si allena con te impara in fretta."
+   },
+   {
+    "nome": "Schermidore o rievocatore storico",
+    "abilita": "Armi da Mischia, Atletica, Accademia",
+    "specialita": "Conosci le armi bianche antiche e moderne: ne valuti la qualità e sai dove trovarle (musei, collezioni, associazioni, armerie)."
+   },
+   {
+    "nome": "Buttafuori o guardia giurata",
+    "abilita": "Armi da Lotta, Armi da Mischia, Persuasione",
+    "specialita": "Fiuti i guai in una folla prima che scoppino e sai calmare o intimidire chi alza la voce."
+   },
+   {
+    "nome": "Macellaio o cuoco",
+    "abilita": "Armi da Mischia, Natura, Survivalismo",
+    "specialita": "Macelli e conservi la carne, riconosci il cibo avariato e con poco prepari pasti che tengono su il morale."
+   },
+   {
+    "nome": "Tiratore sportivo o arciere",
+    "abilita": "Armi a Distanza o da Fuoco, Manualità, Sensorialità",
+    "specialita": "Conosci poligoni, armerie e club di tiro della tua zona, e sai tenere in ordine armi e munizioni."
+   },
+   {
+    "nome": "Criminale",
+    "abilita": "Furtività, Imbroglio, Manualità",
+    "specialita": "In poche ore in una comunità trovi i giri illeciti (contrabbando, mercato nero, bische)."
+   },
+   {
+    "nome": "Senzatetto",
+    "abilita": "Imbroglio, Rovistare, Survivalismo",
+    "specialita": "Sai passare inosservato, dormire ovunque e trovare riparo e avanzi dove gli altri non guardano."
+   }
+  ],
+  "attitudini": [
+   {
+    "nome": "Azzardo",
+    "abilita": "Armi da Fuoco o da Mischia, Imbroglio, Intuito, Manualità"
+   },
+   {
+    "nome": "Caccia all'uomo",
+    "abilita": "Armi a Distanza o da Fuoco, Furtività, Sensorialità, Survivalismo"
+   },
+   {
+    "nome": "Animali",
+    "abilita": "una abilità di Armi, Bestialismo, Natura, Survivalismo"
+   },
+   {
+    "nome": "Tiratore",
+    "abilita": "Armi a Distanza, Armi da Fuoco, Meccanica, Sensorialità"
+   },
+   {
+    "nome": "Rissa",
+    "abilita": "Armi da Lotta, Armi da Mischia, Atletica, Persuasione"
+   },
+   {
+    "nome": "Esploratore",
+    "abilita": "Geografia, Guida, Sensorialità, Survivalismo"
+   },
+   {
+    "nome": "Armaiolo",
+    "abilita": "Elettronica, Fabbricare, Manualità, Meccanica"
+   },
+   {
+    "nome": "Istinto selvaggio",
+    "abilita": "Armi da Mischia o da Lotta, Atletica, Furtività, Natura"
+   },
+   {
+    "nome": "Recuperatore",
+    "abilita": "Fabbricare, Imbroglio, Persuasione, Rovistare"
+   },
+   {
+    "nome": "Medico",
+    "abilita": "Accademia, Medicina, Natura, Survivalismo"
+   },
+   {
+    "nome": "Infiltratore",
+    "abilita": "una abilità di Armi, Furtività, Imbroglio, Sensorialità"
+   },
+   {
+    "nome": "Protettore",
+    "abilita": "una abilità di Armi, Atletica, Intuito, Persuasione"
+   },
+   {
+    "nome": "Cacciatore di infetti",
+    "abilita": "Armi da Mischia, Atletica, Conoscenza Infetti, Sensorialità"
+   },
+   {
+    "nome": "Studioso degli infetti",
+    "abilita": "Accademia, Conoscenza Infetti, Intuito, Medicina"
+   }
+  ],
+  "capacita": [
+   {
+    "nome": "Adattamento Selvaggio",
+    "grado": "I",
+    "forte": false,
+    "requisito": "",
+    "testo": "riduci di 10% il valore di contrazione di veleni e malattie e considera il tuo livello di irradiamento inferiore di 1 al fine di calcolare il malus ai test."
+   },
+   {
+    "nome": "Agguato Silenzioso",
+    "grado": "I",
+    "forte": false,
+    "requisito": "",
+    "testo": "ricevi +5% a Furtività e +2 ai danni inflitti con gli attacchi furtivi in corpo a corpo."
+   },
+   {
+    "nome": "Arma Capitolante",
+    "grado": "I",
+    "forte": false,
+    "requisito": "",
+    "testo": "scegli 1 arma da fuoco che possiedi: riduci di 1 grado il suo requisito di maneggiamento e ricevi +5% ai test di Armi da Fuoco e Meccanica relativi a essa. Se tale arma viene smarrita o distrutta, ricevi -10% ai test di attacco relativi alle armi da fuoco per 48 ore, al termine delle quali puoi sostituire la tua vecchia arma capitolante con una nuova."
+   },
+   {
+    "nome": "Asfalto Bruciato",
+    "grado": "I",
+    "forte": false,
+    "requisito": "",
+    "testo": "ricevi +5% a Guida e riduci di 2 il valore di Instabilità del veicolo che stai guidando (minimo 1)."
+   },
+   {
+    "nome": "Azzoppare",
+    "grado": "I",
+    "forte": true,
+    "requisito": "",
+    "testo": "ogni volta che infliggi 1 o più danni alle gambe di un bersaglio con un attacco localizzato, puoi spendere 1 PS per dimezzare il suo valore di Movimento per 1 round."
+   },
+   {
+    "nome": "Bisogna Pur Mangiare",
+    "grado": "I",
+    "forte": false,
+    "requisito": "",
+    "testo": "ricevi +10% ai test di Survivalismo relativi a procacciare e cucinare il cibo. Inoltre, puoi impiegare 10 minuti e spendere 1 PS per cucinare 1 razione di cibo in modo particolare: se lo fai, annulli la contaminazione presente in quel cibo (non il contagio zombi né le radiazioni) e mangiarlo è considerato come consumare mezza razione aggiuntiva, ma deve essere consumato entro 1 ora."
+   },
+   {
+    "nome": "Botte da Orbi",
+    "grado": "I",
+    "forte": true,
+    "requisito": "",
+    "testo": "quando dichiari un'azione di colluttazione contro un bersaglio di stazza grossa, normale o minuta, puoi spendere 1 PS e rischiare una manovra particolarmente azzardata. Se lo fai, ricevi -10% al test di attacco ma infliggi 1 lesione diretta a una zona del bersaglio a tua scelta se riesci a entrare in colluttazione."
+   },
+   {
+    "nome": "Cimelio Fortunato",
+    "grado": "I",
+    "forte": false,
+    "requisito": "",
+    "testo": "scegli 1 piccolo oggetto a cui sei legato. Fintanto che lo porti con te, ricevi +5% a 2 abilità a scelta tra Fabbricare, Imbroglio, Persuasione o Rovistare. Se tale oggetto viene smarrito o distrutto, ricevi -10% alle medesime abilità per 1 settimana, al termine della quale puoi sostituire il tuo vecchio cimelio con uno nuovo. Se lo desideri, inoltre, puoi considerare il tuo cimelio come se fosse distrutto per 24 ore per cambiare le abilità influenzate da questa capacità."
+   },
+   {
+    "nome": "Combattente da Bar",
+    "grado": "I",
+    "forte": false,
+    "requisito": "",
+    "testo": "riduci di 10% il malus ai test di attacco relativi alle armi improprie (minimo 0) e aumenti di 5% il loro range di successo critico. Inoltre, quando ottieni un successo critico in un test di attacco con tali armi, l'attacco ottiene Straziante 1."
+   },
+   {
+    "nome": "Compagna Fedele",
+    "grado": "I",
+    "forte": false,
+    "requisito": "",
+    "testo": "fintanto che stai impugnando una pistola, ricevi +5 a Strategia e +5% ai test di attacco relativi a essa contro un bersaglio entro 10 metri."
+   },
+   {
+    "nome": "Compagno Animale",
+    "grado": "I",
+    "forte": false,
+    "requisito": "",
+    "testo": "hai un animale addestrato che ti segue e ti obbedisce: un cane, un cavallo, un falco o un altro animale comune scelto con il master. Lo possiedi già addestrato: salti le fasi di avvicinamento e di riconoscimento come padrone e non hai il periodo di fiducia. Gli impartisci ordini con le normali regole (1 SR e un test di Bestialismo) e devi nutrirlo. Se muore o lo perdi, puoi addestrarne un altro con le normali regole di *Addestrare una belva* (bestiario), e per il nuovo animale il periodo di fiducia è più breve (+15% al range di fallimento critico, che cala di 2% al giorno anziché 1%)."
+   },
+   {
+    "nome": "Compagno della Morte",
+    "grado": "I",
+    "forte": false,
+    "requisito": "",
+    "testo": "al termine di ogni recupero giornaliero, devi tirare 1d6: se il risultato è 3-6, ricevi +5% a tutti i test relativi alle azioni fisiche durante un combattimento e recuperi 1 PS ogni volta che ottieni un successo critico in tali azioni; se il risultato è 1-2, ricevi -5% ai test relativi alle medesime azioni e perdi 1 PS ogni volta che ottieni un fallimento critico in tali azioni."
+   },
+   {
+    "nome": "Conoscitore di Criminali",
+    "grado": "I",
+    "forte": false,
+    "requisito": "",
+    "testo": "ricevi +1 ai danni inflitti contro gli umani vivi (+2 se combatti senza alleati o in inferiorità numerica)."
+   },
+   {
+    "nome": "Dissanguamento",
+    "grado": "I",
+    "forte": false,
+    "requisito": "",
+    "testo": "quando dichiari un attacco in corpo a corpo, puoi spendere 1 PS per far ottenere Lacerante a quell'attacco."
+   },
+   {
+    "nome": "Empatia con la Bestia",
+    "grado": "I",
+    "forte": false,
+    "requisito": "",
+    "testo": "ricevi +5% ai test di Bestialismo relativi agli animali (+10% con il tuo compagno animale, se hai la capacità Compagno Animale)."
+   },
+   {
+    "nome": "Esplosione a Frammentazione",
+    "grado": "I",
+    "forte": false,
+    "requisito": "",
+    "testo": "puoi usare una cassetta degli attrezzi per modificare 1 arma con la proprietà Deflagrazione e far ottenere Deflagrazione +1 al primo attacco effettuato con essa entro 24 ore. Ogni arma può essere alterata 1 sola volta con questa capacità."
+   },
+   {
+    "nome": "Farmacista da Campo",
+    "grado": "I",
+    "forte": false,
+    "requisito": "",
+    "testo": "quando prepari farmaci improvvisati (antidolorifici, disinfettanti, antidoti), effettui un tiro doppio. Puoi anche prepararne 2 dosi con i materiali di una, ma ognuna ha il 20% di probabilità di non funzionare."
+   },
+   {
+    "nome": "Furtività Maestra",
+    "grado": "I",
+    "forte": false,
+    "requisito": "",
+    "testo": "ricevi +5% a Furtività e Sensorialità (+10% fintanto che rimani immobile per almeno 1 minuto). Aumenta di 5% il fallimento critico dei test degli altri individui relativi alla tua individuazione."
+   },
+   {
+    "nome": "Giocoliere Letale",
+    "grado": "I",
+    "forte": false,
+    "requisito": "",
+    "testo": "puoi spendere 1 SR e 1 PS per estrarre un'arma da una casella [P]. Se usi il tuo SA successivo per effettuare un attacco con essa, ricevi +5% ai test di attacco e +1 ai danni inflitti."
+   },
+   {
+    "nome": "Guardaspalle",
+    "grado": "I",
+    "forte": true,
+    "requisito": "",
+    "testo": "puoi parare o schivare fino a 2 volte per round (anziché 1). Inoltre, puoi effettuare azioni di parata anche contro fonti di danno rivolte a un bersaglio entro 2 metri da te e di cui sei consapevole; se lo fai, ricevi +5% a Riflessi per tale azione."
+   },
+   {
+    "nome": "Guida della Natura",
+    "grado": "I",
+    "forte": false,
+    "requisito": "",
+    "testo": "fintanto che ti trovi fuori dagli insediamenti, ricevi +5% a Natura e Survivalismo e +1 ai PS massimi."
+   },
+   {
+    "nome": "Intesa col Compagno",
+    "grado": "I",
+    "forte": false,
+    "requisito": "Compagno Animale",
+    "testo": "fintanto che ti trovi entro 20 metri dal tuo animale e siete in grado di comunicare (gesti, fischi, comandi), entrambi ricevete +5 a Strategia e +5% ai test di Intuito e Sensorialità."
+   },
+   {
+    "nome": "Intuizione Decisiva",
+    "grado": "I",
+    "forte": false,
+    "requisito": "",
+    "testo": "ricevi +5% a tutti i test di Imbroglio, Intuito e Persuasione relativi agli umani vivi."
+   },
+   {
+    "nome": "Meditazione da Battaglia",
+    "grado": "I",
+    "forte": false,
+    "requisito": "",
+    "testo": "durante un combattimento, puoi spendere 1 SA e 1 PS per concentrarti sulla situazione frenetica che ti circonda e ricevere +10% a Riflessi e +5% a tutti gli altri test per 1 round."
+   },
+   {
+    "nome": "Miglioramento Letale",
+    "grado": "I",
+    "forte": true,
+    "requisito": "",
+    "testo": "puoi usare una cassetta degli attrezzi e spendere 1 PS per modificare 1 arma al pieno della sua Resistenza e farle ricevere +1 ai danni inflitti finché non subisce danni alla Resistenza. Ogni arma può essere alterata 1 sola volta con questa capacità."
+   },
+   {
+    "nome": "Occhi Aperti",
+    "grado": "I",
+    "forte": false,
+    "requisito": "",
+    "testo": "fintanto che ti trovi fuori dagli insediamenti, ricevi +5% a Intuito e Sensorialità."
+   },
+   {
+    "nome": "Ordini Offensivi",
+    "grado": "I",
+    "forte": false,
+    "requisito": "",
+    "testo": "durante un combattimento, puoi spendere 1 SR e 1 PS per far ricevere a ogni alleato entro 10 metri da te con cui sei in grado di comunicare +5% ai test di attacco oppure +1 ai danni inflitti per 1 round."
+   },
+   {
+    "nome": "Parkour",
+    "grado": "I",
+    "forte": true,
+    "requisito": "",
+    "testo": "ricevi +1 metro al Movimento e non sei ostacolato dagli ostacoli minori come scale, casse e piccoli mucchi di rifiuti."
+   },
+   {
+    "nome": "Plasmatore di Rifiuti",
+    "grado": "I",
+    "forte": false,
+    "requisito": "",
+    "testo": "puoi usare una cassetta degli attrezzi e spendere 1 PS per modificare 1 oggetto di valore irrisorio o modico, innestandogli spazzatura e fingendo che sia l'artefatto più raro mai visto. Questa operazione richiede 1 test di Imbroglio (anziché di Fabbricare). Se hai successo, aumenti di 1 la categoria di valore di quell'oggetto per 24 ore. Ogni oggetto può essere alterato 1 sola volta con questa capacità."
+   },
+   {
+    "nome": "Portafortuna del Baro",
+    "grado": "I",
+    "forte": false,
+    "requisito": "",
+    "testo": "scegli 1 oggetto piccolo e di poco valore, come un quadrifoglio, una moneta, un portachiavi o un dado. Fintanto che lo porti con te, ricevi +5% a 2 abilità a scelta tra Imbroglio, Intuito, Persuasione o Sensorialità. Se tale oggetto viene smarrito o distrutto, ricevi -10% alle medesime abilità per 1 settimana, al termine della quale puoi sostituire il tuo vecchio portafortuna con uno nuovo. Se lo desideri, inoltre, puoi considerare il tuo portafortuna come se fosse distrutto per 24 ore per cambiare le abilità influenzate da questa capacità."
+   },
+   {
+    "nome": "Preda da Vanto",
+    "grado": "I",
+    "forte": true,
+    "requisito": "",
+    "testo": "quando infliggi 1 o più danni con un attacco localizzato con un'arma da fuoco, ricevi +10% al test di attacco relativo al prossimo attacco localizzato contro il medesimo bersaglio effettuato entro 1 round. Quando ottieni un successo critico in un test di attacco localizzato con un'arma da fuoco, inoltre, ottieni Straziante 1 in quell'attacco."
+   },
+   {
+    "nome": "Promessa di Follia",
+    "grado": "I",
+    "forte": false,
+    "requisito": "",
+    "testo": "all'inizio di ogni turno, puoi spendere 1 PS per ricevere +1 ai danni inflitti con armi da fuoco, +5% ai test di attacco con armi da fuoco, -1 all'AD e -5% a Riflessi fino all'inizio del tuo turno successivo."
+   },
+   {
+    "nome": "Proteggere la Merce",
+    "grado": "I",
+    "forte": true,
+    "requisito": "",
+    "testo": "ricevi +10 chili al Peso Trasportabile. Inoltre, fintanto che equipaggi uno zaino, puoi spendere 1 SA per ottenere +1 AD fino all'inizio del tuo turno successivo. Se spendi 3 SA, ricevi +5 AD (anziché +3)."
+   },
+   {
+    "nome": "Provocazione Aperta",
+    "grado": "I",
+    "forte": false,
+    "requisito": "",
+    "testo": "durante un combattimento, puoi spendere 1 SA per provocare un bersaglio e attirare la sua attenzione: il bersaglio riceve -5% ai test di attacco contro individui diversi da te e +5% ai test di attacco contro di te, mentre tu ricevi +1 AD contro gli attacchi del bersaglio. Tale effetto termina se il bersaglio non è più in grado di vederti e udirti, se diventi incapacitato oppure se attacchi o provochi un bersaglio diverso."
+   },
+   {
+    "nome": "Resistenza al Dolore",
+    "grado": "I",
+    "forte": false,
+    "requisito": "",
+    "testo": "ogni volta che subisci 1 o più danni da una fonte di danno con la proprietà Straziante, ricevi +1 AD e +1 ai danni inflitti per ogni grado di tale proprietà per 1 round (massimo +5 AD e +5 ai danni inflitti). Inoltre, ricevi +10% ai test di Vigore per resistere agli effetti delle torture fisiche e a quelli della proprietà Straziante."
+   },
+   {
+    "nome": "Rissaiolo",
+    "grado": "I",
+    "forte": false,
+    "requisito": "",
+    "testo": "quando subisci 1 o meno lesioni da una singola fonte di danno, ricevi +1 AD contro quella fonte di danno."
+   },
+   {
+    "nome": "Sagoma da Poligono",
+    "grado": "I",
+    "forte": false,
+    "requisito": "",
+    "testo": "ricevi +2 AD contro i danni da esplosione e arma da fuoco. Ogni volta che subisci 1 o più lesioni da una fonte di danno da esplosione o arma da fuoco, ricevi +1 ai danni inflitti con il prossimo attacco con un'arma da fuoco effettuato entro 1 round."
+   },
+   {
+    "nome": "Scava e Spacca",
+    "grado": "I",
+    "forte": false,
+    "requisito": "",
+    "testo": "riduci di 10% il malus ai test di attacco relativi agli attrezzi da scavo usati come armi improprie (minimo 0). Inoltre, quando ottieni un successo critico in un test di attacco con un'arma del genere, puoi ridurre di 1 la sua Resistenza per ricevere +1 alle lesioni inflitte. Infine, ricevi +5% ai test di Fabbricare relativi agli attrezzi da scavo."
+   },
+   {
+    "nome": "Seconda Identità",
+    "grado": "I",
+    "forte": false,
+    "requisito": "",
+    "testo": "ricevi +10% ai test di Imbroglio relativi a un tuo travestimento. Inoltre, gli oggetti di taglia piccola o inferiore che nascondi nelle caselle [P] dei tuoi indumenti possono essere trovati solo in seguito a perquisizioni estremamente accurate che richiedono il superamento di un test di Rovistare [PER] -20%."
+   },
+   {
+    "nome": "Sfida col Destino",
+    "grado": "I",
+    "forte": true,
+    "requisito": "",
+    "testo": "prima di effettuare un test, puoi spendere 1 PS per ricevere +15% al test; se fallisci, considera invece il risultato come se fosse un fallimento critico."
+   },
+   {
+    "nome": "Solo Noi Due",
+    "grado": "I",
+    "forte": false,
+    "requisito": "",
+    "testo": "quando attacchi in corpo a corpo lo stesso bersaglio della tua ultima azione di attacco, ricevi +1 ai danni inflitti e +5% ai test di attacco. Quando tenti di parare o schivare un colpo dello stesso combattente che ha sferrato l'ultimo colpo che hai tentato di parare o schivare, ricevi +5% a Riflessi."
+   },
+   {
+    "nome": "Spettacolo Elementale",
+    "grado": "I",
+    "forte": false,
+    "requisito": "",
+    "testo": "ricevi +5% ai test di attacco e +1 ai danni inflitti relativi alle armi che infliggono danni esplosivi o elementali (da fuoco, elettrici o da acido)."
+   },
+   {
+    "nome": "Spulciare le Rovine",
+    "grado": "I",
+    "forte": false,
+    "requisito": "",
+    "testo": "quando effettui un test di Rovistare mentre ti trovi all'interno di un edificio abbandonato, ricevi +10% al test e puoi trovare 1 oggetto di valore irrisorio a caso aggiuntivo senza spendere alcun PS."
+   },
+   {
+    "nome": "Stalker Naturale",
+    "grado": "I",
+    "forte": false,
+    "requisito": "",
+    "testo": "ricevi +10% ai test di Survivalismo relativi a seguire le tracce di creature animali e ai test di Furtività relativi al loro pedinamento."
+   },
+   {
+    "nome": "Strumenti del Mestiere",
+    "grado": "I",
+    "forte": false,
+    "requisito": "",
+    "testo": "gli strumenti di lavoro sono importanti. Ricevi +5% ai test di Fabbricare e Meccanica relativi alle armi. Inoltre, quando ottieni un fallimento in un test relativo all'utilizzo di una cassetta degli attrezzi o di un'officina portatile, tira 1d6; con un risultato di 5-6, il kit non perde alcun utilizzo."
+   },
+   {
+    "nome": "Taglia e Cuci",
+    "grado": "I",
+    "forte": true,
+    "requisito": "",
+    "testo": "ogni volta che fai recuperare 1 o più PF con un'azione di cura (come il pronto soccorso o l'uso di un kit di pronto soccorso), fai recuperare 2 PF aggiuntivi."
+   },
+   {
+    "nome": "Tempra Furiosa",
+    "grado": "I",
+    "forte": true,
+    "requisito": "",
+    "testo": "una volta per turno, puoi spendere 1 PS per attingere alle tue risorse più estreme. Se lo fai, subisci 4 danni diretti ma puoi effettuare 1 azione di attacco da 1 SA."
+   },
+   {
+    "nome": "Terapia del Dolore",
+    "grado": "I",
+    "forte": false,
+    "requisito": "",
+    "testo": "ricevi +10% ai test di Accademia, Medicina e Natura relativi a malattie e veleni."
+   },
+   {
+    "nome": "Viaggiatore Inarrestabile",
+    "grado": "I",
+    "forte": false,
+    "requisito": "",
+    "testo": "scegli una regione che conosci bene (per esempio la tua provincia): ricevi +5% a tutti i test relativi a essa."
+   },
+   {
+    "nome": "Amico Sincero",
+    "grado": "II",
+    "forte": false,
+    "requisito": "Compagno Animale",
+    "testo": "ricevi +10% ai test di Bestialismo relativi al tuo compagno animale. Fintanto che vi trovate entro 10 metri l'uno dall'altro, inoltre, ricevete +1 metri al Movimento."
+   },
+   {
+    "nome": "Angelo Custode",
+    "grado": "II",
+    "forte": false,
+    "requisito": "",
+    "testo": "fintanto che impugni un'arma da fuoco, ricevi +5% a Riflessi, Vigore e Volontà."
+   },
+   {
+    "nome": "Anima da Pistolero",
+    "grado": "II",
+    "forte": false,
+    "requisito": "",
+    "testo": "ignori i requisiti di maneggiamento delle pistole, nonché i malus ai test di attacco relativi alle pistole con danneggiamenti alla Resistenza. Inoltre, puoi disincepparne una spendendo solo 1 SR. Infine, ricevi +10% ai test di Fabbricare e Meccanica relativi alle pistole."
+   },
+   {
+    "nome": "Bibliofilo",
+    "grado": "II",
+    "forte": false,
+    "requisito": "",
+    "testo": "quando effettui un test relativo alla raccolta di informazioni su un argomento accademico (scientifico, storico, letterario e così via) dopo aver consultato libri, riviste o saggi sull'argomento per almeno 1 ora, puoi tirare due volte e scegliere il risultato migliore. Se lo superi, inoltre, recuperi 1 PS."
+   },
+   {
+    "nome": "Bilanciamento Capitolante",
+    "grado": "II",
+    "forte": false,
+    "requisito": "",
+    "testo": "fintanto che stai usando un'arma da fuoco che non ha subito danni alla propria Resistenza, aumenti di 5% il range di successo critico dei test di attacco e l'attacco ottiene Straziante 1; fintanto che stai usando un'arma da fuoco che ha subito danni alla propria Resistenza, ricevi +2 ai danni inflitti per ogni punto di Resistenza perso."
+   },
+   {
+    "nome": "Carte False",
+    "grado": "II",
+    "forte": false,
+    "requisito": "",
+    "testo": "ricevi +10% ai test di Imbroglio e Manualità che richiedono l'uso delle mani."
+   },
+   {
+    "nome": "Cicatrici Maestre",
+    "grado": "II",
+    "forte": false,
+    "requisito": "",
+    "testo": "ricevi +10% ai test di Medicina relativi a te stesso. Al termine di ogni recupero giornaliero, inoltre, recuperi 1 PR in una zona a tua scelta oppure 3 PF."
+   },
+   {
+    "nome": "Compagna di Distruzione",
+    "grado": "II",
+    "forte": false,
+    "requisito": "",
+    "testo": "scegli 1 proprietà tra Corrosivo, Folgorante, Infiammante o Ustionante: quando attacchi, se l'arma che utilizzi (o i proiettili da essa sparati) possiede tale proprietà, puoi ricevere -10% al test di attacco per aumentarla di 1 grado. Se lo desideri, inoltre, puoi ignorare gli effetti di questa capacità per 24 ore per cambiare la proprietà influenzata da essa."
+   },
+   {
+    "nome": "Confondersi tra la Folla",
+    "grado": "II",
+    "forte": false,
+    "requisito": "",
+    "testo": "fintanto che ti trovi in movimento in un ambiente invaso dalla folla, ricevi +1 AD e +10% ad Atletica, Furtività e Imbroglio. La folla può essere anche un gruppo di zombi, purché tu ti sia cosparso di sangue e interiora di zombi per coprire il tuo odore."
+   },
+   {
+    "nome": "Dritto al Problema",
+    "grado": "II",
+    "forte": true,
+    "requisito": "",
+    "testo": "aumenti di 5% il range di successo critico dei tuoi attacchi precisi a distanza; inoltre, ricevi +1 ai danni inflitti in tali attacchi per ogni SA aggiuntivo speso per essi (massimo +3). Se spendi almeno 3 SA aggiuntivi, il range di successo critico aumenta di 10% (anziché 5%) e ricevi +5 ai danni inflitti (anziché +3)."
+   },
+   {
+    "nome": "Eroe del Riciclo",
+    "grado": "II",
+    "forte": false,
+    "requisito": "",
+    "testo": "puoi spendere 2 PS per riparare 1 arma o armatura senza l'uso di una cassetta degli attrezzi: se lo fai, ricevi -15% al test di Fabbricare. In caso di fallimento critico, l'arma o armatura subisce 1 danno alla propria Resistenza per ogni utilizzo del kit che sarebbe stato necessario."
+   },
+   {
+    "nome": "Esperto di Veleni",
+    "grado": "II",
+    "forte": false,
+    "requisito": "",
+    "testo": "ricevi +10% ai test di Medicina e Natura relativi ai veleni. Inoltre, aumenti di 10% il valore di contrazione dei veleni trasmessi tramite i tuoi attacchi."
+   },
+   {
+    "nome": "Euforia Capitolante",
+    "grado": "II",
+    "forte": true,
+    "requisito": "",
+    "testo": "all'inizio del tuo turno, se impugni un'arma da fuoco, puoi spendere 2 PS per entrare in uno stato di follia momentanea. Devi usare tutti i tuoi SA del turno per effettuare attacchi con un'arma da fuoco, ma ignori il malus ai test di attacco relativo agli attacchi consecutivi e le coperture che forniscono un malus ai test di attacco pari o inferiore a -20%. Inoltre, ricevi +1 ai danni del primo attacco, +2 ai danni del secondo e +3 ai danni del terzo attacco. Se qualcosa ti impedisce di effettuare gli attacchi (come un disarmo o un inceppamento) perdi 1 PS per ogni attacco non effettuato."
+   },
+   {
+    "nome": "Figlio dei Boschi",
+    "grado": "II",
+    "forte": false,
+    "requisito": "",
+    "testo": "fintanto che ti trovi fuori dagli insediamenti, ricevi +2 ai metri di Movimento durante il giorno e +10% a Intuito e Sensorialità durante la notte."
+   },
+   {
+    "nome": "Frutti Naturali",
+    "grado": "II",
+    "forte": false,
+    "requisito": "",
+    "testo": "ricevi +10% ai test di Natura e Survivalismo relativi alla manipolazione di animali e vegetali per estrarre veleni, razioni e materiali. Inoltre, dimezzi il tempo di tali operazioni."
+   },
+   {
+    "nome": "Furia Animalesca",
+    "grado": "II",
+    "forte": false,
+    "requisito": "",
+    "testo": "quando colpisci un bersaglio con un attacco in lotta con una parte del corpo, puoi spendere 2 PS per ricevere +1 alle lesioni inflitte oppure +4 ai danni inflitti (entrambe le opzioni se ottieni un successo critico in tale attacco)."
+   },
+   {
+    "nome": "Furia Distruttiva",
+    "grado": "II",
+    "forte": true,
+    "requisito": "",
+    "testo": "ogni volta che subisci 1 o più lesioni, ricevi +1 alle lesioni inflitte con il prossimo attacco in corpo a corpo effettuato entro 1 round. Gli effetti di questa capacità non sono cumulativi. Ogni volta che ottieni un successo critico in un test di attacco in corpo a corpo, inoltre, recuperi 1 PS."
+   },
+   {
+    "nome": "Gobbo Nero",
+    "grado": "II",
+    "forte": false,
+    "requisito": "",
+    "testo": "quando qualcuno ottiene un fallimento in un test relativo a un'azione di cui eri l'unico bersaglio (come un tentativo di attacco o di intimidazione), puoi spendere 1 SR e 2 PS per considerare il risultato come un fallimento critico e rendere il bersaglio immune agli effetti di questa capacità per 1 ora."
+   },
+   {
+    "nome": "Guardiano della Squadra",
+    "grado": "II",
+    "forte": false,
+    "requisito": "",
+    "testo": "ogni alleato entro 5 metri da te con cui sei in grado di comunicare riceve +5% a Riflessi. Durante un combattimento, inoltre, puoi spendere 1 SR e 2 PS per far ricevere loro +1 AD per ogni alleato entro 5 metri da te per 1 round."
+   },
+   {
+    "nome": "Headshot",
+    "grado": "II",
+    "forte": true,
+    "requisito": "",
+    "testo": "ogni volta che infliggi 1 o più lesioni alla testa di un bersaglio con un attacco localizzato, puoi spendere 2 PS per fargli ricevere -10% a tutti i test per 1 round."
+   },
+   {
+    "nome": "Intervento di Emergenza",
+    "grado": "II",
+    "forte": false,
+    "requisito": "",
+    "testo": "puoi spendere 2 PS per rimuovere i livelli di ustione o far recuperare PR senza l'uso di un kit di pronto soccorso; se lo fai, ricevi -15% al test di Medicina. In caso di fallimento, il paziente subisce 1 lesione diretta alla zona operata per ogni utilizzo del kit che sarebbe stato necessario."
+   },
+   {
+    "nome": "Lotta Sporca",
+    "grado": "II",
+    "forte": false,
+    "requisito": "",
+    "testo": "ricevi +10% ai test relativi a una colluttazione (+15% contro animali). Fintanto che sei in colluttazione con un bersaglio, inoltre, puoi colpirlo con testate, gomitate e ginocchiate (Armi da Lotta [PRO]; 1d6 danni da impatto e 1 lesione)."
+   },
+   {
+    "nome": "Maestro della Truffa",
+    "grado": "II",
+    "forte": false,
+    "requisito": "",
+    "testo": "aumenti di 5% il range di successo critico dei test che richiedono dialettica. Ogni volta che ottieni un successo critico in tali test durante una trattativa, inoltre, recuperi 1 PS."
+   },
+   {
+    "nome": "Manutentore di Attrezzi",
+    "grado": "II",
+    "forte": false,
+    "requisito": "",
+    "testo": "puoi impiegare 5 minuti e superare un test di Manualità per aumentare di 2 gli utilizzi rimasti di una cassetta degli attrezzi o di un'officina portatile. Ogni kit può essere alterato 1 sola volta con questa capacità. Inoltre, aumenti di 5% il range di successo critico nei test relativi all'utilizzo di tali kit. Quando ottieni un successo critico in tali situazioni, recuperi 1 PS."
+   },
+   {
+    "nome": "Medicina da Campo",
+    "grado": "II",
+    "forte": false,
+    "requisito": "",
+    "testo": "ricevi +5% a Medicina (+10% ai test relativi a te stesso) e +1 ai PF che fai recuperare in seguito a un'azione di pronto soccorso (+2 se sei il bersaglio di tale azione). Inoltre, puoi estrarre e immagazzinare un veleno dal suo stato naturale o artificiale senza usare un kit da chimico, ma ricevi -10% al test di Natura relativo a esso."
+   },
+   {
+    "nome": "Medico Professionista",
+    "grado": "II",
+    "forte": true,
+    "requisito": "",
+    "testo": "aumenti di 5% il range di successo critico nei test relativi all'utilizzo dei kit medici. Quando ottieni un successo critico in tali situazioni, riduci di 1 gli utilizzi consumati del kit e fai recuperare 4 PF oppure 1 PR aggiuntivi."
+   },
+   {
+    "nome": "Medico Senza Frontiere",
+    "grado": "II",
+    "forte": true,
+    "requisito": "",
+    "testo": "puoi effettuare l'azione di pronto soccorso 3 volte al giorno (invece di 1). Inoltre, aumenti di 5% il range di successo critico nel test di Medicina relativo a tale azione."
+   },
+   {
+    "nome": "Meditazione Empatica",
+    "grado": "II",
+    "forte": false,
+    "requisito": "",
+    "testo": "puoi spendere 1 SA e 2 PS per studiare un umano vivo bersaglio e capirne i meccanismi di reazione; ricevi +5% a tutti i test relativi a esso per 1 ora o finché non usi questa capacità su un altro bersaglio."
+   },
+   {
+    "nome": "Membra d'Acciaio",
+    "grado": "II",
+    "forte": false,
+    "requisito": "",
+    "testo": "ricevi +3 ai PF massimi e +10 chili al Peso Trasportabile."
+   },
+   {
+    "nome": "Motivare le Truppe",
+    "grado": "II",
+    "forte": false,
+    "requisito": "",
+    "testo": "quando effettui un'azione scatenante, fai ricevere ai tuoi alleati con cui sei in grado di comunicare +3 AD oppure +3 ai danni inflitti. Tali bonus diminuiscono di 1 all'inizio di ogni round di combattimento dopo il primo."
+   },
+   {
+    "nome": "Nato Pronto",
+    "grado": "II",
+    "forte": false,
+    "requisito": "",
+    "testo": "aumenta di 5% il range di successo critico nei test di attacco di ogni alleato entro 10 metri con cui sei in grado di comunicare."
+   },
+   {
+    "nome": "Occhio Chirurgico",
+    "grado": "II",
+    "forte": false,
+    "requisito": "",
+    "testo": "quando effettui un attacco localizzato, ricevi +1 ai danni inflitti. Ogni volta che ottieni un successo critico in un test di attacco relativo a un attacco localizzato, inoltre, ricevi +1 alle lesioni inflitte."
+   },
+   {
+    "nome": "Occhio di Fulmine",
+    "grado": "II",
+    "forte": true,
+    "requisito": "",
+    "testo": "quando dichiari un'azione scatenante, puoi spendere 2 PS per ricevere +10% al test di Strategia; se l'azione scatenante è un attacco, inoltre, questo ottiene Straziante 2."
+   },
+   {
+    "nome": "Ordigno Improvvisato",
+    "grado": "II",
+    "forte": false,
+    "requisito": "",
+    "testo": "puoi spendere 1 SA e 2 PS per consumare 5 utilizzi di una cassetta degli attrezzi o di un'officina portatile che possiedi, mettere insieme al volo un ordigno artigianale (cavi, polvere da sparo, liquidi infiammabili) e lanciarlo (Armi a Distanza [PRO]; 2d4 danni da esplosione e 2 lesioni; Deflagrazione 1)."
+   },
+   {
+    "nome": "Pugni Senza Pietà",
+    "grado": "II",
+    "forte": false,
+    "requisito": "",
+    "testo": "i tuoi attacchi con parti del corpo (calci, pugni, testate e così via) sono modificati dal parametro di Forza per intero (anziché dalla metà di tale valore) e perdono la proprietà Rottura. Inoltre, ricevi +1 ai danni inflitti con tali attacchi."
+   },
+   {
+    "nome": "Roulette Russa",
+    "grado": "II",
+    "forte": true,
+    "requisito": "",
+    "testo": "ogni volta che ottieni un successo critico in un test di attacco con un unico bersaglio, il bersaglio perde 1 SA e 1 SR (se non ne possiede, li perde nel suo turno successivo). Ogni volta che ottieni un fallimento critico in un test di attacco, tuttavia, perdi immediatamente 1 SA (se non ne possiedi, perdi 1 SA nel tuo turno successivo)."
+   },
+   {
+    "nome": "Sabotatore",
+    "grado": "II",
+    "forte": false,
+    "requisito": "",
+    "testo": "puoi spendere 1 SA per manipolare un oggetto che stai toccando ed effettuare un test di Manualità; se lo superi, ogni fonte di danno che bersaglia quell'oggetto aumenta di 5% il range di successo critico e riceve +1 alle lesioni inflitte per 1 round. Gli effetti di questa capacità non sono cumulativi."
+   },
+   {
+    "nome": "Schiacciasassi",
+    "grado": "II",
+    "forte": false,
+    "requisito": "",
+    "testo": "dopo aver inflitto 1 o più danni con un'azione di carica contro un bersaglio di stazza grossa, normale o minuta, puoi spendere 2 PS per buttare a terra il bersaglio o spingerlo di un massimo di 2 metri (a discrezione del master)."
+   },
+   {
+    "nome": "Scudo Umano",
+    "grado": "II",
+    "forte": true,
+    "requisito": "",
+    "testo": "durante un combattimento, puoi spendere 1 SR e 2 PS per diventare il nuovo bersaglio di una fonte di danno originariamente diretta a un altro bersaglio entro 2 metri da te di cui sei consapevole e ricevere +3 AD contro quell'attacco."
+   },
+   {
+    "nome": "Seguace Esemplare",
+    "grado": "II",
+    "forte": false,
+    "requisito": "Compagno Animale",
+    "testo": "fintanto che ti trovi entro 20 metri dal tuo compagno animale e sei in grado di comunicare con esso, esso riceve +1 metri al Movimento, +5 ai PF massimi e +5% a tutti i test."
+   },
+   {
+    "nome": "Serpente",
+    "grado": "II",
+    "forte": false,
+    "requisito": "",
+    "testo": "aumenti di 5% il range di successo critico dei tuoi attacchi furtivi. Quando ottieni un successo critico in un test relativo a un attacco furtivo in corpo a corpo, inoltre, puoi spendere 1 SR per effettuare 1 azione di colluttazione contro il medesimo bersaglio."
+   },
+   {
+    "nome": "Teppista Latitante",
+    "grado": "II",
+    "forte": false,
+    "requisito": "",
+    "testo": "ricevi +5% ai test di Furtività e Atletica; tali valori raddoppiano durante una fuga. Inoltre, i tuoi attacchi furtivi in mischia ottengono la proprietà Straziante 1."
+   },
+   {
+    "nome": "Timore Reverenziale",
+    "grado": "II",
+    "forte": false,
+    "requisito": "",
+    "testo": "gli umani vivi ricevono -5% ai test di Imbroglio, Intuito e Persuasione effettuati contro di te e aumentano di 5% il range di fallimento critico di tali test; ogni volta che ottengono un fallimento critico, recuperi 1 PS."
+   },
+   {
+    "nome": "Trasportatore Eccelso",
+    "grado": "II",
+    "forte": false,
+    "requisito": "",
+    "testo": "ricevi +10 chili al tuo Peso Trasportabile e ignori i primi 5 chili di armatura indossata ai fini del calcolo dell'ingombro. Inoltre, fintanto che indossi un qualsiasi indumento, possiedi 1 casella [P] aggiuntiva."
+   },
+   {
+    "nome": "Via di Qui",
+    "grado": "II",
+    "forte": false,
+    "requisito": "",
+    "testo": "una volta per round, puoi spendere 1 SR e 2 PS per effettuare immediatamente 1 azione di movimento o per gettarti a terra. Se lo fai, il prossimo attacco effettuato contro di te entro 1 round riceve -10% al test di attacco."
+   },
+   {
+    "nome": "Vita di Comunità",
+    "grado": "II",
+    "forte": false,
+    "requisito": "",
+    "testo": "fintanto che ti trovi all'interno di una comunità o di un rifugio di sopravvissuti, ricevi +5% a Intuito, Persuasione e Sensorialità (+10% durante una trattativa commerciale)."
+   },
+   {
+    "nome": "Al Centro del Mirino",
+    "grado": "III",
+    "forte": false,
+    "requisito": "",
+    "testo": "ricevi +10% ai test di attacco relativi agli attacchi localizzati (+15% contro animali)."
+   },
+   {
+    "nome": "Arsenale Portatile",
+    "grado": "III",
+    "forte": false,
+    "requisito": "",
+    "testo": "estrarre (o riporre) un'arma da una casella [P] ti richiede di spendere 1 SR (anziché 1 SA). Inoltre, consideri tutte le armi di taglia molto grande o inferiore di 1 stazza inferiore ai fini di calcolare lo spazio occupato, il loro utilizzo in colluttazione e i tempi necessari per disincepparle."
+   },
+   {
+    "nome": "Benedetto dalla Sorte",
+    "grado": "III",
+    "forte": true,
+    "requisito": "",
+    "testo": "aumenti di 5% il range di successo critico di tutti i tuoi test."
+   },
+   {
+    "nome": "Bestia Feroce",
+    "grado": "III",
+    "forte": false,
+    "requisito": "Compagno Animale",
+    "testo": "fintanto che ti trovi entro 20 metri dal tuo compagno animale e sei in grado di comunicare con esso, esso riceve +1 ai danni inflitti (+2 in caso di attacchi in carica) e +1 AD. Quando ottiene un successo critico in un test di attacco, inoltre, recuperi 1 PS."
+   },
+   {
+    "nome": "Bisogni Soddisfatti",
+    "grado": "III",
+    "forte": false,
+    "requisito": "",
+    "testo": "una volta per recupero giornaliero, quando tu o un'altra creatura entro 1 metro da te state per aumentare i giorni in un riquadro tra Fame, Sete o Sonno, puoi spendere 3 PS ed effettuare un test di Medicina [SAL] -20%. Se lo superi, ignora 1 dei bisogni non soddisfatti del paziente (che subisce comunque gli effetti dei giorni segnati attualmente nel riquadro)."
+   },
+   {
+    "nome": "Bruma Sfuggente",
+    "grado": "III",
+    "forte": false,
+    "requisito": "",
+    "testo": "ogni volta che effettui un attacco furtivo, puoi spendere 3 PS per effettuare un test di Furtività; se lo superi, resti nascosto e nessuno è in grado di comprendere da dove è provenuto l'attacco. A discrezione del master, in alcune situazioni questa capacità potrebbe non essere applicabile (per esempio, se sei appena saltato addosso al bersaglio da un albero)."
+   },
+   {
+    "nome": "Carota e Bastone",
+    "grado": "III",
+    "forte": false,
+    "requisito": "Compagno Animale",
+    "testo": "riduci di 10% il valore di Ribellione di ogni creatura (minimo 1%) e ignori il malus al range di fallimento critico relativo ai giorni di addestramento. Inoltre, quando impartisci ordini al tuo compagno animale, puoi ricevere -20% al test di Bestialismo per costringerlo a compiere un'azione estremamente pericolosa o contro la sua indole. Durante il tuo primo turno di un combattimento, infine, puoi impartirgli un ordine senza spendere SR."
+   },
+   {
+    "nome": "Cavia da Interrogatorio",
+    "grado": "III",
+    "forte": false,
+    "requisito": "",
+    "testo": "ricevi +15% ai test di Medicina, Intuito e Persuasione relativi a un umano vivo reso inoffensivo (come un nemico legato a una sedia e pronto per essere interrogato). Ogni volta che ottieni un successo critico in un test relativo a tale creatura, inoltre, recuperi 1 PS."
+   },
+   {
+    "nome": "Cieca Fortuna",
+    "grado": "III",
+    "forte": false,
+    "requisito": "",
+    "testo": "quando stai per essere l'unico bersaglio di un attacco in corpo a corpo, puoi spendere 1 SA e 3 PS per scegliere 1 creatura bersaglio entro 2 metri da te che diventa il nuovo bersaglio dell'attacco. L'attaccante riceve -10% al test di attacco per questo attacco."
+   },
+   {
+    "nome": "Colosso Inamovibile",
+    "grado": "III",
+    "forte": false,
+    "requisito": "",
+    "testo": "ricevi +1 AD (+2 se non possiedi armature nella zona colpita). Inoltre, quando stai per subire 1 o più lesioni a braccia o gambe da una singola fonte di danno, riduci di 1 tali lesioni."
+   },
+   {
+    "nome": "Conosco Questo Posto",
+    "grado": "III",
+    "forte": true,
+    "requisito": "",
+    "testo": "mentre ti trovi all'interno di un edificio abbandonato, puoi impiegare 10 minuti e spendere 3 PS per studiare un'area fino a 600 metri quadrati (anche a distanza, se la vista te lo permette) e ottenere alcuni benefici per 8 ore fintanto che ti trovi in quella zona. Quando effettui un test relativo a un oggetto rinvenuto in questa zona (per conoscerne la storia o comprenderne la funzione) o all'edificio stesso (per trovare eventuali stanze nascoste od orientarti al suo interno) puoi tirare due volte e scegliere il risultato migliore. Inoltre, ricevi +1 metri al Movimento, +5% ad Atletica, Furtività e Sensorialità e aumenti di 20% il malus ai test di attacco relativo alle coperture dietro cui ti ripari."
+   },
+   {
+    "nome": "Controrissa",
+    "grado": "III",
+    "forte": true,
+    "requisito": "",
+    "testo": "quando una creatura sta per effettuare un'azione di attacco in corpo a corpo o di colluttazione contro di te, puoi spendere 1 SR e 3 PS per effettuare immediatamente un'azione di colluttazione da 1 SA bersagliando l'autore dell'attacco originale. Tale azione riceve -15% al test di attacco."
+   },
+   {
+    "nome": "Direttive Supreme",
+    "grado": "III",
+    "forte": true,
+    "requisito": "",
+    "testo": "durante un combattimento, puoi spendere 1 SA per incitare un alleato entro 10 metri da te con cui sei in grado di comunicare; quell'alleato può effettuare immediatamente 1 azione da 1 SA; se effettua un attacco, riceve +10% al test di attacco e +2 ai danni inflitti."
+   },
+   {
+    "nome": "Dritto al Cuore",
+    "grado": "III",
+    "forte": true,
+    "requisito": "",
+    "testo": "ogni volta che infliggi 1 o più danni al torso di un bersaglio con un attacco localizzato, puoi spendere 3 PS per fargli ricevere -3 AD per 1 round."
+   },
+   {
+    "nome": "Eroe Inafferrabile",
+    "grado": "III",
+    "forte": false,
+    "requisito": "",
+    "testo": "ricevi +10% a Riflessi (+15% fintanto che non ci sono alleati entro 5 metri da te). Ogni volta che schivi una fonte di danno con successo, inoltre, puoi muoverti di 2 metri."
+   },
+   {
+    "nome": "Esperto di Lanci",
+    "grado": "III",
+    "forte": false,
+    "requisito": "",
+    "testo": "ricevi +10% ai test di attacco di lancio e aumenti di 5 metri la gittata del lancio (10 metri in caso di lancio a parabola). Inoltre, estrarre un'arma da lancio da una casella [P] ti richiede di spendere 1 SR (anziché 1 SA)."
+   },
+   {
+    "nome": "Esplosivo Chimico",
+    "grado": "III",
+    "forte": false,
+    "requisito": "",
+    "testo": "puoi usare una cassetta degli attrezzi (2 utilizzi) e spendere 3 PS per modificare 1 arma con la proprietà Deflagrazione e farle ricevere 1 proprietà a scelta tra Corrosivo 2, Folgorante 2 oppure Infiammante 2 per 24 ore. Ogni arma può essere alterata 1 sola volta con questa capacità."
+   },
+   {
+    "nome": "Faccia di Pietra",
+    "grado": "III",
+    "forte": false,
+    "requisito": "",
+    "testo": "gli umani vivi ricevono -10% ai test di Imbroglio, Intuito e Persuasione effettuati contro di te. Ogni volta che uno di loro ottiene un fallimento critico in uno di quei test effettuati contro di te, recuperi 1 PS."
+   },
+   {
+    "nome": "Falco",
+    "grado": "III",
+    "forte": true,
+    "requisito": "",
+    "testo": "finché sei in grado di utilizzare i tuoi sensi, puoi tentare di parare o schivare anche gli attacchi furtivi e ricevi +2 AD contro tali attacchi."
+   },
+   {
+    "nome": "Fantasma Lottatore",
+    "grado": "III",
+    "forte": false,
+    "requisito": "",
+    "testo": "ricevi +10% ai test relativi alle azioni di colluttazione o per divincolarsi, e tutte le tue fonti di danno in colluttazione ottengono Straziante 1. Ogni volta che ti divincoli da una colluttazione, inoltre, puoi spendere 1 SR e 3 PS per effettuare immediatamente 1 azione di movimento oppure 1 azione di colluttazione contro l'attaccante."
+   },
+   {
+    "nome": "Ferite Sanguinanti",
+    "grado": "III",
+    "forte": true,
+    "requisito": "",
+    "testo": "ogni volta che infliggi 1 o più danni con un attacco localizzato, raddoppi i danni relativi alla zona."
+   },
+   {
+    "nome": "Forza nel Numero",
+    "grado": "III",
+    "forte": false,
+    "requisito": "",
+    "testo": "durante un combattimento, ogni volta che un alleato entro 10 metri con cui sei in grado di comunicare ottiene un successo critico, recuperi 1 PS."
+   },
+   {
+    "nome": "Fuoco e Fiamme",
+    "grado": "III",
+    "forte": true,
+    "requisito": "",
+    "testo": "quando ottieni un successo critico in un test di attacco con un'arma da fuoco, ricevi +1 alle lesioni inflitte in quell'attacco; quando ottieni un fallimento critico in un test di attacco con un'arma da fuoco, ricevi +1 alle lesioni inflitte nel prossimo attacco con un'arma da fuoco effettuato entro 1 round."
+   },
+   {
+    "nome": "Guerrigliero Assoluto",
+    "grado": "III",
+    "forte": false,
+    "requisito": "",
+    "testo": "ogni volta che infliggi 1 o più danni a una creatura bersaglio con un'arma da fuoco, puoi spendere 3 PS per incitare i tuoi compagni. Se lo fai, tu e ogni alleato entro 10 metri in grado di vederti o udirti ricevete +15% al prossimo test di attacco con un'arma da fuoco effettuato entro 1 minuto; se un tuo alleato ottiene un successo critico in quel test, inoltre, recupera 1 PS."
+   },
+   {
+    "nome": "Intercambio Letale",
+    "grado": "III",
+    "forte": true,
+    "requisito": "",
+    "testo": "puoi usare un'officina portatile per modificare 1 arma senza danni alla propria Resistenza e fonderla assieme a una seconda arma senza danni alla propria Resistenza, unendone i meccanismi e mantenendone la maneggevolezza (per esempio un fucile con baionetta o una mazza con lama). Il peso della nuova arma sarà pari al 75% della somma dei due pesi (arrotondando per difetto) mentre il requisito di maneggiamento sarà di 1 categoria superiore al requisito di maneggiamento maggiore tra le due armi. Una volta equipaggiata, puoi spendere 1 SR per cambiare profilo dell'arma. Inoltre, aumenti di 5% il range di successo critico nei test di attacco relativi a essa. Ogni volta che ottieni un successo critico in tali test, ricevi +1 alle lesioni inflitte e puoi cambiare profilo dell'arma al termine dell'attacco senza spendere SR."
+   },
+   {
+    "nome": "Jolly Factotum",
+    "grado": "III",
+    "forte": false,
+    "requisito": "",
+    "testo": "ricevi +5% ai test relativi alle abilità in cui sei inesperto, addestrato o esperto."
+   },
+   {
+    "nome": "La Pratica Rende Perfetti",
+    "grado": "III",
+    "forte": true,
+    "requisito": "",
+    "testo": "quando stai per effettuare un test di abilità, puoi spendere 3 PS per considerare il tuo grado di competenza in quell'abilità superiore di 1 (massimo leggendario). Questo ti permette anche di compiere azioni che normalmente non potresti compiere a causa del tuo grado di competenza non sufficiente. Se ottieni un fallimento in tale test di abilità, tuttavia, ricevi -5% a quell'abilità e non puoi usare di nuovo questa capacità su di essa per 24 ore."
+   },
+   {
+    "nome": "Ladro del Tempo",
+    "grado": "III",
+    "forte": false,
+    "requisito": "",
+    "testo": "quando dichiari un'azione scatenante, ricevi +10% al test di Strategia; come parte di tale azione scatenante, inoltre, puoi spendere 1d3 SA (anziché 1 SA) prima che abbia inizio lo scontro, ma solo se usi tali SA per effettuare attacchi con armi da fuoco."
+   },
+   {
+    "nome": "Lucidità nella Furia",
+    "grado": "III",
+    "forte": false,
+    "requisito": "",
+    "testo": "durante un combattimento, ricevi +10% a Volontà e Vigore (+15% se possiedi meno del 20% dei tuoi PF massimi, arrotondando per eccesso)."
+   },
+   {
+    "nome": "Massacro Ininterrotto",
+    "grado": "III",
+    "forte": false,
+    "requisito": "",
+    "testo": "puoi usare un'officina portatile per modificare 1 arma senza danni alla propria Resistenza per aumentare del 50% la capienza del suo caricatore (l'aumento di peso è a discrezione del master). Ogni arma può essere alterata 1 sola volta con questa capacità. Inoltre, riduci di 1 SA i costi per ricaricare le armi che equipaggi (se il costo era pari a 1 SA, diventa invece 1 SR)."
+   },
+   {
+    "nome": "Morte Stordente",
+    "grado": "III",
+    "forte": false,
+    "requisito": "",
+    "testo": "tutti i tuoi attacchi furtivi ottengono Straziante 1. Quando ottieni un successo critico nel test di attacco di tali attacchi, inoltre, recuperi 1 PS."
+   },
+   {
+    "nome": "Osso Duro",
+    "grado": "III",
+    "forte": false,
+    "requisito": "",
+    "testo": "ricevi +1 ai PR massimi di braccia e gambe e ignori i primi 10 chili di armatura indossata ai fini del calcolo dell'ingombro."
+   },
+   {
+    "nome": "Pelle Dura",
+    "grado": "III",
+    "forte": false,
+    "requisito": "",
+    "testo": "ricevi +1 AD (+2 AD fintanto che ti trovi fuori dagli insediamenti). Inoltre, ignori gli effetti di un veleno o di una malattia contratta per 1 ora dopo la contrazione."
+   },
+   {
+    "nome": "Picchiata del Falco",
+    "grado": "III",
+    "forte": false,
+    "requisito": "",
+    "testo": "ricevi +15% a Intuito. Inoltre, ricevi +5% ai test di attacco e +1 ai danni inflitti per ogni 5 metri di altitudine in più del bersaglio (massimo +25% e +5)."
+   },
+   {
+    "nome": "Poker Face",
+    "grado": "III",
+    "forte": false,
+    "requisito": "",
+    "testo": "gli altri umani vivi ricevono -15% ai test di attacco e a quelli di Intuito effettuati contro di te."
+   },
+   {
+    "nome": "Questo Lo Prendo Io",
+    "grado": "III",
+    "forte": false,
+    "requisito": "",
+    "testo": "quando effettui un attacco localizzato contro un oggetto, ricevi +1 alle lesioni inflitte. Inoltre, riduci di 1 il costo in SA per disarmare, strappare pezzi di armatura o recuperare oggetti dalle caselle [P] durante una colluttazione e ricevi +10% al test di Forza relativo a tali azioni."
+   },
+   {
+    "nome": "Reazione Anticipata",
+    "grado": "III",
+    "forte": true,
+    "requisito": "",
+    "testo": "quando qualcuno dichiara un attacco in corpo a corpo contro di te o contro un alleato entro 1 metro da te, puoi spendere 1 SR e 3 PS per effettuare immediatamente un'azione di attacco da 1 SA bersagliando l'autore dell'attacco originale. Tale attacco riceve -15% ai test di attacco."
+   },
+   {
+    "nome": "Ricorda Chi Sei",
+    "grado": "III",
+    "forte": false,
+    "requisito": "",
+    "testo": "ricevi +1 AD contro gli umani vivi (+2 AD se stai combattendo senza alcun alleato o se tu o il tuo gruppo siete in inferiorità numerica)."
+   },
+   {
+    "nome": "Selettività Imprenditoriale",
+    "grado": "III",
+    "forte": false,
+    "requisito": "",
+    "testo": "scegli 3 categorie di beni (alcuni esempi: abitazioni, alcolici, animali, armature, armi da fuoco, droghe, elettronica, libri, medicinali, utensili da lavoro, veicoli, viveri, vestiti e così via). Ricevi +15% a tutti i test relativi a ricerche, falsificazioni e trattative riguardanti gli oggetti di tali categorie."
+   },
+   {
+    "nome": "Serpe Assassina",
+    "grado": "III",
+    "forte": false,
+    "requisito": "",
+    "testo": "ricevi +10 a Strategia. Inoltre, puoi estrarre un'arma di taglia media o inferiore da una casella [P] spendendo 1 SR (anziché 1 SA)."
+   },
+   {
+    "nome": "Smanettone",
+    "grado": "III",
+    "forte": false,
+    "requisito": "",
+    "testo": "con gli attrezzi adatti, puoi impiegare 10 minuti ed effettuare un test di Elettronica su un congegno elettrico o elettronico che stai toccando, per farlo funzionare a tuo piacimento: forzare una serratura elettronica, riavviare un generatore, accendere un veicolo senza chiavi, spegnere o attivare un allarme. Malus secondo la complessità del congegno, a discrezione del master (indicativamente da -5% a -40%)."
+   },
+   {
+    "nome": "Spettro Infiltratore",
+    "grado": "III",
+    "forte": false,
+    "requisito": "",
+    "testo": "ricevi +15% ai test di Survivalismo relativi a seguire le tracce di umani vivi e ai test di Furtività relativi al loro pedinamento, mentre tali creature ricevono -15% ai test di Survivalismo relativi a seguire le tue tracce e ai test di Furtività relativi al tuo pedinamento."
+   },
+   {
+    "nome": "Stringere i Denti",
+    "grado": "III",
+    "forte": false,
+    "requisito": "",
+    "testo": "puoi impiegare 1 minuto e spendere 3 PS per farti forza. Per 1 ora ignori i malus ai test causati da veleni e malattie contratti (gli altri effetti restano, la sostanza non viene debellata e il suo decorso continua)."
+   },
+   {
+    "nome": "Terapia Intensiva",
+    "grado": "III",
+    "forte": true,
+    "requisito": "",
+    "testo": "ogni volta che fai recuperare 1 o più PR con un'azione di cura (come il pronto soccorso o l'uso di un kit di pronto soccorso), fai recuperare 1 PR aggiuntivo."
+   },
+   {
+    "nome": "Ultimo Baluardo",
+    "grado": "III",
+    "forte": false,
+    "requisito": "",
+    "testo": "ricevi +3 ai PF massimi. Inoltre, quando i tuoi PF raggiungono 0 o meno, puoi scegliere di non cadere a terra incapacitato e restare in piedi ad agire normalmente. Continui a fare il tiro salvezza su Vigore ogni turno (se fallisci perdi 1d4 PF), ma finché resti in piedi i successi **non contano** per stabilizzarti; il fallimento critico ti uccide come di regola. La morte sopraggiunge comunque a -SAL PF."
+   },
+   {
+    "nome": "Unione con la Belva",
+    "grado": "III",
+    "forte": false,
+    "requisito": "",
+    "testo": "ricevi +10% a Bestialismo e a tutti i test relativi agli animali effettuati durante un combattimento (attacchi, schivate e così via). Inoltre, aumenti di 5% il range di successo critico di tali test."
+   },
+   {
+    "nome": "Uomo Senza Sonno",
+    "grado": "III",
+    "forte": false,
+    "requisito": "",
+    "testo": "ogni 24 ore, hai bisogno di dormire almeno 4 ore (invece di 6) e ti bastano 2 ore di sonno (invece di 3) per diminuire di 1 giorno il riquadro corrispondente. Al termine di ogni riposo completo, se hai dormito almeno 6 ore nelle 24 ore precedenti e non ci sono giorni segnati nel riquadro corrispondente, ricevi +10% a Sensorialità per 24 ore."
+   },
+   {
+    "nome": "Vero Sopravvissuto",
+    "grado": "III",
+    "forte": false,
+    "requisito": "",
+    "testo": "fintanto che ti trovi fuori dagli insediamenti, ricevi +15% a Survivalismo e +3 ai PS massimi."
+   }
+  ],
+  "doti": [
+   {
+    "nome": "Artificiere del Devasto",
+    "prerequisiti": "A. a Distanza (A), A. da Fuoco (A)",
+    "gradi": {
+     "I": "Con armi a distanza +5% agli attacchi localizzati e precisi; -5% al malus degli attacchi successivi nel round.",
+     "II": "Critico con arma a distanza: +1 lesione.",
+     "III": "Quando una creatura in gittata fallisce una schivata, 1 SR e 3 PS per attaccarla (-15%)."
+    }
+   },
+   {
+    "nome": "Artigiano Apocalittico",
+    "prerequisiti": "Armi da Fuoco (E), Meccanica (A)",
+    "gradi": {
+     "I": "CC delle operazioni di crafting sulle armi -1 (min 1); 1 PS per tiro doppio una volta per operazione.",
+     "II": "Con la cassetta degli attrezzi modifichi o crei fino a 10 proiettili (invece di 5); fallimento critico: perdi 2 PS.",
+     "III": "Modifiche offensive a veicoli o costruzioni: +5% range critico e +1 danni (+2 se la modifica ha Resistenza piena)."
+    }
+   },
+   {
+    "nome": "Attitudine alla Razzia",
+    "prerequisiti": "Persuasione (A), Survivalismo (A)",
+    "gradi": {
+     "I": "+10% alle azioni scatenanti ostili contro umani vivi; con un critico, 1 SA extra prima dello scontro sullo stesso bersaglio.",
+     "II": "Gli umani vivi hanno -10% a Vigore contro il tuo Straziante; se falliscono, +5% al tuo prossimo attacco su di loro; fallimento critico: recuperi 1 PS.",
+     "III": "Una volta per round, se hai inflitto 15+ danni a un umano vivo nel round precedente, 3 PS per +3 danni e +1 lesione al prossimo attacco su di lui."
+    }
+   },
+   {
+    "nome": "Barricatore",
+    "prerequisiti": "Fabbricare (E), Atletica (A)",
+    "gradi": {
+     "I": "Barrichi una porta o una finestra nella metà del tempo; +10% a Fabbricare per barricate, rinforzi e chiusure. La metà del tempo vale per tutte le opere difensive e per il rattoppo; la barricata d'emergenza ti costa 1 SA per mobile invece di 2.",
+     "II": "Le barricate che costruisci hanno +1 RES e +2 Struttura.",
+     "III": "Con materiali sufficienti (2 frammenti di legno per accesso), in 1 ora rendi difendibile un piccolo edificio (una casa, un negozio): fino a 6 accessi ricevono assi inchiodate (RES 2, Str 3; con il [II] RES 3, Str 5) e il gruppo ha +10 Strategia se attaccato lì dentro."
+    }
+   },
+   {
+    "nome": "Custode del Sapere",
+    "prerequisiti": "Accademia (E), Sensorialità (A)",
+    "gradi": {
+     "I": "+1 lingua; +10% a capire **codici, mappe annotate, messaggi cifrati e segni lasciati da altri sopravvissuti** (simboli sulle porte, avvisi, segnali di gruppi).",
+     "II": "+1 lingua; 2 ore e 1 PS per leggere un libro o un manuale: +5% a 2 abilità attinenti per 24 ore.",
+     "III": "+1 lingua; 3 PS per sostituire un test di abilità basata su INT con un test di Accademia."
+    }
+   },
+   {
+    "nome": "Esemplare",
+    "prerequisiti": "un'abilità a scelta (E)",
+    "gradi": {
+     "I": "+5% a un'abilità a scelta in cui sei almeno Esperto.",
+     "II": "1 capacità di grado I in più.",
+     "III": "1 capacità di grado II in più."
+    }
+   },
+   {
+    "nome": "Essenza della Sopravvivenza",
+    "prerequisiti": "Intuito (A), Survivalismo (E)",
+    "gradi": {
+     "I": "+5% al crafting di oggetti che non siano armi o armature (+5% extra **fuori dagli insediamenti**).",
+     "II": "Cercando oggetti irrisori in cumuli, rovine o carcasse, 1 PS in meno (min 0).",
+     "III": "-5% ai valori di contrazione di malattie e veleni per ogni mezza razione di cibo e acqua consumata nelle 12 ore precedenti."
+    }
+   },
+   {
+    "nome": "Fenomeno da Baraccone",
+    "prerequisiti": "Atletica (E), Riflessi (A)",
+    "gradi": {
+     "I": "+10% a divincolarsi, attutire cadute, contorcersi.",
+     "II": "-10% al malus delle coperture dei bersagli; +1 m Movimento.",
+     "III": "+1 PRO."
+    }
+   },
+   {
+    "nome": "Figlio della Guerra",
+    "prerequisiti": "A. da Lotta (A), A. da Mischia (A)",
+    "gradi": {
+     "I": "Con armi da mischia +5% agli attacchi multipli e in carica; -5% al malus degli attacchi successivi nel round.",
+     "II": "Critico con arma da mischia: +1 lesione.",
+     "III": "Il secondo attacco di opportunità del round non ti costa PS; i tuoi attacchi di opportunità scattano anche quando una creatura **entra** in un esagono che minacci."
+    }
+   },
+   {
+    "nome": "Guerriero Corazzato",
+    "prerequisiti": "Survivalismo (A), Vigore (E)",
+    "gradi": {
+     "I": "Ignori 5 kg di armatura per l'ingombro; +5% alle parate con scudo (critico: -1 lesione alla fonte).",
+     "II": "Altri 5 kg ignorati; +1 AD quando sei colpito in una zona con armatura.",
+     "III": "Altri 5 kg ignorati; il Movimento non risente più dell'ingombro."
+    }
+   },
+   {
+    "nome": "Mente Analitica",
+    "prerequisiti": "Accademia (A), Volontà (E)",
+    "gradi": {
+     "I": "+15% ai test di pura intelligenza (enigmi, ricordi).",
+     "II": "+1 grado di addestramento in un'abilità (rispettando i limiti di livello).",
+     "III": "+1 INT."
+    }
+   },
+   {
+    "nome": "Mister Muscolo",
+    "prerequisiti": "Atletica (A), Vigore (E)",
+    "gradi": {
+     "I": "+5 kg al Peso Trasportabile e +10% ai test di pura forza.",
+     "II": "+1 danni in mischia (+2 con armi a due mani).",
+     "III": "+1 FOR."
+    }
+   },
+   {
+    "nome": "Passo tra i Morti",
+    "prerequisiti": "Furtività (A), Conoscenza Infetti (E)",
+    "gradi": {
+     "I": "+10% a Furtività per non farti notare dagli zombi.",
+     "II": "Puoi muoverti a velocità piena senza malus a Furtività contro gli zombi; in mezzo a un gruppo di zombi che non ti ha ancora notato, il primo test fallito si ripete.",
+     "III": "1 SA e 2 PS: per 1 round gli zombi che non ti hanno già individuato non ti notano anche entro 2 m, a meno che tu non attacchi o faccia rumore."
+    }
+   },
+   {
+    "nome": "Pilota Furioso",
+    "prerequisiti": "Guida (E), Riflessi (A)",
+    "gradi": {
+     "I": "+5% a Guida e al crafting di veicoli; -1 Instabilità del veicolo guidato (min 1).",
+     "II": "Sai pilotare barche e mezzi navali; le tue azioni che aumentano l'Instabilità di un altro veicolo la aumentano di 1 in più.",
+     "III": "Sai pilotare aerei leggeri ed elicotteri; alla guida +5% a Sensorialità e agli attacchi (1 PS per raddoppiare per 1 ora)."
+    }
+   },
+   {
+    "nome": "Saggiatore Tossico",
+    "prerequisiti": "Accademia (E), Medicina (A)",
+    "gradi": {
+     "I": "Valori di dipendenza dalle droghe dimezzati; +2 PS massimi per ogni droga da cui dipendi.",
+     "II": "Tagliando una droga col kit da chimico, la dipendenza della subdose non aumenta; +10% ad Accademia sulle droghe.",
+     "III": "Assumendo una droga, 1 PS e 1d4: 2-4 recuperi 5 PF o +5% ai test per 1 round; 1: 5 danni diretti e -5% per 1 round."
+    }
+   },
+   {
+    "nome": "Sana e Robusta Costituzione",
+    "prerequisiti": "Medicina (A), Vigore (E)",
+    "gradi": {
+     "I": "-5% ai valori di contrazione di malattie e veleni; +1 PF quando ricevi pronto soccorso.",
+     "II": "A fine recupero giornaliero, se Fame, Sete e Sonno sono vuoti, recuperi 1 PR in una zona con 2 o meno lesioni oppure 2 PF.",
+     "III": "+1 SAL."
+    }
+   },
+   {
+    "nome": "Sangue Freddo",
+    "prerequisiti": "Vigore (A), Volontà (E)",
+    "gradi": {
+     "I": "+10% a Volontà contro paura e orrore: orde, cadaveri, compagni morti o trasformati.",
+     "II": "Quando sei sorpreso o subisci un'imboscata, 1 PS: nel primo round non perdi slot azione per la sorpresa.",
+     "III": "Una volta per scena, quando un alleato entro 10 m che può sentirti fallisce un test di Volontà, 2 PS: lo ripete con +10%."
+    }
+   },
+   {
+    "nome": "Scout del Terreno",
+    "prerequisiti": "Natura (E), Survivalismo (A)",
+    "gradi": {
+     "I": "Scegli una categoria di terreno: lì +5% ad Atletica, Furtività, Sensorialità, Survivalismo.",
+     "II": "Lì +1 m Movimento e ignori gli ostacoli minori.",
+     "III": "Lì +10 Strategia e +10% Riflessi."
+    }
+   },
+   {
+    "nome": "Sempre all'Erta",
+    "prerequisiti": "Intuito (A), Riflessi (E)",
+    "gradi": {
+     "I": "+5 Strategia.",
+     "II": "Ti serve 1 ora di sonno in meno; dopo 5+ ore di sonno +2 Movimento e +10% Sensorialità per 4 ore.",
+     "III": "Gli attacchi furtivi contro di te non hanno bonus ad attacco, danni o critico (resti incapace di difenderti da essi)."
+    }
+   },
+   {
+    "nome": "Sesto Senso",
+    "prerequisiti": "Intuito (A), Sensorialità (E)",
+    "gradi": {
+     "I": "+10% a percepire dettagli nascosti (menzogne, doppi fondi, falsi).",
+     "II": "Se sei cieco o sordo, compensi con gli altri sensi: Sensorialità [PER] +30% per orientarti e individuare ciò che non vedi o non senti.",
+     "III": "+1 PER."
+    }
+   },
+   {
+    "nome": "Stomaco di Ferro",
+    "prerequisiti": "Survivalismo (A), Vigore (E)",
+    "gradi": {
+     "I": "+10% a Survivalismo per razionare e conservare cibo e acqua; puoi mangiare cibo scaduto o mal conservato con -10% al valore di contrazione delle malattie.",
+     "II": "Mezza razione di cibo ti basta per non aumentare la Fame, una volta ogni 2 giorni.",
+     "III": "Una volta per recupero giornaliero, 2 PS: ignori l'aumento di un giorno di Fame o di Sete."
+    }
+   },
+   {
+    "nome": "Studioso degli Infetti",
+    "prerequisiti": "Conoscenza Infetti (E), Intuito (A)",
+    "gradi": {
+     "I": "+10% a riconoscere il tipo di uno zombi e prevederne il comportamento; sai dire da quanto tempo un corpo è morto o trasformato.",
+     "II": "Dopo aver osservato uno zombi per 1 round, tu e gli alleati a cui lo spieghi avete +5% agli attacchi e alle difese contro quel tipo per la scena.",
+     "III": "2 PS: individui il punto debole di uno zombi che vedi; il tuo prossimo attacco localizzato contro di esso ha +10% e +1 lesione."
+    }
+   },
+   {
+    "nome": "Uccisore Focalizzato",
+    "prerequisiti": "secondo la categoria (vedi nota)",
+    "gradi": {
+     "I": "Scegli una categoria di creature: +1 danni contro di essa.",
+     "II": "+5% a Sensorialità, Survivalismo, Riflessi, Volontà relativi a essa.",
+     "III": "+1 lesione contro di essa."
+    }
+   },
+   {
+    "nome": "Uomo del Gruppo",
+    "prerequisiti": "Persuasione (A), Volontà (E)",
+    "gradi": {
+     "I": "Se fai parte di una comunità o di un gruppo di sopravvissuti, +5% ai test non offensivi per aiutare i suoi membri, e loro +5% per aiutare te.",
+     "II": "Scegli il tuo ruolo nel gruppo e ottieni +10% all'abilità collegata: Medicina (medico), Meccanica (meccanico), Fabbricare (artigiano), Survivalismo (cacciatore), Rovistare (razziatore), Persuasione (portavoce), Sensorialità (sentinella), Elettronica (tecnico).",
+     "III": "Una volta per round, 2 PS per tiro doppio in un test contro un membro di un altro gruppo."
+    }
+   },
+   {
+    "nome": "Via di Fuga",
+    "prerequisiti": "Atletica (E), Riflessi (A)",
+    "gradi": {
+     "I": "La ritirata ti costa 1 PS in meno (min 0).",
+     "II": "Quando ti allontani dai nemici (anche in ritirata o con il disimpegno di Atletica), +2 esagoni di Movimento.",
+     "III": "Dopo una ritirata puoi muoverti ancora senza spendere PS."
+    }
+   },
+   {
+    "nome": "Vocazione Fanatica",
+    "prerequisiti": "Accademia (A), Persuasione (E)",
+    "gradi": {
+     "I": "1 PS per tiro doppio a Imbroglio o Persuasione per predicare la tua fede.",
+     "II": "Scegli un tipo di danno: critico in attacco con esso +2 danni; critico in difesa contro di esso +2 AD.",
+     "III": "Scegli un abito religioso: indossandolo +5% Persuasione (+10% sulla tua religione); 2 PS per raddoppiare nel prossimo test."
+    }
+   }
+  ],
+  "catalogo": [
+   {
+    "nome": "Stracci",
+    "sezione": "Completi",
+    "tipo": "Completo",
+    "campi": {
+     "CC": "1",
+     "Caselle [P]": "0",
+     "Peso": "1",
+     "Valore": "Irrisorio",
+     "Note": ""
+    }
+   },
+   {
+    "nome": "Abiti comuni",
+    "sezione": "Completi",
+    "tipo": "Completo",
+    "campi": {
+     "CC": "2",
+     "Caselle [P]": "2",
+     "Peso": "1,5",
+     "Valore": "Modico",
+     "Note": "jeans, felpa, scarpe da ginnastica"
+    }
+   },
+   {
+    "nome": "Abiti eleganti",
+    "sezione": "Completi",
+    "tipo": "Completo",
+    "campi": {
+     "CC": "4",
+     "Caselle [P]": "1",
+     "Peso": "1,5",
+     "Valore": "Costoso",
+     "Note": ""
+    }
+   },
+   {
+    "nome": "Abiti da lavoro",
+    "sezione": "Completi",
+    "tipo": "Completo",
+    "campi": {
+     "CC": "3",
+     "Caselle [P]": "4",
+     "Peso": "2,5",
+     "Valore": "Ricercato",
+     "Note": "tuta o pantaloni cargo, scarpe antinfortunistiche"
+    }
+   },
+   {
+    "nome": "Abiti da escursione",
+    "sezione": "Completi",
+    "tipo": "Completo",
+    "campi": {
+     "CC": "3",
+     "Caselle [P]": "3",
+     "Peso": "2,5",
+     "Valore": "Ricercato",
+     "Note": "include 1 cappello; scarponi"
+    }
+   },
+   {
+    "nome": "Divisa",
+    "sezione": "Completi",
+    "tipo": "Completo",
+    "campi": {
+     "CC": "4",
+     "Caselle [P]": "4",
+     "Peso": "3",
+     "Valore": "Costoso",
+     "Note": "militare, di polizia o da vigile del fuoco; include 1 fondina"
+    }
+   },
+   {
+    "nome": "Cappello",
+    "sezione": "Accessori",
+    "tipo": "Accessorio",
+    "campi": {
+     "CC": "2",
+     "Peso": "0,5",
+     "Valore": "Modico",
+     "Effetto": "protegge dall'insolazione"
+    }
+   },
+   {
+    "nome": "Cappotto pesante",
+    "sezione": "Accessori",
+    "tipo": "Accessorio",
+    "campi": {
+     "CC": "3",
+     "Peso": "2",
+     "Valore": "Ricercato",
+     "Effetto": "protegge dall'assideramento"
+    }
+   },
+   {
+    "nome": "Scarpe",
+    "sezione": "Accessori",
+    "tipo": "Accessorio",
+    "campi": {
+     "CC": "2",
+     "Peso": "1",
+     "Valore": "Modico",
+     "Effetto": ""
+    }
+   },
+   {
+    "nome": "Scarponi",
+    "sezione": "Accessori",
+    "tipo": "Accessorio",
+    "campi": {
+     "CC": "2",
+     "Peso": "2",
+     "Valore": "Ricercato",
+     "Effetto": ""
+    }
+   },
+   {
+    "nome": "Tasca nascosta",
+    "sezione": "Accessori",
+    "tipo": "Accessorio",
+    "campi": {
+     "CC": "2",
+     "Peso": "—",
+     "Valore": "Ricercato",
+     "Effetto": "1 [P] solo oggetti piccoli; contenuto invisibile, si trova solo con Rovistare [PER] -20%"
+    }
+   },
+   {
+    "nome": "Piccolo (zainetto, borsa a tracolla)",
+    "sezione": "Zaini",
+    "tipo": "Zaino",
+    "campi": {
+     "Caselle": "6",
+     "CC": "1",
+     "Peso": "0,5",
+     "Valore": "Modico",
+     "Note": ""
+    }
+   },
+   {
+    "nome": "Medio (da scuola o da escursione)",
+    "sezione": "Zaini",
+    "tipo": "Zaino",
+    "campi": {
+     "Caselle": "12",
+     "CC": "2",
+     "Peso": "1",
+     "Valore": "Modico",
+     "Note": "chiusura sicura"
+    }
+   },
+   {
+    "nome": "Grande (da trekking)",
+    "sezione": "Zaini",
+    "tipo": "Zaino",
+    "campi": {
+     "Caselle": "18",
+     "CC": "2",
+     "Peso": "2",
+     "Valore": "Ricercato",
+     "Note": "tasche esterne: 2 [P]"
+    }
+   },
+   {
+    "nome": "Da spedizione (militare con telaio)",
+    "sezione": "Zaini",
+    "tipo": "Zaino",
+    "campi": {
+     "Caselle": "24",
+     "CC": "3",
+     "Peso": "3",
+     "Valore": "Costoso",
+     "Note": "tasche esterne: 2 [P]"
+    }
+   },
+   {
+    "nome": "Fondina",
+    "sezione": "Contenitori a portata di mano",
+    "tipo": "Contenitore",
+    "campi": {
+     "Caselle [P]": "1",
+     "CC": "1",
+     "Peso": "—",
+     "Valore": "Modico",
+     "Note": "un'arma della sua taglia"
+    }
+   },
+   {
+    "nome": "Fodero o aggancio da schiena",
+    "sezione": "Contenitori a portata di mano",
+    "tipo": "Contenitore",
+    "campi": {
+     "Caselle [P]": "1",
+     "CC": "1",
+     "Peso": "0,5",
+     "Valore": "Modico",
+     "Note": "un'arma grande"
+    }
+   },
+   {
+    "nome": "Marsupio",
+    "sezione": "Contenitori a portata di mano",
+    "tipo": "Contenitore",
+    "campi": {
+     "Caselle [P]": "2",
+     "CC": "1",
+     "Peso": "—",
+     "Valore": "Modico",
+     "Note": ""
+    }
+   },
+   {
+    "nome": "Cintura con portaoggetti",
+    "sezione": "Contenitori a portata di mano",
+    "tipo": "Contenitore",
+    "campi": {
+     "Caselle [P]": "2",
+     "CC": "1",
+     "Peso": "0,5",
+     "Valore": "Modico",
+     "Note": ""
+    }
+   },
+   {
+    "nome": "Bandoliera o cartucciera",
+    "sezione": "Contenitori a portata di mano",
+    "tipo": "Contenitore",
+    "campi": {
+     "Caselle [P]": "2",
+     "CC": "2",
+     "Peso": "0,5",
+     "Valore": "Ricercato",
+     "Note": "solo munizioni o oggetti piccoli; può contenere interamente 1 kit"
+    }
+   },
+   {
+    "nome": "Gilet da pesca",
+    "sezione": "Contenitori a portata di mano",
+    "tipo": "Contenitore",
+    "campi": {
+     "Caselle [P]": "4",
+     "CC": "2",
+     "Peso": "1",
+     "Valore": "Modico",
+     "Note": ""
+    }
+   },
+   {
+    "nome": "Gilet tattico",
+    "sezione": "Contenitori a portata di mano",
+    "tipo": "Contenitore",
+    "campi": {
+     "Caselle [P]": "4",
+     "CC": "3",
+     "Peso": "1,5",
+     "Valore": "Ricercato",
+     "Note": ""
+    }
+   },
+   {
+    "nome": "Razione d'acqua",
+    "sezione": "Viveri",
+    "tipo": "Viveri",
+    "campi": {
+     "Peso": "1",
+     "Valore": "Ricercato",
+     "Note": ""
+    }
+   },
+   {
+    "nome": "Razione di cibo",
+    "sezione": "Viveri",
+    "tipo": "Viveri",
+    "campi": {
+     "Peso": "1",
+     "Valore": "Modico",
+     "Note": ""
+    }
+   },
+   {
+    "nome": "Accendino",
+    "sezione": "Oggetti comuni",
+    "tipo": "Oggetto",
+    "campi": {
+     "CC": "2",
+     "Peso": "—",
+     "Valore": "Modico"
+    }
+   },
+   {
+    "nome": "Adrenalina (0,5 mg)",
+    "sezione": "Oggetti comuni",
+    "tipo": "Oggetto",
+    "campi": {
+     "CC": "1",
+     "Peso": "—",
+     "Valore": "Modico"
+    }
+   },
+   {
+    "nome": "Alcool (1 litro)",
+    "sezione": "Oggetti comuni",
+    "tipo": "Oggetto",
+    "campi": {
+     "CC": "1",
+     "Peso": "1",
+     "Valore": "Modico"
+    }
+   },
+   {
+    "nome": "Antidolorifici (5 pillole)",
+    "sezione": "Oggetti comuni",
+    "tipo": "Oggetto",
+    "campi": {
+     "CC": "1",
+     "Peso": "—",
+     "Valore": "Modico"
+    }
+   },
+   {
+    "nome": "Badile",
+    "sezione": "Oggetti comuni",
+    "tipo": "Oggetto",
+    "campi": {
+     "CC": "2",
+     "Peso": "2",
+     "Valore": "Modico"
+    }
+   },
+   {
+    "nome": "Barattolo di vernice",
+    "sezione": "Oggetti comuni",
+    "tipo": "Oggetto",
+    "campi": {
+     "CC": "1",
+     "Peso": "1,5",
+     "Valore": "Modico"
+    }
+   },
+   {
+    "nome": "Batteria per auto",
+    "sezione": "Oggetti comuni",
+    "tipo": "Oggetto",
+    "campi": {
+     "CC": "3",
+     "Peso": "15",
+     "Valore": "Costoso"
+    }
+   },
+   {
+    "nome": "Batteria per camion",
+    "sezione": "Oggetti comuni",
+    "tipo": "Oggetto",
+    "campi": {
+     "CC": "3",
+     "Peso": "35",
+     "Valore": "Costoso"
+    }
+   },
+   {
+    "nome": "Batteria per moto",
+    "sezione": "Oggetti comuni",
+    "tipo": "Oggetto",
+    "campi": {
+     "CC": "2",
+     "Peso": "3",
+     "Valore": "Ricercato"
+    }
+   },
+   {
+    "nome": "Becco Bunsen",
+    "sezione": "Oggetti comuni",
+    "tipo": "Oggetto",
+    "campi": {
+     "CC": "1",
+     "Peso": "0,5",
+     "Valore": "Ricercato"
+    }
+   },
+   {
+    "nome": "Becher, beuta, matraccio",
+    "sezione": "Oggetti comuni",
+    "tipo": "Oggetto",
+    "campi": {
+     "CC": "1",
+     "Peso": "0,5",
+     "Valore": "Modico"
+    }
+   },
+   {
+    "nome": "Binocolo",
+    "sezione": "Oggetti comuni",
+    "tipo": "Oggetto",
+    "campi": {
+     "CC": "2",
+     "Peso": "0,5",
+     "Valore": "Modico"
+    }
+   },
+   {
+    "nome": "Bisturi elettrico",
+    "sezione": "Oggetti comuni",
+    "tipo": "Oggetto",
+    "campi": {
+     "CC": "2",
+     "Peso": "0,5",
+     "Valore": "Ricercato"
+    }
+   },
+   {
+    "nome": "Borraccia",
+    "sezione": "Oggetti comuni",
+    "tipo": "Oggetto",
+    "campi": {
+     "CC": "1",
+     "Peso": "1",
+     "Valore": "Modico"
+    }
+   },
+   {
+    "nome": "Bussola",
+    "sezione": "Oggetti comuni",
+    "tipo": "Oggetto",
+    "campi": {
+     "CC": "2",
+     "Peso": "—",
+     "Valore": "Ricercato"
+    }
+   },
+   {
+    "nome": "Cacciavite",
+    "sezione": "Oggetti comuni",
+    "tipo": "Oggetto",
+    "campi": {
+     "CC": "2",
+     "Peso": "—",
+     "Valore": "Modico"
+    }
+   },
+   {
+    "nome": "Carbone attivo",
+    "sezione": "Oggetti comuni",
+    "tipo": "Oggetto",
+    "campi": {
+     "CC": "1",
+     "Peso": "0,5",
+     "Valore": "Modico"
+    }
+   },
+   {
+    "nome": "Catena (1 m)",
+    "sezione": "Oggetti comuni",
+    "tipo": "Oggetto",
+    "campi": {
+     "CC": "2",
+     "Peso": "1,5",
+     "Valore": "Modico"
+    }
+   },
+   {
+    "nome": "Centrifuga da laboratorio",
+    "sezione": "Oggetti comuni",
+    "tipo": "Oggetto",
+    "campi": {
+     "CC": "3",
+     "Peso": "4",
+     "Valore": "Ricercato"
+    }
+   },
+   {
+    "nome": "Chiave inglese",
+    "sezione": "Oggetti comuni",
+    "tipo": "Oggetto",
+    "campi": {
+     "CC": "2",
+     "Peso": "0,5",
+     "Valore": "Modico"
+    }
+   },
+   {
+    "nome": "Cloroformio (0,5 l)",
+    "sezione": "Oggetti comuni",
+    "tipo": "Oggetto",
+    "campi": {
+     "CC": "1",
+     "Peso": "0,5",
+     "Valore": "Modico"
+    }
+   },
+   {
+    "nome": "Coperta leggera",
+    "sezione": "Oggetti comuni",
+    "tipo": "Oggetto",
+    "campi": {
+     "CC": "1",
+     "Peso": "1",
+     "Valore": "Modico"
+    }
+   },
+   {
+    "nome": "Coperta pesante",
+    "sezione": "Oggetti comuni",
+    "tipo": "Oggetto",
+    "campi": {
+     "CC": "2",
+     "Peso": "2",
+     "Valore": "Ricercato"
+    }
+   },
+   {
+    "nome": "Corda di canapa (4 m)",
+    "sezione": "Oggetti comuni",
+    "tipo": "Oggetto",
+    "campi": {
+     "CC": "2",
+     "Peso": "1",
+     "Valore": "Modico"
+    }
+   },
+   {
+    "nome": "Defibrillatore",
+    "sezione": "Oggetti comuni",
+    "tipo": "Oggetto",
+    "campi": {
+     "CC": "3",
+     "Peso": "2",
+     "Valore": "Ricercato"
+    }
+   },
+   {
+    "nome": "Fornello da campo",
+    "sezione": "Oggetti comuni",
+    "tipo": "Oggetto",
+    "campi": {
+     "CC": "2",
+     "Peso": "0,5",
+     "Valore": "Modico"
+    }
+   },
+   {
+    "nome": "Imbuto separatore",
+    "sezione": "Oggetti comuni",
+    "tipo": "Oggetto",
+    "campi": {
+     "CC": "1",
+     "Peso": "—",
+     "Valore": "Modico"
+    }
+   },
+   {
+    "nome": "Ingranaggio grande",
+    "sezione": "Oggetti comuni",
+    "tipo": "Oggetto",
+    "campi": {
+     "CC": "2",
+     "Peso": "3",
+     "Valore": "Modico"
+    }
+   },
+   {
+    "nome": "Laccio emostatico",
+    "sezione": "Oggetti comuni",
+    "tipo": "Oggetto",
+    "campi": {
+     "CC": "1",
+     "Peso": "—",
+     "Valore": "Modico"
+    }
+   },
+   {
+    "nome": "Lenza da pesca (20 m)",
+    "sezione": "Oggetti comuni",
+    "tipo": "Oggetto",
+    "campi": {
+     "CC": "1",
+     "Peso": "—",
+     "Valore": "Modico"
+    }
+   },
+   {
+    "nome": "Lente d'ingrandimento",
+    "sezione": "Oggetti comuni",
+    "tipo": "Oggetto",
+    "campi": {
+     "CC": "2",
+     "Peso": "0,5",
+     "Valore": "Modico"
+    }
+   },
+   {
+    "nome": "Libro leggibile",
+    "sezione": "Oggetti comuni",
+    "tipo": "Oggetto",
+    "campi": {
+     "CC": "2",
+     "Peso": "1",
+     "Valore": "Modico (manuale utile: Ricercato)"
+    }
+   },
+   {
+    "nome": "Lingotto d'oro",
+    "sezione": "Oggetti comuni",
+    "tipo": "Oggetto",
+    "campi": {
+     "CC": "2",
+     "Peso": "1",
+     "Valore": "Ricercato"
+    }
+   },
+   {
+    "nome": "Lucchetto",
+    "sezione": "Oggetti comuni",
+    "tipo": "Oggetto",
+    "campi": {
+     "CC": "2",
+     "Peso": "0,5",
+     "Valore": "Modico"
+    }
+   },
+   {
+    "nome": "Luce chimica",
+    "sezione": "Oggetti comuni",
+    "tipo": "Oggetto",
+    "campi": {
+     "CC": "1",
+     "Peso": "—",
+     "Valore": "Modico"
+    }
+   },
+   {
+    "nome": "Manette",
+    "sezione": "Oggetti comuni",
+    "tipo": "Oggetto",
+    "campi": {
+     "CC": "2",
+     "Peso": "0,5",
+     "Valore": "Modico"
+    }
+   },
+   {
+    "nome": "Martello da chiodi",
+    "sezione": "Oggetti comuni",
+    "tipo": "Oggetto",
+    "campi": {
+     "CC": "1",
+     "Peso": "0,5",
+     "Valore": "Modico"
+    }
+   },
+   {
+    "nome": "Mazzo di carte",
+    "sezione": "Oggetti comuni",
+    "tipo": "Oggetto",
+    "campi": {
+     "CC": "2",
+     "Peso": "—",
+     "Valore": "Modico"
+    }
+   },
+   {
+    "nome": "Microscopio",
+    "sezione": "Oggetti comuni",
+    "tipo": "Oggetto",
+    "campi": {
+     "CC": "3",
+     "Peso": "2,5",
+     "Valore": "Ricercato"
+    }
+   },
+   {
+    "nome": "Mirino semplice",
+    "sezione": "Oggetti comuni",
+    "tipo": "Oggetto",
+    "campi": {
+     "CC": "1",
+     "Peso": "—",
+     "Valore": "Modico"
+    }
+   },
+   {
+    "nome": "Mirino telescopico",
+    "sezione": "Oggetti comuni",
+    "tipo": "Oggetto",
+    "campi": {
+     "CC": "2",
+     "Peso": "0,5",
+     "Valore": "Ricercato"
+    }
+   },
+   {
+    "nome": "Occhiali da sole",
+    "sezione": "Oggetti comuni",
+    "tipo": "Oggetto",
+    "campi": {
+     "CC": "1",
+     "Peso": "—",
+     "Valore": "Modico"
+    }
+   },
+   {
+    "nome": "Olio lubrificante (200 ml)",
+    "sezione": "Oggetti comuni",
+    "tipo": "Oggetto",
+    "campi": {
+     "CC": "1",
+     "Peso": "0,5",
+     "Valore": "Modico"
+    }
+   },
+   {
+    "nome": "Ombrello",
+    "sezione": "Oggetti comuni",
+    "tipo": "Oggetto",
+    "campi": {
+     "CC": "2",
+     "Peso": "0,5",
+     "Valore": "Modico"
+    }
+   },
+   {
+    "nome": "Orologio a sveglia",
+    "sezione": "Oggetti comuni",
+    "tipo": "Oggetto",
+    "campi": {
+     "CC": "2",
+     "Peso": "0,5",
+     "Valore": "Modico"
+    }
+   },
+   {
+    "nome": "Orologio da polso",
+    "sezione": "Oggetti comuni",
+    "tipo": "Oggetto",
+    "campi": {
+     "CC": "2",
+     "Peso": "—",
+     "Valore": "Ricercato"
+    }
+   },
+   {
+    "nome": "Piccone in alluminio",
+    "sezione": "Oggetti comuni",
+    "tipo": "Oggetto",
+    "campi": {
+     "CC": "2",
+     "Peso": "2",
+     "Valore": "Modico"
+    }
+   },
+   {
+    "nome": "Piede di porco",
+    "sezione": "Oggetti comuni",
+    "tipo": "Oggetto",
+    "campi": {
+     "CC": "2",
+     "Peso": "1,5",
+     "Valore": "Ricercato"
+    }
+   },
+   {
+    "nome": "Pietra focaia",
+    "sezione": "Oggetti comuni",
+    "tipo": "Oggetto",
+    "campi": {
+     "CC": "2",
+     "Peso": "—",
+     "Valore": "Modico"
+    }
+   },
+   {
+    "nome": "Pinza chirurgica",
+    "sezione": "Oggetti comuni",
+    "tipo": "Oggetto",
+    "campi": {
+     "CC": "2",
+     "Peso": "—",
+     "Valore": "Modico"
+    }
+   },
+   {
+    "nome": "Pinzatrice",
+    "sezione": "Oggetti comuni",
+    "tipo": "Oggetto",
+    "campi": {
+     "CC": "2",
+     "Peso": "0,5",
+     "Valore": "Ricercato"
+    }
+   },
+   {
+    "nome": "Pistola per colla a caldo",
+    "sezione": "Oggetti comuni",
+    "tipo": "Oggetto",
+    "campi": {
+     "CC": "2",
+     "Peso": "—",
+     "Valore": "Modico"
+    }
+   },
+   {
+    "nome": "Polvere coagulante",
+    "sezione": "Oggetti comuni",
+    "tipo": "Oggetto",
+    "campi": {
+     "CC": "1",
+     "Peso": "0,5",
+     "Valore": "Modico"
+    }
+   },
+   {
+    "nome": "Pomata per ustioni",
+    "sezione": "Oggetti comuni",
+    "tipo": "Oggetto",
+    "campi": {
+     "CC": "1",
+     "Peso": "—",
+     "Valore": "Modico"
+    }
+   },
+   {
+    "nome": "Puntatore laser",
+    "sezione": "Oggetti comuni",
+    "tipo": "Oggetto",
+    "campi": {
+     "CC": "2",
+     "Peso": "—",
+     "Valore": "Modico"
+    }
+   },
+   {
+    "nome": "Rampino",
+    "sezione": "Oggetti comuni",
+    "tipo": "Oggetto",
+    "campi": {
+     "CC": "2",
+     "Peso": "1",
+     "Valore": "Modico"
+    }
+   },
+   {
+    "nome": "Rete da pesca (2×2 m)",
+    "sezione": "Oggetti comuni",
+    "tipo": "Oggetto",
+    "campi": {
+     "CC": "1",
+     "Peso": "1,5",
+     "Valore": "Modico"
+    }
+   },
+   {
+    "nome": "Rotolo di bende",
+    "sezione": "Oggetti comuni",
+    "tipo": "Oggetto",
+    "campi": {
+     "CC": "1",
+     "Peso": "—",
+     "Valore": "Modico"
+    }
+   },
+   {
+    "nome": "Rotolo di carta vetrata",
+    "sezione": "Oggetti comuni",
+    "tipo": "Oggetto",
+    "campi": {
+     "CC": "1",
+     "Peso": "0,5",
+     "Valore": "Modico"
+    }
+   },
+   {
+    "nome": "Rotolo di nastro adesivo",
+    "sezione": "Oggetti comuni",
+    "tipo": "Oggetto",
+    "campi": {
+     "CC": "1",
+     "Peso": "0,5",
+     "Valore": "Modico"
+    }
+   },
+   {
+    "nome": "Rotolo di nastro isolante",
+    "sezione": "Oggetti comuni",
+    "tipo": "Oggetto",
+    "campi": {
+     "CC": "1",
+     "Peso": "—",
+     "Valore": "Modico"
+    }
+   },
+   {
+    "nome": "Sacco a pelo",
+    "sezione": "Oggetti comuni",
+    "tipo": "Oggetto",
+    "campi": {
+     "CC": "2",
+     "Peso": "1,5",
+     "Valore": "Ricercato"
+    }
+   },
+   {
+    "nome": "Saldatore a fiamma",
+    "sezione": "Oggetti comuni",
+    "tipo": "Oggetto",
+    "campi": {
+     "CC": "3",
+     "Peso": "2",
+     "Valore": "Ricercato"
+    }
+   },
+   {
+    "nome": "Saldatore a mano",
+    "sezione": "Oggetti comuni",
+    "tipo": "Oggetto",
+    "campi": {
+     "CC": "2",
+     "Peso": "0,5",
+     "Valore": "Modico"
+    }
+   },
+   {
+    "nome": "Scala a pioli (4 m)",
+    "sezione": "Oggetti comuni",
+    "tipo": "Oggetto",
+    "campi": {
+     "CC": "2",
+     "Peso": "8",
+     "Valore": "Modico"
+    }
+   },
+   {
+    "nome": "Sega circolare",
+    "sezione": "Oggetti comuni",
+    "tipo": "Oggetto",
+    "campi": {
+     "CC": "3",
+     "Peso": "4",
+     "Valore": "Ricercato"
+    }
+   },
+   {
+    "nome": "Segaccio",
+    "sezione": "Oggetti comuni",
+    "tipo": "Oggetto",
+    "campi": {
+     "CC": "2",
+     "Peso": "0,5",
+     "Valore": "Modico"
+    }
+   },
+   {
+    "nome": "Sigarette (20)",
+    "sezione": "Oggetti comuni",
+    "tipo": "Oggetto",
+    "campi": {
+     "CC": "1",
+     "Peso": "—",
+     "Valore": "Ricercato"
+    }
+   },
+   {
+    "nome": "Sigaro",
+    "sezione": "Oggetti comuni",
+    "tipo": "Oggetto",
+    "campi": {
+     "CC": "1",
+     "Peso": "—",
+     "Valore": "Modico"
+    }
+   },
+   {
+    "nome": "Siringa",
+    "sezione": "Oggetti comuni",
+    "tipo": "Oggetto",
+    "campi": {
+     "CC": "2",
+     "Peso": "0,5",
+     "Valore": "Modico"
+    }
+   },
+   {
+    "nome": "Smerigliatrice",
+    "sezione": "Oggetti comuni",
+    "tipo": "Oggetto",
+    "campi": {
+     "CC": "3",
+     "Peso": "2,5",
+     "Valore": "Ricercato"
+    }
+   },
+   {
+    "nome": "Stecca da frattura",
+    "sezione": "Oggetti comuni",
+    "tipo": "Oggetto",
+    "campi": {
+     "CC": "1",
+     "Peso": "—",
+     "Valore": "Modico"
+    }
+   },
+   {
+    "nome": "Stetoscopio",
+    "sezione": "Oggetti comuni",
+    "tipo": "Oggetto",
+    "campi": {
+     "CC": "2",
+     "Peso": "0,5",
+     "Valore": "Modico"
+    }
+   },
+   {
+    "nome": "Tagliola",
+    "sezione": "Oggetti comuni",
+    "tipo": "Oggetto",
+    "campi": {
+     "CC": "2",
+     "Peso": "2",
+     "Valore": "Ricercato"
+    }
+   },
+   {
+    "nome": "Tenda piccola",
+    "sezione": "Oggetti comuni",
+    "tipo": "Oggetto",
+    "campi": {
+     "CC": "1",
+     "Peso": "2",
+     "Valore": "Modico"
+    }
+   },
+   {
+    "nome": "Tenda grande",
+    "sezione": "Oggetti comuni",
+    "tipo": "Oggetto",
+    "campi": {
+     "CC": "2",
+     "Peso": "8",
+     "Valore": "Ricercato"
+    }
+   },
+   {
+    "nome": "Torcia elettrica",
+    "sezione": "Oggetti comuni",
+    "tipo": "Oggetto",
+    "campi": {
+     "CC": "3",
+     "Peso": "0,5",
+     "Valore": "Ricercato"
+    }
+   },
+   {
+    "nome": "Trapano a mano",
+    "sezione": "Oggetti comuni",
+    "tipo": "Oggetto",
+    "campi": {
+     "CC": "2",
+     "Peso": "1",
+     "Valore": "Modico"
+    }
+   },
+   {
+    "nome": "Tronchesi",
+    "sezione": "Oggetti comuni",
+    "tipo": "Oggetto",
+    "campi": {
+     "CC": "2",
+     "Peso": "0,5",
+     "Valore": "Modico"
+    }
+   },
+   {
+    "nome": "Ventilatore portatile",
+    "sezione": "Oggetti comuni",
+    "tipo": "Oggetto",
+    "campi": {
+     "CC": "2",
+     "Peso": "—",
+     "Valore": "Modico"
+    }
+   },
+   {
+    "nome": "Amaca",
+    "sezione": "Oggetti per la sopravvivenza",
+    "tipo": "Oggetto",
+    "campi": {
+     "CC": "1",
+     "Peso": "0,5",
+     "Valore": "Modico",
+     "Effetto": "dormire sollevati da terra"
+    }
+   },
+   {
+    "nome": "Antibiotici (5 pillole)",
+    "sezione": "Oggetti per la sopravvivenza",
+    "tipo": "Oggetto",
+    "campi": {
+     "CC": "1",
+     "Peso": "—",
+     "Valore": "**Ricercato**",
+     "Effetto": "senza farmacie sono preziosi. 1 ciclo = 5 pillole: guarisce ferita infetta, dissenteria, polmonite (cap. 10, §10.2)"
+    }
+   },
+   {
+    "nome": "Bengala (razzo a mano)",
+    "sezione": "Oggetti per la sopravvivenza",
+    "tipo": "Oggetto",
+    "campi": {
+     "CC": "1",
+     "Peso": "0,5",
+     "Valore": "Modico",
+     "Effetto": "luce rossa per 15 minuti, visibile a chilometri (esca); in mischia come torcia ardente: Infiammante 1"
+    }
+   },
+   {
+    "nome": "Carrello della spesa",
+    "sezione": "Oggetti per la sopravvivenza",
+    "tipo": "Oggetto",
+    "campi": {
+     "CC": "1",
+     "Peso": "15",
+     "Valore": "Irrisorio",
+     "Effetto": "porta fino a 60 kg su strada; rumore Normale"
+    }
+   },
+   {
+    "nome": "Coltello multiuso",
+    "sezione": "Oggetti per la sopravvivenza",
+    "tipo": "Oggetto",
+    "campi": {
+     "CC": "2",
+     "Peso": "—",
+     "Valore": "Modico",
+     "Effetto": "vale come cacciavite, forbici, apriscatole e cavatappi"
+    }
+   },
+   {
+    "nome": "Corda in nylon (20 m)",
+    "sezione": "Oggetti per la sopravvivenza",
+    "tipo": "Oggetto",
+    "campi": {
+     "CC": "1",
+     "Peso": "1,5",
+     "Valore": "Modico",
+     "Effetto": ""
+    }
+   },
+   {
+    "nome": "Filo spinato (10 m)",
+    "sezione": "Oggetti per la sopravvivenza",
+    "tipo": "Oggetto",
+    "campi": {
+     "CC": "1",
+     "Peso": "1,5",
+     "Valore": "Modico",
+     "Effetto": "per barricate (cap. 12)"
+    }
+   },
+   {
+    "nome": "Filtro per acqua portatile",
+    "sezione": "Oggetti per la sopravvivenza",
+    "tipo": "Oggetto",
+    "campi": {
+     "CC": "2",
+     "Peso": "0,5",
+     "Valore": "Ricercato",
+     "Effetto": "depura 50 razioni d'acqua da tossine e patogeni, poi va cambiato"
+    }
+   },
+   {
+    "nome": "Imbrago e moschettoni",
+    "sezione": "Oggetti per la sopravvivenza",
+    "tipo": "Oggetto",
+    "campi": {
+     "CC": "2",
+     "Peso": "1",
+     "Valore": "Ricercato",
+     "Effetto": "+10% ai test di Atletica per arrampicarsi o calarsi con una corda"
+    }
+   },
+   {
+    "nome": "Mascherine FFP2 (5)",
+    "sezione": "Oggetti per la sopravvivenza",
+    "tipo": "Oggetto",
+    "campi": {
+     "CC": "1",
+     "Peso": "—",
+     "Valore": "Modico",
+     "Effetto": "filtrano polveri e fumo leggero (non i gas); annullano il rischio di fluidi zombi in bocca (cap. 10, §3.1)"
+    }
+   },
+   {
+    "nome": "Megafono",
+    "sezione": "Oggetti per la sopravvivenza",
+    "tipo": "Oggetto",
+    "campi": {
+     "CC": "2",
+     "Peso": "1",
+     "Valore": "Modico",
+     "Effetto": "farsi sentire da lontano; esca rumorosa"
+    }
+   },
+   {
+    "nome": "Occhiali protettivi o visiera",
+    "sezione": "Oggetti per la sopravvivenza",
+    "tipo": "Oggetto",
+    "campi": {
+     "CC": "1",
+     "Peso": "—",
+     "Valore": "Modico",
+     "Effetto": "proteggono gli occhi da schizzi e schegge; annullano il rischio di fluidi zombi negli occhi (cap. 10, §3.1)"
+    }
+   },
+   {
+    "nome": "Pastiglie potabilizzanti (10)",
+    "sezione": "Oggetti per la sopravvivenza",
+    "tipo": "Oggetto",
+    "campi": {
+     "CC": "1",
+     "Peso": "—",
+     "Valore": "Ricercato",
+     "Effetto": "1 pastiglia depura 1 razione d'acqua in 30 minuti"
+    }
+   },
+   {
+    "nome": "Petardi (5)",
+    "sezione": "Oggetti per la sopravvivenza",
+    "tipo": "Oggetto",
+    "campi": {
+     "CC": "1",
+     "Peso": "—",
+     "Valore": "Modico",
+     "Effetto": "esca rumorosa usa e getta"
+    }
+   },
+   {
+    "nome": "Sementi (busta)",
+    "sezione": "Oggetti per la sopravvivenza",
+    "tipo": "Oggetto",
+    "campi": {
+     "CC": "1",
+     "Peso": "—",
+     "Valore": "Modico",
+     "Effetto": "per un orto (cap. 12, §9.3)"
+    }
+   },
+   {
+    "nome": "Silenziatore",
+    "sezione": "Oggetti per la sopravvivenza",
+    "tipo": "Oggetto",
+    "campi": {
+     "CC": "2",
+     "Peso": "0,5",
+     "Valore": "Ricercato",
+     "Effetto": "per pistole e fucili con canna filettata; toglie la proprietà Rumoroso a 1 arma (non alle armi a pallettoni)"
+    }
+   },
+   {
+    "nome": "Tagliabulloni",
+    "sezione": "Oggetti per la sopravvivenza",
+    "tipo": "Oggetto",
+    "campi": {
+     "CC": "2",
+     "Peso": "3",
+     "Valore": "Ricercato",
+     "Effetto": "taglia catene, lucchetti e recinzioni"
+    }
+   },
+   {
+    "nome": "Tanica vuota (20 l)",
+    "sezione": "Oggetti per la sopravvivenza",
+    "tipo": "Oggetto",
+    "campi": {
+     "CC": "1",
+     "Peso": "1,5",
+     "Valore": "Modico",
+     "Effetto": ""
+    }
+   },
+   {
+    "nome": "Telo impermeabile (3×3 m)",
+    "sezione": "Oggetti per la sopravvivenza",
+    "tipo": "Oggetto",
+    "campi": {
+     "CC": "1",
+     "Peso": "1",
+     "Valore": "Modico",
+     "Effetto": "riparo dalla pioggia, raccolta d'acqua piovana"
+    }
+   },
+   {
+    "nome": "Vitamine e integratori (30)",
+    "sezione": "Oggetti per la sopravvivenza",
+    "tipo": "Oggetto",
+    "campi": {
+     "CC": "1",
+     "Peso": "—",
+     "Valore": "Modico",
+     "Effetto": "1 al giorno: +5% ai test di contrazione delle malattie, non il Morbo né i veleni (cap. 10, §10.2)"
+    }
+   },
+   {
+    "nome": "Candele (1d6)",
+    "sezione": "Oggetti vari",
+    "tipo": "Oggetto",
+    "campi": {
+     "CC": "1",
+     "Peso": "—",
+     "Valore": "Irrisorio",
+     "Effetto": "ognuna fa luce per 6 ore in un raggio di 3 m (penombra, cap. 8, §10)"
+    }
+   },
+   {
+    "nome": "Computer portatile",
+    "sezione": "Oggetti vari",
+    "tipo": "Oggetto",
+    "campi": {
+     "CC": "3",
+     "Peso": "2",
+     "Valore": "Costoso",
+     "Effetto": "funziona con batteria carica (4 ore) o corrente; con Elettronica si leggono archivi, mappe e documenti"
+    }
+   },
+   {
+    "nome": "Estintore",
+    "sezione": "Oggetti vari",
+    "tipo": "Oggetto",
+    "campi": {
+     "CC": "2",
+     "Peso": "6",
+     "Valore": "Modico",
+     "Effetto": "spegne un incendio piccolo (un'auto, una stanza) in 1 round; come arma vedi §11"
+    }
+   },
+   {
+    "nome": "Gioielli",
+    "sezione": "Oggetti vari",
+    "tipo": "Oggetto",
+    "campi": {
+     "CC": "1",
+     "Peso": "—",
+     "Valore": "Ricercato",
+     "Effetto": "valgono come un lingotto d'oro per il baratto"
+    }
+   },
+   {
+    "nome": "Padella",
+    "sezione": "Oggetti vari",
+    "tipo": "Oggetto",
+    "campi": {
+     "CC": "1",
+     "Peso": "1",
+     "Valore": "Irrisorio",
+     "Effetto": "cucinare; come arma vedi §11"
+    }
+   },
+   {
+    "nome": "Candelotti da cava",
+    "sezione": "Oggetti vari",
+    "tipo": "Oggetto",
+    "campi": {
+     "CC": "2",
+     "Peso": "0,5",
+     "Valore": "Ricercato",
+     "Effetto": "arma da lancio: come la bomba a mano (§13), Assordante, Ordigno difettoso"
+    }
+   },
+   {
+    "nome": "Galline (1)",
+    "sezione": "Oggetti vari",
+    "tipo": "Oggetto",
+    "campi": {
+     "CC": "—",
+     "Peso": "2",
+     "Valore": "Modico",
+     "Effetto": "1 uovo ogni 2 giorni (¼ di razione di cibo) se nutrita; regole degli animali nel bestiario"
+    }
+   },
+   {
+    "nome": "Cane da guardia",
+    "sezione": "Oggetti vari",
+    "tipo": "Oggetto",
+    "campi": {
+     "CC": "—",
+     "Peso": "—",
+     "Valore": "—",
+     "Effetto": "animale da avvicinare con Bestialismo; profilo nel bestiario (vedi Compagno Animale)"
+    }
+   },
+   {
+    "nome": "Kit di pronto soccorso",
+    "sezione": "Kit",
+    "tipo": "Kit",
+    "campi": {
+     "Abilità": "Medicina",
+     "Peso": "1",
+     "Valore": "Ricercato",
+     "Usi principali": "30 min per utilizzo. 1 utilizzo: fino a 2 livelli di ustione. 1 utilizzo: 2d4 PF. 2 utilizzi: 1 PR (in una zona con 0+ PR) e 2d4 PF."
+    }
+   },
+   {
+    "nome": "Kit chirurgico",
+    "sezione": "Kit",
+    "tipo": "Kit",
+    "campi": {
+     "Abilità": "Medicina",
+     "Peso": "3",
+     "Valore": "Costoso",
+     "Usi principali": "30 min per utilizzo. 1 utilizzo: fino a 3 livelli di ustione. 1 utilizzo: 1 PR e 2d4 PF. 2 utilizzi: 2 PR e 2d4 PF +1 per grado in Medicina. 3 utilizzi: 3 PR e 3d4 PF +2 per grado. Vale anche come kit di pronto soccorso."
+    }
+   },
+   {
+    "nome": "Cassetta degli attrezzi",
+    "sezione": "Kit",
+    "tipo": "Kit",
+    "campi": {
+     "Abilità": "Fabbricare, Meccanica",
+     "Peso": "5",
+     "Valore": "Ricercato",
+     "Usi principali": "Fabbricare: riparare oggetti semplici (+1 RES, 2 utilizzi). Meccanica: ricaricare o modificare fino a 5 proiettili (vedi §14.2)."
+    }
+   },
+   {
+    "nome": "Officina portatile",
+    "sezione": "Kit",
+    "tipo": "Kit",
+    "campi": {
+     "Abilità": "Fabbricare, Meccanica, Elettronica",
+     "Peso": "15",
+     "Valore": "Prezioso",
+     "Usi principali": "Come la cassetta degli attrezzi, più lavori su metallo, armi da fuoco e veicoli. Elettronica: riparare e modificare apparecchi (2 utilizzi)."
+    }
+   },
+   {
+    "nome": "Kit da elettricista",
+    "sezione": "Kit",
+    "tipo": "Kit",
+    "campi": {
+     "Abilità": "Elettronica",
+     "Peso": "2",
+     "Valore": "Ricercato",
+     "Usi principali": "riparare un apparecchio (+1 RES, 2 utilizzi); collegare batterie, pannelli e generatori; aggirare un allarme (CC 4)"
+    }
+   },
+   {
+    "nome": "Kit da scasso",
+    "sezione": "Kit",
+    "tipo": "Kit",
+    "campi": {
+     "Abilità": "Manualità",
+     "Peso": "0,5",
+     "Valore": "Ricercato",
+     "Usi principali": "scassinare (CC metà di quello della serratura). Serrature CC 1 non richiedono kit."
+    }
+   },
+   {
+    "nome": "Armatura di fortuna",
+    "sezione": "Armature",
+    "tipo": "Armatura",
+    "campi": {
+     "CC": "1",
+     "AD": "1",
+     "RES": "1",
+     "Peso": "0,5",
+     "Valore": "Irrisorio",
+     "Zone tipiche": "braccia, gambe",
+     "Note": "riviste, cartone e nastro adesivo; si fa con Fabbricare in 1 ora; Morbida"
+    }
+   },
+   {
+    "nome": "Cuoio",
+    "sezione": "Armature",
+    "tipo": "Armatura",
+    "campi": {
+     "CC": "1",
+     "AD": "2",
+     "RES": "2",
+     "Peso": "0,5",
+     "Valore": "Modico",
+     "Zone tipiche": "tutte",
+     "Note": "giubbotto, pantaloni e stivali in pelle; Morbida"
+    }
+   },
+   {
+    "nome": "Ignifugo",
+    "sezione": "Armature",
+    "tipo": "Armatura",
+    "campi": {
+     "CC": "1",
+     "AD": "3",
+     "RES": "2",
+     "Peso": "1",
+     "Valore": "Ricercato",
+     "Zone tipiche": "tutte",
+     "Note": "tenuta da vigile del fuoco; +3 AD contro fuoco e freddo; Morbida"
+    }
+   },
+   {
+    "nome": "Antitaglio",
+    "sezione": "Armature",
+    "tipo": "Armatura",
+    "campi": {
+     "CC": "2",
+     "AD": "4",
+     "RES": "2",
+     "Peso": "0,5",
+     "Valore": "Ricercato",
+     "Zone tipiche": "braccia, gambe, torso",
+     "Note": "kevlar: guanti e maniche da macellaio, pantaloni da boscaiolo; +5 AD contro taglio; Morbida"
+    }
+   },
+   {
+    "nome": "Protezioni da moto o sportive",
+    "sezione": "Armature",
+    "tipo": "Armatura",
+    "campi": {
+     "CC": "2",
+     "AD": "3",
+     "RES": "3",
+     "Peso": "0,5",
+     "Valore": "Ricercato",
+     "Zone tipiche": "tutte",
+     "Note": "casco, paraschiena, gomitiere, ginocchiere"
+    }
+   },
+   {
+    "nome": "Antisommossa",
+    "sezione": "Armature",
+    "tipo": "Armatura",
+    "campi": {
+     "CC": "1",
+     "AD": "3",
+     "RES": "3",
+     "Peso": "1",
+     "Valore": "Ricercato",
+     "Zone tipiche": "tutte",
+     "Note": "tenuta della polizia"
+    }
+   },
+   {
+    "nome": "Lamiera",
+    "sezione": "Armature",
+    "tipo": "Armatura",
+    "campi": {
+     "CC": "2",
+     "AD": "4",
+     "RES": "4",
+     "Peso": "3",
+     "Valore": "Ricercato",
+     "Zone tipiche": "tutte",
+     "Note": "piastre fatte in casa, lamiere, chiusini; Rumorosa"
+    }
+   },
+   {
+    "nome": "Antiproiettile",
+    "sezione": "Armature",
+    "tipo": "Armatura",
+    "campi": {
+     "CC": "3",
+     "AD": "5",
+     "RES": "4",
+     "Peso": "2",
+     "Valore": "Costoso",
+     "Zone tipiche": "testa, torso, ventre",
+     "Note": "giubbotto ed elmetto in kevlar; Morbida (senza piastra balistica)"
+    }
+   },
+   {
+    "nome": "Tuta da artificiere",
+    "sezione": "Armature",
+    "tipo": "Armatura",
+    "campi": {
+     "CC": "3",
+     "AD": "4",
+     "RES": "5",
+     "Peso": "4",
+     "Valore": "Prezioso",
+     "Zone tipiche": "tutte",
+     "Note": "+5 AD contro esplosioni e fuoco; Rigida, Calda"
+    }
+   },
+   {
+    "nome": "Abiti da lavoro pesanti",
+    "sezione": "Armature",
+    "tipo": "Armatura",
+    "campi": {
+     "CC": "1",
+     "AD": "1",
+     "RES": "1",
+     "Peso": "0,5",
+     "Valore": "Irrisorio",
+     "Zone tipiche": "tutte",
+     "Note": "jeans spessi, giacca da lavoro, tuta da meccanico; Morbida"
+    }
+   },
+   {
+    "nome": "Imbottito",
+    "sezione": "Armature",
+    "tipo": "Armatura",
+    "campi": {
+     "CC": "1",
+     "AD": "2",
+     "RES": "1",
+     "Peso": "0,5",
+     "Valore": "Modico",
+     "Zone tipiche": "tutte",
+     "Note": "giubbotto imbottito, gambeson da rievocazione; +2 AD contro impatto; Morbida"
+    }
+   },
+   {
+    "nome": "Cuoio spesso",
+    "sezione": "Armature",
+    "tipo": "Armatura",
+    "campi": {
+     "CC": "1",
+     "AD": "3",
+     "RES": "2",
+     "Peso": "1",
+     "Valore": "Ricercato",
+     "Zone tipiche": "tutte",
+     "Note": "cuoio da sella o da moto pesante, cuoio bollito; Morbida"
+    }
+   },
+   {
+    "nome": "Gomma e copertoni",
+    "sezione": "Armature",
+    "tipo": "Armatura",
+    "campi": {
+     "CC": "1",
+     "AD": "2",
+     "RES": "2",
+     "Peso": "1",
+     "Valore": "Irrisorio",
+     "Zone tipiche": "braccia, gambe, torso",
+     "Note": "camere d'aria e copertoni tagliati; +2 AD contro taglio; si fa con Fabbricare; Morbida, Calda"
+    }
+   },
+   {
+    "nome": "Plastica rigida",
+    "sezione": "Armature",
+    "tipo": "Armatura",
+    "campi": {
+     "CC": "1",
+     "AD": "2",
+     "RES": "1",
+     "Peso": "0,5",
+     "Valore": "Irrisorio",
+     "Zone tipiche": "braccia, gambe",
+     "Note": "bidoni e tubi in PVC tagliati, parastinchi; si fa con Fabbricare; Fragile"
+    }
+   },
+   {
+    "nome": "Legno",
+    "sezione": "Armature",
+    "tipo": "Armatura",
+    "campi": {
+     "CC": "1",
+     "AD": "2",
+     "RES": "2",
+     "Peso": "1,5",
+     "Valore": "Irrisorio",
+     "Zone tipiche": "torso, braccia",
+     "Note": "doghe, assi, pannelli legati; si fa con Fabbricare; Rigida"
+    }
+   },
+   {
+    "nome": "Elmetto da cantiere",
+    "sezione": "Armature",
+    "tipo": "Armatura",
+    "campi": {
+     "CC": "1",
+     "AD": "2",
+     "RES": "2",
+     "Peso": "0,5",
+     "Valore": "Modico",
+     "Zone tipiche": "testa",
+     "Note": "anche caschetto da speleologia o da arrampicata"
+    }
+   },
+   {
+    "nome": "Maglia d'acciaio",
+    "sezione": "Armature",
+    "tipo": "Armatura",
+    "campi": {
+     "CC": "2",
+     "AD": "3",
+     "RES": "3",
+     "Peso": "2,5",
+     "Valore": "Costoso",
+     "Zone tipiche": "braccia, torso, ventre",
+     "Note": "cotta da rievocazione, guanti e grembiuli da macellaio, tuta antisqualo; +3 AD contro taglio e affondo; Rumorosa"
+    }
+   },
+   {
+    "nome": "Piastre d'acciaio (rievocazione)",
+    "sezione": "Armature",
+    "tipo": "Armatura",
+    "campi": {
+     "CC": "3",
+     "AD": "5",
+     "RES": "4",
+     "Peso": "4",
+     "Valore": "Costoso",
+     "Zone tipiche": "tutte",
+     "Note": "armatura da combattimento medievale sportivo (HMB); Rumorosa, Rigida"
+    }
+   },
+   {
+    "nome": "Piastra balistica (inserto)",
+    "sezione": "Armature",
+    "tipo": "Armatura",
+    "campi": {
+     "CC": "2",
+     "AD": "+1",
+     "RES": "+1",
+     "Peso": "3",
+     "Valore": "Costoso",
+     "Zone tipiche": "solo torso",
+     "Note": "inserto in acciaio o ceramica dentro un giubbotto Antiproiettile; se la RES scende si rompe la piastra e non il giubbotto; Rigida"
+    }
+   },
+   {
+    "nome": "Accetta",
+    "sezione": "Armi da corpo a corpo",
+    "tipo": "Arma",
+    "campi": {
+     "CC": "2",
+     "Abilità": "Mischia",
+     "Tipo": "taglio",
+     "Danni": "1d6+1",
+     "Les": "2",
+     "Res": "2",
+     "Speciale": "lanciabile a 10 m (Armi a Distanza), Bilanciata 1",
+     "Utilizzo": "Semplice",
+     "Peso": "1",
+     "Taglia": "M",
+     "Valore": "Modico"
+    }
+   },
+   {
+    "nome": "Ascia (da boscaiolo, antincendio)",
+    "sezione": "Armi da corpo a corpo",
+    "tipo": "Arma",
+    "campi": {
+     "CC": "3",
+     "Abilità": "Mischia",
+     "Tipo": "taglio",
+     "Danni": "2d6+1",
+     "Les": "2",
+     "Res": "2",
+     "Speciale": "Lacerante, Micidiale, Lenta 1",
+     "Utilizzo": "Complesso",
+     "Peso": "2,5",
+     "Taglia": "G",
+     "Valore": "Ricercato"
+    }
+   },
+   {
+    "nome": "Asta acchiappacani",
+    "sezione": "Armi da corpo a corpo",
+    "tipo": "Arma",
+    "campi": {
+     "CC": "2",
+     "Abilità": "Mischia",
+     "Tipo": "impatto",
+     "Danni": "1d4",
+     "Les": "1",
+     "Res": "2",
+     "Speciale": "Uncino, Asta, Portata 2; tiene uno zombi a 2 m",
+     "Utilizzo": "Semplice",
+     "Peso": "2",
+     "Taglia": "G",
+     "Valore": "Ricercato"
+    }
+   },
+   {
+    "nome": "Baionetta",
+    "sezione": "Armi da corpo a corpo",
+    "tipo": "Arma",
+    "campi": {
+     "CC": "2",
+     "Abilità": "Mischia",
+     "Tipo": "affondo/taglio",
+     "Danni": "1d6+1",
+     "Les": "1",
+     "Res": "1",
+     "Speciale": "montata su un fucile (1 SA): affondo 1d6+2, Portata 2, Adatta (montata su fucile)",
+     "Utilizzo": "Semplice",
+     "Peso": "0,5",
+     "Taglia": "P",
+     "Valore": "Modico"
+    }
+   },
+   {
+    "nome": "Bastone (manico di scopa, ramo)",
+    "sezione": "Armi da corpo a corpo",
+    "tipo": "Arma",
+    "campi": {
+     "CC": "1",
+     "Abilità": "Mischia",
+     "Tipo": "impatto",
+     "Danni": "1d6",
+     "Les": "1",
+     "Res": "1",
+     "Speciale": "Difensiva",
+     "Utilizzo": "Semplice",
+     "Peso": "1",
+     "Taglia": "G",
+     "Valore": "Modico"
+    }
+   },
+   {
+    "nome": "Coltello",
+    "sezione": "Armi da corpo a corpo",
+    "tipo": "Arma",
+    "campi": {
+     "CC": "1",
+     "Abilità": "Mischia",
+     "Tipo": "affondo/taglio",
+     "Danni": "1d6",
+     "Les": "1",
+     "Res": "1",
+     "Speciale": "Veloce 1, Occultabile",
+     "Utilizzo": "Semplice",
+     "Peso": "0,5",
+     "Taglia": "P",
+     "Valore": "Modico"
+    }
+   },
+   {
+    "nome": "Coltello a serramanico",
+    "sezione": "Armi da corpo a corpo",
+    "tipo": "Arma",
+    "campi": {
+     "CC": "1",
+     "Abilità": "Mischia",
+     "Tipo": "affondo/taglio",
+     "Danni": "1d4+1",
+     "Les": "1",
+     "Res": "1",
+     "Speciale": "chiuso occupa 1 casella da oggetto molto piccolo, Veloce 1, Occultabile",
+     "Utilizzo": "Semplice",
+     "Peso": "0,5",
+     "Taglia": "P",
+     "Valore": "Modico"
+    }
+   },
+   {
+    "nome": "Coltello da combattimento",
+    "sezione": "Armi da corpo a corpo",
+    "tipo": "Arma",
+    "campi": {
+     "CC": "2",
+     "Abilità": "Mischia",
+     "Tipo": "affondo/taglio",
+     "Danni": "1d6+1",
+     "Les": "2",
+     "Res": "2",
+     "Speciale": "Veloce 1, Affilata, Bilanciata 1",
+     "Utilizzo": "Semplice",
+     "Peso": "0,5",
+     "Taglia": "P",
+     "Valore": "Ricercato"
+    }
+   },
+   {
+    "nome": "Falce",
+    "sezione": "Armi da corpo a corpo",
+    "tipo": "Arma",
+    "campi": {
+     "CC": "2",
+     "Abilità": "Mischia",
+     "Tipo": "taglio",
+     "Danni": "1d8+1",
+     "Les": "2",
+     "Res": "1",
+     "Speciale": "Lacerante, Portata 2, Pericolosa, Sbilanciata 1, Lenta 1",
+     "Utilizzo": "Complesso",
+     "Peso": "2,5",
+     "Taglia": "G",
+     "Valore": "Modico"
+    }
+   },
+   {
+    "nome": "Forcone",
+    "sezione": "Armi da corpo a corpo",
+    "tipo": "Arma",
+    "campi": {
+     "CC": "1",
+     "Abilità": "Mischia",
+     "Tipo": "affondo",
+     "Danni": "1d6+1",
+     "Les": "1",
+     "Res": "1",
+     "Speciale": "Portata 2 (prende il posto della voce nelle armi improprie), Asta",
+     "Utilizzo": "Semplice",
+     "Peso": "2",
+     "Taglia": "G",
+     "Valore": "Modico"
+    }
+   },
+   {
+    "nome": "Frusta",
+    "sezione": "Armi da corpo a corpo",
+    "tipo": "Arma",
+    "campi": {
+     "CC": "1",
+     "Abilità": "Mischia",
+     "Tipo": "taglio",
+     "Danni": "1d4",
+     "Les": "1",
+     "Res": "1",
+     "Speciale": "Flessibile, Portata 2",
+     "Utilizzo": "Semplice",
+     "Peso": "0,5",
+     "Taglia": "M",
+     "Valore": "Modico"
+    }
+   },
+   {
+    "nome": "Guanto chiodato",
+    "sezione": "Armi da corpo a corpo",
+    "tipo": "Arma",
+    "campi": {
+     "CC": "2",
+     "Abilità": "Lotta",
+     "Tipo": "affondo/impatto",
+     "Danni": "1d4+2",
+     "Les": "2",
+     "Res": "1",
+     "Speciale": "—",
+     "Utilizzo": "Semplice",
+     "Peso": "0,5",
+     "Taglia": "M",
+     "Valore": "Ricercato"
+    }
+   },
+   {
+    "nome": "Halligan (leva da pompiere)",
+    "sezione": "Armi da corpo a corpo",
+    "tipo": "Arma",
+    "campi": {
+     "CC": "3",
+     "Abilità": "Mischia",
+     "Tipo": "affondo/impatto",
+     "Danni": "1d6+2",
+     "Les": "2",
+     "Res": "3",
+     "Speciale": "attrezzo per forzare: +10% ai test per sfondare porte, Uncino, Pesante 2",
+     "Utilizzo": "Complesso",
+     "Peso": "4",
+     "Taglia": "G",
+     "Valore": "Ricercato"
+    }
+   },
+   {
+    "nome": "Katana forgiata",
+    "sezione": "Armi da corpo a corpo",
+    "tipo": "Arma",
+    "campi": {
+     "CC": "3",
+     "Abilità": "Mischia",
+     "Tipo": "taglio",
+     "Danni": "1d8+2",
+     "Les": "2",
+     "Res": "2",
+     "Speciale": "Lacerante, Affilata, Bilanciata 1, Mortale 2",
+     "Utilizzo": "Complesso",
+     "Peso": "1",
+     "Taglia": "G",
+     "Valore": "Costoso"
+    }
+   },
+   {
+    "nome": "Lancia improvvisata",
+    "sezione": "Armi da corpo a corpo",
+    "tipo": "Arma",
+    "campi": {
+     "CC": "1",
+     "Abilità": "Mischia",
+     "Tipo": "affondo",
+     "Danni": "1d6+1",
+     "Les": "1",
+     "Res": "1",
+     "Speciale": "Portata 2, Asta",
+     "Utilizzo": "Semplice",
+     "Peso": "1,5",
+     "Taglia": "G",
+     "Valore": "Modico"
+    }
+   },
+   {
+    "nome": "Machete o mannaia",
+    "sezione": "Armi da corpo a corpo",
+    "tipo": "Arma",
+    "campi": {
+     "CC": "2",
+     "Abilità": "Mischia",
+     "Tipo": "taglio",
+     "Danni": "1d4+2",
+     "Les": "2",
+     "Res": "1",
+     "Speciale": "Affilata",
+     "Utilizzo": "Semplice",
+     "Peso": "1",
+     "Taglia": "M",
+     "Valore": "Modico"
+    }
+   },
+   {
+    "nome": "Manganello telescopico",
+    "sezione": "Armi da corpo a corpo",
+    "tipo": "Arma",
+    "campi": {
+     "CC": "1",
+     "Abilità": "Mischia",
+     "Tipo": "impatto",
+     "Danni": "1d4+1",
+     "Les": "1",
+     "Res": "1",
+     "Speciale": "Rottura; chiuso è un oggetto piccolo, Occultabile, Veloce 1",
+     "Utilizzo": "Semplice",
+     "Peso": "0,5",
+     "Taglia": "M",
+     "Valore": "Modico"
+    }
+   },
+   {
+    "nome": "Martello",
+    "sezione": "Armi da corpo a corpo",
+    "tipo": "Arma",
+    "campi": {
+     "CC": "1",
+     "Abilità": "Mischia",
+     "Tipo": "impatto",
+     "Danni": "1d4+1",
+     "Les": "1",
+     "Res": "2",
+     "Speciale": "Rottura, Schiacciante",
+     "Utilizzo": "Semplice",
+     "Peso": "0,5",
+     "Taglia": "M",
+     "Valore": "Modico"
+    }
+   },
+   {
+    "nome": "Mazza da baseball",
+    "sezione": "Armi da corpo a corpo",
+    "tipo": "Arma",
+    "campi": {
+     "CC": "2",
+     "Abilità": "Mischia",
+     "Tipo": "impatto",
+     "Danni": "1d6+2",
+     "Les": "2",
+     "Res": "1",
+     "Speciale": "Preciso 1, Calibrata",
+     "Utilizzo": "Semplice",
+     "Peso": "1",
+     "Taglia": "G",
+     "Valore": "Ricercato"
+    }
+   },
+   {
+    "nome": "Mazza da demolizione",
+    "sezione": "Armi da corpo a corpo",
+    "tipo": "Arma",
+    "campi": {
+     "CC": "4",
+     "Abilità": "Mischia",
+     "Tipo": "affondo/impatto",
+     "Danni": "2d6+3",
+     "Les": "3",
+     "Res": "2",
+     "Speciale": "Schiacciante, Pesante 3, Concussiva 1, Ingombrante 1, Stancante, Lenta 2",
+     "Utilizzo": "Complesso",
+     "Peso": "6",
+     "Taglia": "G",
+     "Valore": "Costoso"
+    }
+   },
+   {
+    "nome": "Mazza da hockey",
+    "sezione": "Armi da corpo a corpo",
+    "tipo": "Arma",
+    "campi": {
+     "CC": "1",
+     "Abilità": "Mischia",
+     "Tipo": "impatto",
+     "Danni": "1d6+1",
+     "Les": "1",
+     "Res": "1",
+     "Speciale": "—",
+     "Utilizzo": "Semplice",
+     "Peso": "1",
+     "Taglia": "G",
+     "Valore": "Modico"
+    }
+   },
+   {
+    "nome": "Mazza ferrata (da rievocazione)",
+    "sezione": "Armi da corpo a corpo",
+    "tipo": "Arma",
+    "campi": {
+     "CC": "3",
+     "Abilità": "Mischia",
+     "Tipo": "impatto",
+     "Danni": "1d8+2",
+     "Les": "2",
+     "Res": "2",
+     "Speciale": "Schiacciante, Micidiale",
+     "Utilizzo": "Complesso",
+     "Peso": "2",
+     "Taglia": "G",
+     "Valore": "Ricercato"
+    }
+   },
+   {
+    "nome": "Motosega",
+    "sezione": "Armi da corpo a corpo",
+    "tipo": "Arma",
+    "campi": {
+     "CC": "4",
+     "Abilità": "Mischia",
+     "Tipo": "taglio",
+     "Danni": "4d4+2",
+     "Les": "3",
+     "Res": "2",
+     "Speciale": "Lacerante, Straziante 2, Rumoroso; 1 l di miscela = 10 attacchi, Pericolosa, Ingombrante 1, Stancante",
+     "Utilizzo": "Complesso",
+     "Peso": "6",
+     "Taglia": "G",
+     "Valore": "Costoso"
+    }
+   },
+   {
+    "nome": "Nunchaku",
+    "sezione": "Armi da corpo a corpo",
+    "tipo": "Arma",
+    "campi": {
+     "CC": "1",
+     "Abilità": "Mischia",
+     "Tipo": "impatto",
+     "Danni": "1d6",
+     "Les": "1",
+     "Res": "1",
+     "Speciale": "Rottura; da Inesperto Deviazione 2, Flessibile, Pericolosa, Veloce 1",
+     "Utilizzo": "Semplice",
+     "Peso": "0,5",
+     "Taglia": "M",
+     "Valore": "Modico"
+    }
+   },
+   {
+    "nome": "Pala pieghevole militare",
+    "sezione": "Armi da corpo a corpo",
+    "tipo": "Arma",
+    "campi": {
+     "CC": "2",
+     "Abilità": "Mischia",
+     "Tipo": "taglio/impatto",
+     "Danni": "1d6+1",
+     "Les": "2",
+     "Res": "2",
+     "Speciale": "attrezzo per scavare, Bilanciata 1",
+     "Utilizzo": "Semplice",
+     "Peso": "1",
+     "Taglia": "M",
+     "Valore": "Ricercato"
+    }
+   },
+   {
+    "nome": "Piccone",
+    "sezione": "Armi da corpo a corpo",
+    "tipo": "Arma",
+    "campi": {
+     "CC": "3",
+     "Abilità": "Mischia",
+     "Tipo": "impatto",
+     "Danni": "1d10+2",
+     "Les": "2",
+     "Res": "2",
+     "Speciale": "Micidiale, Sbilanciata 1, Lenta 1",
+     "Utilizzo": "Complesso",
+     "Peso": "3",
+     "Taglia": "G",
+     "Valore": "Ricercato"
+    }
+   },
+   {
+    "nome": "Piccozza da ghiaccio",
+    "sezione": "Armi da corpo a corpo",
+    "tipo": "Arma",
+    "campi": {
+     "CC": "2",
+     "Abilità": "Mischia",
+     "Tipo": "affondo",
+     "Danni": "1d6+1",
+     "Les": "2",
+     "Res": "2",
+     "Speciale": "+10% ai test di Atletica per arrampicarsi su ghiaccio o roccia",
+     "Utilizzo": "Semplice",
+     "Peso": "0,5",
+     "Taglia": "M",
+     "Valore": "Ricercato"
+    }
+   },
+   {
+    "nome": "Piede di porco",
+    "sezione": "Armi da corpo a corpo",
+    "tipo": "Arma",
+    "campi": {
+     "CC": "2",
+     "Abilità": "Mischia",
+     "Tipo": "affondo/impatto",
+     "Danni": "1d4+2",
+     "Les": "2",
+     "Res": "3",
+     "Speciale": "vale come attrezzo per forzare porte e casse, Uncino",
+     "Utilizzo": "Semplice",
+     "Peso": "1,5",
+     "Taglia": "G",
+     "Valore": "Ricercato"
+    }
+   },
+   {
+    "nome": "Pungolo elettrico (da bestiame)",
+    "sezione": "Armi da corpo a corpo",
+    "tipo": "Arma",
+    "campi": {
+     "CC": "2",
+     "Abilità": "Mischia",
+     "Tipo": "impatto, elettrico",
+     "Danni": "1d4",
+     "Les": "1",
+     "Res": "1",
+     "Speciale": "Folgorante 1 (batteria: 20 colpi)",
+     "Utilizzo": "Semplice",
+     "Peso": "1",
+     "Taglia": "G",
+     "Valore": "Ricercato"
+    }
+   },
+   {
+    "nome": "Roncola",
+    "sezione": "Armi da corpo a corpo",
+    "tipo": "Arma",
+    "campi": {
+     "CC": "2",
+     "Abilità": "Mischia",
+     "Tipo": "taglio",
+     "Danni": "1d6+1",
+     "Les": "2",
+     "Res": "1",
+     "Speciale": "—",
+     "Utilizzo": "Semplice",
+     "Peso": "1",
+     "Taglia": "M",
+     "Valore": "Modico"
+    }
+   },
+   {
+    "nome": "Spada (katana, sciabola)",
+    "sezione": "Armi da corpo a corpo",
+    "tipo": "Arma",
+    "campi": {
+     "CC": "2",
+     "Abilità": "Mischia",
+     "Tipo": "affondo/taglio",
+     "Danni": "1d4+2",
+     "Les": "2",
+     "Res": "1",
+     "Speciale": "Bilanciata 1",
+     "Utilizzo": "Semplice",
+     "Peso": "1,5",
+     "Taglia": "G",
+     "Valore": "Ricercato"
+    }
+   },
+   {
+    "nome": "Tirapugni",
+    "sezione": "Armi da corpo a corpo",
+    "tipo": "Arma",
+    "campi": {
+     "CC": "1",
+     "Abilità": "Lotta",
+     "Tipo": "impatto",
+     "Danni": "1d4+1",
+     "Les": "1",
+     "Res": "1",
+     "Speciale": "Rottura",
+     "Utilizzo": "Semplice",
+     "Peso": "0,5",
+     "Taglia": "M",
+     "Valore": "Modico"
+    }
+   },
+   {
+    "nome": "Tonfa",
+    "sezione": "Armi da corpo a corpo",
+    "tipo": "Arma",
+    "campi": {
+     "CC": "1",
+     "Abilità": "Mischia",
+     "Tipo": "impatto",
+     "Danni": "1d4+1",
+     "Les": "1",
+     "Res": "2",
+     "Speciale": "Rottura, Difensiva",
+     "Utilizzo": "Semplice",
+     "Peso": "0,5",
+     "Taglia": "M",
+     "Valore": "Modico"
+    }
+   },
+   {
+    "nome": "Troncatrice a disco",
+    "sezione": "Armi da corpo a corpo",
+    "tipo": "Arma",
+    "campi": {
+     "CC": "4",
+     "Abilità": "Mischia",
+     "Tipo": "taglio",
+     "Danni": "4d4",
+     "Les": "3",
+     "Res": "2",
+     "Speciale": "Lacerante, Rumoroso (a motore spento -1d4 danni e niente Lacerante), Pericolosa, Ingombrante 2, Stancante, Lenta 2",
+     "Utilizzo": "Complesso",
+     "Peso": "10",
+     "Taglia": "MG",
+     "Valore": "Costoso"
+    }
+   },
+   {
+    "nome": "Tubo di ferro, spranga o manganello",
+    "sezione": "Armi da corpo a corpo",
+    "tipo": "Arma",
+    "campi": {
+     "CC": "2",
+     "Abilità": "Mischia",
+     "Tipo": "impatto",
+     "Danni": "1d4+2",
+     "Les": "2",
+     "Res": "2",
+     "Speciale": "Sbilanciata 1",
+     "Utilizzo": "Semplice",
+     "Peso": "1,5",
+     "Taglia": "G",
+     "Valore": "Modico"
+    }
+   },
+   {
+    "nome": "Pistola vecchia o artigianale",
+    "sezione": "Armi da fuoco",
+    "tipo": "Arma",
+    "campi": {
+     "CC": "2",
+     "Tipo": "Pistola (SA)",
+     "Caricatore": "15 [1] 9×19",
+     "Danni": "1d6+1",
+     "Les": "2",
+     "Gittata (m)": "50",
+     "Res": "1",
+     "Speciale": "Deviazione 1, Instabile con munizioni ricaricate",
+     "Utilizzo": "Semplice",
+     "Peso": "1",
+     "Taglia": "M",
+     "Valore": "Modico"
+    }
+   },
+   {
+    "nome": "Pistola semiautomatica 9 mm",
+    "sezione": "Armi da fuoco",
+    "tipo": "Arma",
+    "campi": {
+     "CC": "3",
+     "Tipo": "Pistola (SA)",
+     "Caricatore": "15 [1] 9×19",
+     "Danni": "1d6+2",
+     "Les": "2",
+     "Gittata (m)": "50",
+     "Res": "2",
+     "Speciale": "Maneggevole, Adatta al silenziatore",
+     "Utilizzo": "Semplice",
+     "Peso": "1",
+     "Taglia": "M",
+     "Valore": "Ricercato"
+    }
+   },
+   {
+    "nome": "Pistola magnum",
+    "sezione": "Armi da fuoco",
+    "tipo": "Arma",
+    "campi": {
+     "CC": "5",
+     "Tipo": "Pistola (SA)",
+     "Caricatore": "7 [2] .44 Magnum",
+     "Danni": "2d8+2",
+     "Les": "3",
+     "Gittata (m)": "50",
+     "Res": "2",
+     "Speciale": "—",
+     "Utilizzo": "Complesso",
+     "Peso": "2",
+     "Taglia": "M",
+     "Valore": "Prezioso"
+    }
+   },
+   {
+    "nome": "Revolver .44 Magnum",
+    "sezione": "Armi da fuoco",
+    "tipo": "Arma",
+    "campi": {
+     "CC": "4",
+     "Tipo": "Pistola (M)",
+     "Caricatore": "**6** [M] .44 Magnum",
+     "Danni": "1d4+3",
+     "Les": "3",
+     "Gittata (m)": "50",
+     "Res": "2",
+     "Speciale": "—",
+     "Utilizzo": "Complesso",
+     "Peso": "1,5",
+     "Taglia": "M",
+     "Valore": "Prezioso"
+    }
+   },
+   {
+    "nome": "Pistola lanciarazzi",
+    "sezione": "Armi da fuoco",
+    "tipo": "Arma",
+    "campi": {
+     "CC": "2",
+     "Tipo": "Pistola (CS)",
+     "Caricatore": "1 [1] razzo di segnalazione",
+     "Danni": "1d6+2",
+     "Les": "1",
+     "Gittata (m)": "50",
+     "Res": "1",
+     "Speciale": "Infiammante 1, Deviazione 2; il razzo si vede a chilometri (esca)",
+     "Utilizzo": "Semplice",
+     "Peso": "0,5",
+     "Taglia": "M",
+     "Valore": "Ricercato"
+    }
+   },
+   {
+    "nome": "Pistola mitragliatrice (tipo Uzi, MP5)",
+    "sezione": "Armi da fuoco",
+    "tipo": "Arma",
+    "campi": {
+     "CC": "3",
+     "Tipo": "Mitra (A)",
+     "Caricatore": "20 [3] 9×19",
+     "Danni": "1d4+1",
+     "Les": "2",
+     "Gittata (m)": "5/60/80",
+     "Res": "2",
+     "Speciale": "Raffica 5, Corto raggio, Agile",
+     "Utilizzo": "Semplice",
+     "Peso": "2,5",
+     "Taglia": "M",
+     "Valore": "Costoso"
+    }
+   },
+   {
+    "nome": "Mitraglietta artigianale",
+    "sezione": "Armi da fuoco",
+    "tipo": "Arma",
+    "campi": {
+     "CC": "3",
+     "Tipo": "Mitra (A)",
+     "Caricatore": "16 [2] 9×19",
+     "Danni": "1d4+1",
+     "Les": "2",
+     "Gittata (m)": "5/40/60",
+     "Res": "1",
+     "Speciale": "Deviazione 1, Raffica 4, Corto raggio, Imprecisa",
+     "Utilizzo": "Complesso",
+     "Peso": "2,5",
+     "Taglia": "M",
+     "Valore": "Ricercato"
+    }
+   },
+   {
+    "nome": "Carabina .22",
+    "sezione": "Armi da fuoco",
+    "tipo": "Arma",
+    "campi": {
+     "CC": "2",
+     "Tipo": "Fucile (BA)",
+     "Caricatore": "5 [3] .22 LR",
+     "Danni": "1d8+2",
+     "Les": "2",
+     "Gittata (m)": "40",
+     "Res": "2",
+     "Speciale": "Deviazione 1, Agile, Calibrata, Adatta al silenziatore",
+     "Utilizzo": "Semplice",
+     "Peso": "2,5",
+     "Taglia": "G",
+     "Valore": "Ricercato"
+    }
+   },
+   {
+    "nome": "Fucile da caccia a otturatore",
+    "sezione": "Armi da fuoco",
+    "tipo": "Arma",
+    "campi": {
+     "CC": "4",
+     "Tipo": "Fucile (BA)",
+     "Caricatore": "5 [1] 7,62×51",
+     "Danni": "2d4+2",
+     "Les": "2",
+     "Gittata (m)": "200",
+     "Res": "2",
+     "Speciale": "Preciso 2, Accurata",
+     "Utilizzo": "Complesso",
+     "Peso": "3,5",
+     "Taglia": "G",
+     "Valore": "Costoso"
+    }
+   },
+   {
+    "nome": "Fucile di precisione",
+    "sezione": "Armi da fuoco",
+    "tipo": "Arma",
+    "campi": {
+     "CC": "5",
+     "Tipo": "Fucile (M)",
+     "Caricatore": "10 [2] 7,62×51",
+     "Danni": "3d6+2",
+     "Les": "3",
+     "Gittata (m)": "1500",
+     "Res": "2",
+     "Speciale": "Preciso 3, Accurata, Calibrata, Mortale 2",
+     "Utilizzo": "Complesso",
+     "Peso": "6",
+     "Taglia": "G",
+     "Valore": "Prezioso"
+    }
+   },
+   {
+    "nome": "Doppietta",
+    "sezione": "Armi da fuoco",
+    "tipo": "Arma",
+    "campi": {
+     "CC": "4",
+     "Tipo": "Fucile (CS)",
+     "Caricatore": "2 [M] cal. 12",
+     "Danni": "3d4",
+     "Les": "2",
+     "Gittata (m)": "30",
+     "Res": "2",
+     "Speciale": "Rosata, Imprecisa (canne mozze: +2 danni, Rosata a 2 m, Corto raggio, Agile, Molto imprecisa)",
+     "Utilizzo": "Complesso",
+     "Peso": "3",
+     "Taglia": "G",
+     "Valore": "Costoso"
+    }
+   },
+   {
+    "nome": "Fucile a pompa cal. 20",
+    "sezione": "Armi da fuoco",
+    "tipo": "Arma",
+    "campi": {
+     "CC": "3",
+     "Tipo": "Fucile (M)",
+     "Caricatore": "6 [2] cal. 20",
+     "Danni": "1d8+1",
+     "Les": "2",
+     "Gittata (m)": "40",
+     "Res": "2",
+     "Speciale": "Rosata, Imprecisa",
+     "Utilizzo": "Complesso",
+     "Peso": "3",
+     "Taglia": "G",
+     "Valore": "Ricercato"
+    }
+   },
+   {
+    "nome": "Fucile a pompa cal. 12 (da polizia)",
+    "sezione": "Armi da fuoco",
+    "tipo": "Arma",
+    "campi": {
+     "CC": "4",
+     "Tipo": "Fucile (M)",
+     "Caricatore": "6 [1] cal. 12",
+     "Danni": "1d8+1",
+     "Les": "2",
+     "Gittata (m)": "50",
+     "Res": "2",
+     "Speciale": "Lacerante, Rosata, Imprecisa",
+     "Utilizzo": "Complesso",
+     "Peso": "3,5",
+     "Taglia": "G",
+     "Valore": "Prezioso"
+    }
+   },
+   {
+    "nome": "Fucile d'assalto (tipo AK, AR)",
+    "sezione": "Armi da fuoco",
+    "tipo": "Arma",
+    "campi": {
+     "CC": "5",
+     "Tipo": "Mitra (A)",
+     "Caricatore": "**30** [1] **5,56×45**",
+     "Danni": "1d6+1",
+     "Les": "2",
+     "Gittata (m)": "5/70/100",
+     "Res": "2",
+     "Speciale": "Raffica 5, Adatta al silenziatore",
+     "Utilizzo": "Complesso",
+     "Peso": "3,5",
+     "Taglia": "G",
+     "Valore": "Costoso"
+    }
+   },
+   {
+    "nome": "Mitragliatrice",
+    "sezione": "Armi da fuoco",
+    "tipo": "Arma",
+    "campi": {
+     "CC": "6",
+     "Tipo": "Mitra (A)",
+     "Caricatore": "200 [2] 7,62×51",
+     "Danni": "1d8+3",
+     "Les": "3",
+     "Gittata (m)": "10/80/120",
+     "Res": "2",
+     "Speciale": "Deviazione 1, Raffica 10, Ingombrante 2, Sbilanciata se non appoggiata",
+     "Utilizzo": "Complesso",
+     "Peso": "11",
+     "Taglia": "MG",
+     "Valore": "Raro"
+    }
+   },
+   {
+    "nome": "Lanciarazzi",
+    "sezione": "Armi da fuoco",
+    "tipo": "Arma",
+    "campi": {
+     "CC": "5",
+     "Tipo": "Esplosione (CS)",
+     "Caricatore": "1 [3] razzo anticarro",
+     "Danni": "3d8+10",
+     "Les": "4",
+     "Gittata (m)": "100",
+     "Res": "2",
+     "Speciale": "Deflagrazione 3, Deviazione 2, Ordigno difettoso",
+     "Utilizzo": "Complesso",
+     "Peso": "7",
+     "Taglia": "MG",
+     "Valore": "Prezioso"
+    }
+   },
+   {
+    "nome": "Mortaio portatile",
+    "sezione": "Armi da fuoco",
+    "tipo": "Arma",
+    "campi": {
+     "CC": "5",
+     "Tipo": "Esplosione (CS)",
+     "Caricatore": "1 [2] colpo da 60 mm",
+     "Danni": "2d6+12",
+     "Les": "3",
+     "Gittata (m)": "1000",
+     "Res": "2",
+     "Speciale": "Deflagrazione 3, Deviazione 3, Indiretta, Ordigno difettoso",
+     "Utilizzo": "Complesso",
+     "Peso": "8",
+     "Taglia": "MG",
+     "Valore": "Prezioso"
+    }
+   },
+   {
+    "nome": "Fucile semiautomatico cal. 12",
+    "sezione": "Armi da fuoco",
+    "tipo": "Arma",
+    "campi": {
+     "CC": "4",
+     "Tipo": "Fucile (SA)",
+     "Caricatore": "5 [2] cal. 12",
+     "Danni": "1d8+1",
+     "Les": "2",
+     "Gittata (m)": "40",
+     "Res": "2",
+     "Speciale": "Rosata, Rumoroso, Imprecisa",
+     "Utilizzo": "Complesso",
+     "Peso": "3,5",
+     "Taglia": "G",
+     "Valore": "Costoso"
+    }
+   },
+   {
+    "nome": "Revolver .38 Special",
+    "sezione": "Armi da fuoco",
+    "tipo": "Arma",
+    "campi": {
+     "CC": "2",
+     "Tipo": "Pistola (M)",
+     "Caricatore": "6 [M] .38 Special",
+     "Danni": "1d6+1",
+     "Les": "2",
+     "Gittata (m)": "40",
+     "Res": "2",
+     "Speciale": "Rumoroso; non si inceppa (nessuna Deviazione), Maneggevole, Occultabile",
+     "Utilizzo": "Semplice",
+     "Peso": "1",
+     "Taglia": "M",
+     "Valore": "Ricercato"
+    }
+   },
+   {
+    "nome": "Fionda",
+    "sezione": "Armi a distanza e da lancio",
+    "tipo": "Arma",
+    "campi": {
+     "CC": "1",
+     "Tipo": "Impatto (CS)",
+     "Caricatore": "1 [1] sassi o biglie",
+     "Danni": "1d4",
+     "Les": "1",
+     "Gittata (m)": "30",
+     "Res": "1",
+     "Speciale": "Rottura, Silenziosa",
+     "Utilizzo": "Semplice",
+     "Peso": "0,5",
+     "Taglia": "P",
+     "Valore": "Irrisorio"
+    }
+   },
+   {
+    "nome": "Arco artigianale",
+    "sezione": "Armi a distanza e da lancio",
+    "tipo": "Arma",
+    "campi": {
+     "CC": "1",
+     "Tipo": "Affondo (CS)",
+     "Caricatore": "1 [1] frecce",
+     "Danni": "1d6",
+     "Les": "1",
+     "Gittata (m)": "100",
+     "Res": "1",
+     "Speciale": "Deviazione 1, Silenziosa",
+     "Utilizzo": "Semplice",
+     "Peso": "1",
+     "Taglia": "G",
+     "Valore": "Modico"
+    }
+   },
+   {
+    "nome": "Arco da caccia",
+    "sezione": "Armi a distanza e da lancio",
+    "tipo": "Arma",
+    "campi": {
+     "CC": "2",
+     "Tipo": "Affondo (CS)",
+     "Caricatore": "1 [1] frecce",
+     "Danni": "2d4",
+     "Les": "2",
+     "Gittata (m)": "200",
+     "Res": "1",
+     "Speciale": "Lacerante, Preciso 2, Silenziosa",
+     "Utilizzo": "Semplice",
+     "Peso": "1,5",
+     "Taglia": "G",
+     "Valore": "Ricercato"
+    }
+   },
+   {
+    "nome": "Balestra",
+    "sezione": "Armi a distanza e da lancio",
+    "tipo": "Arma",
+    "campi": {
+     "CC": "3",
+     "Tipo": "Affondo (SA)",
+     "Caricatore": "3 [M] dardi",
+     "Danni": "2d4+2",
+     "Les": "2",
+     "Gittata (m)": "100",
+     "Res": "2",
+     "Speciale": "Lacerante, Preciso 1, Silenziosa, Calibrata",
+     "Utilizzo": "Complesso",
+     "Peso": "3,5",
+     "Taglia": "G",
+     "Valore": "Costoso"
+    }
+   },
+   {
+    "nome": "Fucile subacqueo",
+    "sezione": "Armi a distanza e da lancio",
+    "tipo": "Arma",
+    "campi": {
+     "CC": "4",
+     "Tipo": "Affondo (CS)",
+     "Caricatore": "1 [2] arpioni",
+     "Danni": "1d6+2",
+     "Les": "2",
+     "Gittata (m)": "15",
+     "Res": "2",
+     "Speciale": "Aggancio",
+     "Utilizzo": "Semplice",
+     "Peso": "1,5",
+     "Taglia": "G",
+     "Valore": "Costoso"
+    }
+   },
+   {
+    "nome": "Taser",
+    "sezione": "Armi a distanza e da lancio",
+    "tipo": "Arma",
+    "campi": {
+     "CC": "3",
+     "Tipo": "Elettrico (CS)",
+     "Caricatore": "1 [1] cartuccia taser",
+     "Danni": "1d4",
+     "Les": "1",
+     "Gittata (m)": "5",
+     "Res": "1",
+     "Speciale": "Folgorante 1, Corto raggio",
+     "Utilizzo": "Semplice",
+     "Peso": "0,5",
+     "Taglia": "M",
+     "Valore": "Ricercato"
+    }
+   },
+   {
+    "nome": "Molotov",
+    "sezione": "Armi a distanza e da lancio",
+    "tipo": "Arma",
+    "campi": {
+     "CC": "1",
+     "Tipo": "Esplosione, fuoco",
+     "Caricatore": "—",
+     "Danni": "1d6+5",
+     "Les": "2",
+     "Gittata (m)": "lancio",
+     "Res": "1",
+     "Speciale": "Deflagrazione 3, Infiammante 2, Ordigno difettoso",
+     "Utilizzo": "Semplice",
+     "Peso": "1",
+     "Taglia": "M",
+     "Valore": "Modico"
+    }
+   },
+   {
+    "nome": "Ordigno artigianale (bomba a chiodi)",
+    "sezione": "Armi a distanza e da lancio",
+    "tipo": "Arma",
+    "campi": {
+     "CC": "2",
+     "Tipo": "Esplosione",
+     "Caricatore": "—",
+     "Danni": "1d8+10",
+     "Les": "2",
+     "Gittata (m)": "lancio",
+     "Res": "1",
+     "Speciale": "Deflagrazione 4, Straziante 2, Assordante, Ordigno difettoso",
+     "Utilizzo": "Semplice",
+     "Peso": "3",
+     "Taglia": "M",
+     "Valore": "Ricercato"
+    }
+   },
+   {
+    "nome": "Bomba a mano",
+    "sezione": "Armi a distanza e da lancio",
+    "tipo": "Arma",
+    "campi": {
+     "CC": "2",
+     "Tipo": "Esplosione",
+     "Caricatore": "—",
+     "Danni": "4d6+10",
+     "Les": "3",
+     "Gittata (m)": "lancio",
+     "Res": "1",
+     "Speciale": "Deflagrazione 3, Assordante, Ordigno difettoso (solo se vecchia)",
+     "Utilizzo": "Semplice",
+     "Peso": "0,5",
+     "Taglia": "M",
+     "Valore": "Ricercato"
+    }
+   },
+   {
+    "nome": "Bruciatore a gas (pirodiserbo)",
+    "sezione": "Armi a distanza e da lancio",
+    "tipo": "Arma",
+    "campi": {
+     "CC": "4",
+     "Tipo": "Fuoco",
+     "Caricatore": "bombola di gas = 10 usi [3]",
+     "Danni": "1d6",
+     "Les": "1",
+     "Gittata (m)": "3",
+     "Res": "2",
+     "Speciale": "Ustionante 2, Getto",
+     "Utilizzo": "Semplice",
+     "Peso": "5",
+     "Taglia": "MG",
+     "Valore": "Ricercato"
+    }
+   },
+   {
+    "nome": "Lanciafiamme militare",
+    "sezione": "Armi a distanza e da lancio",
+    "tipo": "Arma",
+    "campi": {
+     "CC": "4",
+     "Tipo": "Fuoco",
+     "Caricatore": "1 l di miscela = 10 usi [5]",
+     "Danni": "1d8+5",
+     "Les": "2",
+     "Gittata (m)": "7",
+     "Res": "2",
+     "Speciale": "Deflagrazione 2, Infiammante 3, Getto",
+     "Utilizzo": "Complesso",
+     "Peso": "30",
+     "Taglia": "MG",
+     "Valore": "Prezioso"
+    }
+   },
+   {
+    "nome": "Arco compound",
+    "sezione": "Armi a distanza e da lancio",
+    "tipo": "Arma",
+    "campi": {
+     "CC": "3",
+     "Tipo": "Affondo (CS)",
+     "Caricatore": "1 [1] frecce",
+     "Danni": "2d4+1",
+     "Les": "2",
+     "Gittata (m)": "250",
+     "Res": "2",
+     "Speciale": "Lacerante, Preciso 3, Silenziosa, Accurata",
+     "Utilizzo": "Complesso",
+     "Peso": "2",
+     "Taglia": "G",
+     "Valore": "Costoso"
+    }
+   },
+   {
+    "nome": "Balestra pistola",
+    "sezione": "Armi a distanza e da lancio",
+    "tipo": "Arma",
+    "campi": {
+     "CC": "2",
+     "Tipo": "Affondo (CS)",
+     "Caricatore": "1 [1] dardi corti",
+     "Danni": "1d6",
+     "Les": "1",
+     "Gittata (m)": "30",
+     "Res": "1",
+     "Speciale": "Silenziosa",
+     "Utilizzo": "Semplice",
+     "Peso": "1",
+     "Taglia": "M",
+     "Valore": "Modico"
+    }
+   },
+   {
+    "nome": "Coltelli da lancio (3)",
+    "sezione": "Armi a distanza e da lancio",
+    "tipo": "Arma",
+    "campi": {
+     "CC": "1",
+     "Tipo": "Affondo",
+     "Caricatore": "—",
+     "Danni": "1d4",
+     "Les": "1",
+     "Gittata (m)": "lancio (10)",
+     "Res": "1",
+     "Speciale": "Preciso 1, Silenziosa",
+     "Utilizzo": "Semplice",
+     "Peso": "0,5",
+     "Taglia": "P",
+     "Valore": "Modico"
+    }
+   },
+   {
+    "nome": "Fucile ad aria compressa",
+    "sezione": "Armi a distanza e da lancio",
+    "tipo": "Arma",
+    "campi": {
+     "CC": "2",
+     "Tipo": "Affondo (CS)",
+     "Caricatore": "10 [1] piombini",
+     "Danni": "1d4",
+     "Les": "1",
+     "Gittata (m)": "30",
+     "Res": "1",
+     "Speciale": "Silenziosa",
+     "Utilizzo": "Semplice",
+     "Peso": "3",
+     "Taglia": "G",
+     "Valore": "Modico"
+    }
+   },
+   {
+    "nome": "Sparachiodi a batteria",
+    "sezione": "Armi a distanza e da lancio",
+    "tipo": "Arma",
+    "campi": {
+     "CC": "3",
+     "Tipo": "Affondo (SA)",
+     "Caricatore": "20 [1] chiodi",
+     "Danni": "1d4+1",
+     "Les": "1",
+     "Gittata (m)": "5",
+     "Res": "1",
+     "Speciale": "Deviazione 2; batteria 40 colpi",
+     "Utilizzo": "Semplice",
+     "Peso": "3",
+     "Taglia": "M",
+     "Valore": "Ricercato"
+    }
+   },
+   {
+    "nome": "Spray al peperoncino",
+    "sezione": "Armi a distanza e da lancio",
+    "tipo": "Arma",
+    "campi": {
+     "CC": "1",
+     "Tipo": "Spruzzo",
+     "Caricatore": "5 usi",
+     "Danni": "—",
+     "Les": "—",
+     "Gittata (m)": "3",
+     "Res": "—",
+     "Speciale": "su un umano vivo: test di Vigore [SAL] o -30% a tutti i test per 1d4 round; sugli zombi nessun effetto, Getto",
+     "Utilizzo": "Semplice",
+     "Peso": "—",
+     "Taglia": "P",
+     "Valore": "Modico"
+    }
+   },
+   {
+    "nome": "Rete da pesca lanciata",
+    "sezione": "Armi a distanza e da lancio",
+    "tipo": "Arma",
+    "campi": {
+     "CC": "1",
+     "Tipo": "Lancio",
+     "Caricatore": "—",
+     "Danni": "—",
+     "Les": "—",
+     "Gittata (m)": "5",
+     "Res": "1",
+     "Speciale": "Immobilizzante 2 (è la rete da pesca del §5.1)",
+     "Utilizzo": "Semplice",
+     "Peso": "1,5",
+     "Taglia": "M",
+     "Valore": "Modico"
+    }
+   },
+   {
+    "nome": "Bolas artigianali",
+    "sezione": "Armi a distanza e da lancio",
+    "tipo": "Arma",
+    "campi": {
+     "CC": "1",
+     "Tipo": "Impatto",
+     "Caricatore": "—",
+     "Danni": "1d4",
+     "Les": "1",
+     "Gittata (m)": "15",
+     "Res": "1",
+     "Speciale": "Immobilizzante 2 (gambe), Silenziosa",
+     "Utilizzo": "Semplice",
+     "Peso": "0,5",
+     "Taglia": "P",
+     "Valore": "Modico"
+    }
+   },
+   {
+    "nome": "Fumogeno",
+    "sezione": "Armi a distanza e da lancio",
+    "tipo": "Arma",
+    "campi": {
+     "CC": "2",
+     "Tipo": "Fumo",
+     "Caricatore": "—",
+     "Danni": "—",
+     "Les": "—",
+     "Gittata (m)": "lancio",
+     "Res": "1",
+     "Speciale": "Fumogena 2",
+     "Utilizzo": "Semplice",
+     "Peso": "0,5",
+     "Taglia": "M",
+     "Valore": "Ricercato"
+    }
+   },
+   {
+    "nome": "Granata stordente",
+    "sezione": "Armi a distanza e da lancio",
+    "tipo": "Arma",
+    "campi": {
+     "CC": "2",
+     "Tipo": "Esplosione",
+     "Caricatore": "—",
+     "Danni": "—",
+     "Les": "—",
+     "Gittata (m)": "lancio",
+     "Res": "1",
+     "Speciale": "Concussiva 3, Assordante; nessun danno",
+     "Utilizzo": "Semplice",
+     "Peso": "0,5",
+     "Taglia": "M",
+     "Valore": "Costoso"
+    }
+   },
+   {
+    "nome": "Benzina o gasolio",
+    "sezione": "Carburante",
+    "tipo": "Oggetto",
+    "campi": {
+     "CC": "2",
+     "Quantità": "5 l (tanica)",
+     "Peso": "4",
+     "Valore": "Modico",
+     "Note": "un pieno ≈ Costoso"
+    }
+   },
+   {
+    "nome": "Bombola di gas (GPL)",
+    "sezione": "Carburante",
+    "tipo": "Oggetto",
+    "campi": {
+     "CC": "2",
+     "Quantità": "1 bombola",
+     "Peso": "8",
+     "Valore": "Modico",
+     "Note": "fornelli, bruciatore a gas"
+    }
+   },
+   {
+    "nome": "Maschera antigas",
+    "sezione": "Oggetti speciali",
+    "tipo": "Oggetto",
+    "campi": {
+     "CC": "3",
+     "Peso": "0,5",
+     "Valore": "Ricercato",
+     "Effetto": "annulla i rischi da sostanze nell'aria (fumo, gas, polveri); +5% contro l'irradiamento"
+    }
+   },
+   {
+    "nome": "Filtro per maschera antigas",
+    "sezione": "Oggetti speciali",
+    "tipo": "Oggetto",
+    "campi": {
+     "CC": "2",
+     "Peso": "0,5",
+     "Valore": "Modico",
+     "Effetto": "dura almeno 5 ore"
+    }
+   },
+   {
+    "nome": "Tuta protettiva (NBC)",
+    "sezione": "Oggetti speciali",
+    "tipo": "Oggetto",
+    "campi": {
+     "CC": "2",
+     "Peso": "3",
+     "Valore": "Costoso",
+     "Effetto": "annulla il contatto con liquidi e sostanze sulla pelle; +20% contro l'irradiamento, non cumulabile con la maschera; le [P] sotto la tuta non sono raggiungibili. Contro il contagio: annulla i fluidi su pelle e ferite coperte, ma non ferma morsi e graffi (cap. 10, §3.1)"
+    }
+   },
+   {
+    "nome": "Contatore Geiger",
+    "sezione": "Radiazioni",
+    "tipo": "Oggetto",
+    "campi": {
+     "CC": "3",
+     "Peso": "0,5",
+     "Valore": "Ricercato",
+     "Effetto": "rileva e misura le radiazioni: dice il livello di una zona o di un oggetto"
+    }
+   },
+   {
+    "nome": "Dosimetro",
+    "sezione": "Radiazioni",
+    "tipo": "Oggetto",
+    "campi": {
+     "CC": "2",
+     "Peso": "—",
+     "Valore": "Modico",
+     "Effetto": "si porta addosso e segna la dose accumulata: dice se sei contaminato"
+    }
+   },
+   {
+    "nome": "Pillole di ioduro di potassio (10)",
+    "sezione": "Radiazioni",
+    "tipo": "Oggetto",
+    "campi": {
+     "CC": "1",
+     "Peso": "—",
+     "Valore": "Ricercato",
+     "Effetto": "1 pillola protegge la tiroide per 24 ore: +20% ai test di Salute contro l'irradiazione"
+    }
+   },
+   {
+    "nome": "Grembiule piombato",
+    "sezione": "Radiazioni",
+    "tipo": "Oggetto",
+    "campi": {
+     "CC": "2",
+     "Peso": "4",
+     "Valore": "Ricercato",
+     "Effetto": "da radiologia; copre torso e ventre: +10% contro l'irradiamento, cumulabile con maschera o tuta; AD 1, RES 1"
+    }
+   },
+   {
+    "nome": "Kit di decontaminazione",
+    "sezione": "Radiazioni",
+    "tipo": "Oggetto",
+    "campi": {
+     "CC": "1",
+     "Peso": "2",
+     "Valore": "Ricercato",
+     "Effetto": "5 utilizzi (sapone, spazzole, teli, sacchi): in 30 minuti toglie la contaminazione da una persona o da un oggetto fino a taglia grande"
+    }
+   },
+   {
+    "nome": "Radio a pile o a manovella",
+    "sezione": "Apparecchi elettrici ed elettronici",
+    "tipo": "Apparecchio",
+    "campi": {
+     "CC": "2",
+     "Peso": "0,5",
+     "Valore": "Modico",
+     "Effetto": "ascoltare notiziari e frequenze dei sopravvissuti"
+    }
+   },
+   {
+    "nome": "Walkie-talkie (coppia)",
+    "sezione": "Apparecchi elettrici ed elettronici",
+    "tipo": "Apparecchio",
+    "campi": {
+     "CC": "3",
+     "Peso": "0,5",
+     "Valore": "Ricercato",
+     "Effetto": "comunicare fino a circa 3 km; batterie piccole"
+    }
+   },
+   {
+    "nome": "Pannello solare pieghevole",
+    "sezione": "Apparecchi elettrici ed elettronici",
+    "tipo": "Apparecchio",
+    "campi": {
+     "CC": "3",
+     "Peso": "2",
+     "Valore": "Ricercato",
+     "Effetto": "ricarica 4 batterie piccole o un apparecchio in un giorno di sole"
+    }
+   },
+   {
+    "nome": "Generatore portatile",
+    "sezione": "Apparecchi elettrici ed elettronici",
+    "tipo": "Apparecchio",
+    "campi": {
+     "CC": "4",
+     "Peso": "25",
+     "Valore": "Costoso",
+     "Effetto": "corrente per un edificio piccolo; 1 l di benzina = 2 ore; rumore Forte"
+    }
+   },
+   {
+    "nome": "Visore notturno",
+    "sezione": "Apparecchi elettrici ed elettronici",
+    "tipo": "Apparecchio",
+    "campi": {
+     "CC": "4",
+     "Peso": "0,5",
+     "Valore": "Prezioso",
+     "Effetto": "annulla i malus del buio fino a 50 m; batterie piccole (8 ore)"
+    }
+   },
+   {
+    "nome": "Altoparlante a batteria",
+    "sezione": "Apparecchi elettrici ed elettronici",
+    "tipo": "Apparecchio",
+    "campi": {
+     "CC": "2",
+     "Peso": "0,5",
+     "Valore": "Modico",
+     "Effetto": "esca rumorosa comandata a distanza (10 m) o a tempo; 8 ore di batteria"
+    }
+   },
+   {
+    "nome": "Drone con telecamera",
+    "sezione": "Apparecchi elettrici ed elettronici",
+    "tipo": "Apparecchio",
+    "campi": {
+     "CC": "4",
+     "Peso": "1",
+     "Valore": "Costoso",
+     "Effetto": "esplora fino a 500 m per 20 minuti, poi va ricaricato; ronzio udibile da vicino"
+    }
+   },
+   {
+    "nome": "Lampada a dinamo",
+    "sezione": "Apparecchi elettrici ed elettronici",
+    "tipo": "Apparecchio",
+    "campi": {
+     "CC": "2",
+     "Peso": "0,5",
+     "Valore": "Modico",
+     "Effetto": "luce senza batterie: 1 minuto di manovella = 10 minuti di luce"
+    }
+   },
+   {
+    "nome": "Torcia frontale",
+    "sezione": "Apparecchi elettrici ed elettronici",
+    "tipo": "Apparecchio",
+    "campi": {
+     "CC": "2",
+     "Peso": "—",
+     "Valore": "Ricercato",
+     "Effetto": "luce a mani libere; batterie piccole (10 ore)"
+    }
+   },
+   {
+    "nome": "Vitamina K (2 fiale)",
+    "sezione": "Veleni e antidoti",
+    "tipo": "Oggetto",
+    "campi": {
+     "CC": "2",
+     "Peso": "—",
+     "Valore": "Ricercato",
+     "Effetto": "antidoto del veleno per topi"
+    }
+   },
+   {
+    "nome": "Atropina (autoiniettore)",
+    "sezione": "Veleni e antidoti",
+    "tipo": "Oggetto",
+    "campi": {
+     "CC": "3",
+     "Peso": "—",
+     "Valore": "Costoso",
+     "Effetto": "annulla il pesticida"
+    }
+   },
+   {
+    "nome": "Siero antiofidico",
+    "sezione": "Veleni e antidoti",
+    "tipo": "Oggetto",
+    "campi": {
+     "CC": "3",
+     "Peso": "—",
+     "Valore": "Costoso",
+     "Effetto": "annulla il veleno di vipera; scade dopo 1 anno senza frigo"
+    }
+   },
+   {
+    "nome": "Siero antiofidico specifico",
+    "sezione": "Veleni e antidoti",
+    "tipo": "Oggetto",
+    "campi": {
+     "CC": "4",
+     "Peso": "—",
+     "Valore": "Prezioso",
+     "Effetto": "annulla il veleno di serpente esotico (non quello di vipera); solo in zoo, rettilari e grandi ospedali; scade dopo 1 anno senza frigo"
+    }
+   },
+   {
+    "nome": "Materiali semplici (gomma, legno, plastica, stoffa, vetro; Res 0-2)",
+    "sezione": "Materiali",
+    "tipo": "Materiale (frammento grande)",
+    "campi": {
+     "CC": "1",
+     "Peso": "2-8",
+     "Valore": "Modico"
+    }
+   },
+   {
+    "nome": "Materiali complessi (metalli, cemento, ceramica; Res 2-3)",
+    "sezione": "Materiali",
+    "tipo": "Materiale (frammento grande)",
+    "campi": {
+     "CC": "2",
+     "Peso": "5-20",
+     "Valore": "Modico"
+    }
+   },
+   {
+    "nome": "Kevlar e tessuti tecnici",
+    "sezione": "Materiali",
+    "tipo": "Materiale (frammento grande)",
+    "campi": {
+     "CC": "3",
+     "Peso": "3",
+     "Valore": "Costoso"
+    }
+   }
+  ],
+  "armature": [
+   {
+    "nome": "Armatura di fortuna",
+    "sezione": "Armature",
+    "tipo": "Armatura",
+    "campi": {
+     "CC": "1",
+     "AD": "1",
+     "RES": "1",
+     "Peso": "0,5",
+     "Valore": "Irrisorio",
+     "Zone tipiche": "braccia, gambe",
+     "Note": "riviste, cartone e nastro adesivo; si fa con Fabbricare in 1 ora; Morbida"
+    }
+   },
+   {
+    "nome": "Cuoio",
+    "sezione": "Armature",
+    "tipo": "Armatura",
+    "campi": {
+     "CC": "1",
+     "AD": "2",
+     "RES": "2",
+     "Peso": "0,5",
+     "Valore": "Modico",
+     "Zone tipiche": "tutte",
+     "Note": "giubbotto, pantaloni e stivali in pelle; Morbida"
+    }
+   },
+   {
+    "nome": "Ignifugo",
+    "sezione": "Armature",
+    "tipo": "Armatura",
+    "campi": {
+     "CC": "1",
+     "AD": "3",
+     "RES": "2",
+     "Peso": "1",
+     "Valore": "Ricercato",
+     "Zone tipiche": "tutte",
+     "Note": "tenuta da vigile del fuoco; +3 AD contro fuoco e freddo; Morbida"
+    }
+   },
+   {
+    "nome": "Antitaglio",
+    "sezione": "Armature",
+    "tipo": "Armatura",
+    "campi": {
+     "CC": "2",
+     "AD": "4",
+     "RES": "2",
+     "Peso": "0,5",
+     "Valore": "Ricercato",
+     "Zone tipiche": "braccia, gambe, torso",
+     "Note": "kevlar: guanti e maniche da macellaio, pantaloni da boscaiolo; +5 AD contro taglio; Morbida"
+    }
+   },
+   {
+    "nome": "Protezioni da moto o sportive",
+    "sezione": "Armature",
+    "tipo": "Armatura",
+    "campi": {
+     "CC": "2",
+     "AD": "3",
+     "RES": "3",
+     "Peso": "0,5",
+     "Valore": "Ricercato",
+     "Zone tipiche": "tutte",
+     "Note": "casco, paraschiena, gomitiere, ginocchiere"
+    }
+   },
+   {
+    "nome": "Antisommossa",
+    "sezione": "Armature",
+    "tipo": "Armatura",
+    "campi": {
+     "CC": "1",
+     "AD": "3",
+     "RES": "3",
+     "Peso": "1",
+     "Valore": "Ricercato",
+     "Zone tipiche": "tutte",
+     "Note": "tenuta della polizia"
+    }
+   },
+   {
+    "nome": "Lamiera",
+    "sezione": "Armature",
+    "tipo": "Armatura",
+    "campi": {
+     "CC": "2",
+     "AD": "4",
+     "RES": "4",
+     "Peso": "3",
+     "Valore": "Ricercato",
+     "Zone tipiche": "tutte",
+     "Note": "piastre fatte in casa, lamiere, chiusini; Rumorosa"
+    }
+   },
+   {
+    "nome": "Antiproiettile",
+    "sezione": "Armature",
+    "tipo": "Armatura",
+    "campi": {
+     "CC": "3",
+     "AD": "5",
+     "RES": "4",
+     "Peso": "2",
+     "Valore": "Costoso",
+     "Zone tipiche": "testa, torso, ventre",
+     "Note": "giubbotto ed elmetto in kevlar; Morbida (senza piastra balistica)"
+    }
+   },
+   {
+    "nome": "Tuta da artificiere",
+    "sezione": "Armature",
+    "tipo": "Armatura",
+    "campi": {
+     "CC": "3",
+     "AD": "4",
+     "RES": "5",
+     "Peso": "4",
+     "Valore": "Prezioso",
+     "Zone tipiche": "tutte",
+     "Note": "+5 AD contro esplosioni e fuoco; Rigida, Calda"
+    }
+   },
+   {
+    "nome": "Abiti da lavoro pesanti",
+    "sezione": "Armature",
+    "tipo": "Armatura",
+    "campi": {
+     "CC": "1",
+     "AD": "1",
+     "RES": "1",
+     "Peso": "0,5",
+     "Valore": "Irrisorio",
+     "Zone tipiche": "tutte",
+     "Note": "jeans spessi, giacca da lavoro, tuta da meccanico; Morbida"
+    }
+   },
+   {
+    "nome": "Imbottito",
+    "sezione": "Armature",
+    "tipo": "Armatura",
+    "campi": {
+     "CC": "1",
+     "AD": "2",
+     "RES": "1",
+     "Peso": "0,5",
+     "Valore": "Modico",
+     "Zone tipiche": "tutte",
+     "Note": "giubbotto imbottito, gambeson da rievocazione; +2 AD contro impatto; Morbida"
+    }
+   },
+   {
+    "nome": "Cuoio spesso",
+    "sezione": "Armature",
+    "tipo": "Armatura",
+    "campi": {
+     "CC": "1",
+     "AD": "3",
+     "RES": "2",
+     "Peso": "1",
+     "Valore": "Ricercato",
+     "Zone tipiche": "tutte",
+     "Note": "cuoio da sella o da moto pesante, cuoio bollito; Morbida"
+    }
+   },
+   {
+    "nome": "Gomma e copertoni",
+    "sezione": "Armature",
+    "tipo": "Armatura",
+    "campi": {
+     "CC": "1",
+     "AD": "2",
+     "RES": "2",
+     "Peso": "1",
+     "Valore": "Irrisorio",
+     "Zone tipiche": "braccia, gambe, torso",
+     "Note": "camere d'aria e copertoni tagliati; +2 AD contro taglio; si fa con Fabbricare; Morbida, Calda"
+    }
+   },
+   {
+    "nome": "Plastica rigida",
+    "sezione": "Armature",
+    "tipo": "Armatura",
+    "campi": {
+     "CC": "1",
+     "AD": "2",
+     "RES": "1",
+     "Peso": "0,5",
+     "Valore": "Irrisorio",
+     "Zone tipiche": "braccia, gambe",
+     "Note": "bidoni e tubi in PVC tagliati, parastinchi; si fa con Fabbricare; Fragile"
+    }
+   },
+   {
+    "nome": "Legno",
+    "sezione": "Armature",
+    "tipo": "Armatura",
+    "campi": {
+     "CC": "1",
+     "AD": "2",
+     "RES": "2",
+     "Peso": "1,5",
+     "Valore": "Irrisorio",
+     "Zone tipiche": "torso, braccia",
+     "Note": "doghe, assi, pannelli legati; si fa con Fabbricare; Rigida"
+    }
+   },
+   {
+    "nome": "Elmetto da cantiere",
+    "sezione": "Armature",
+    "tipo": "Armatura",
+    "campi": {
+     "CC": "1",
+     "AD": "2",
+     "RES": "2",
+     "Peso": "0,5",
+     "Valore": "Modico",
+     "Zone tipiche": "testa",
+     "Note": "anche caschetto da speleologia o da arrampicata"
+    }
+   },
+   {
+    "nome": "Maglia d'acciaio",
+    "sezione": "Armature",
+    "tipo": "Armatura",
+    "campi": {
+     "CC": "2",
+     "AD": "3",
+     "RES": "3",
+     "Peso": "2,5",
+     "Valore": "Costoso",
+     "Zone tipiche": "braccia, torso, ventre",
+     "Note": "cotta da rievocazione, guanti e grembiuli da macellaio, tuta antisqualo; +3 AD contro taglio e affondo; Rumorosa"
+    }
+   },
+   {
+    "nome": "Piastre d'acciaio (rievocazione)",
+    "sezione": "Armature",
+    "tipo": "Armatura",
+    "campi": {
+     "CC": "3",
+     "AD": "5",
+     "RES": "4",
+     "Peso": "4",
+     "Valore": "Costoso",
+     "Zone tipiche": "tutte",
+     "Note": "armatura da combattimento medievale sportivo (HMB); Rumorosa, Rigida"
+    }
+   },
+   {
+    "nome": "Piastra balistica (inserto)",
+    "sezione": "Armature",
+    "tipo": "Armatura",
+    "campi": {
+     "CC": "2",
+     "AD": "+1",
+     "RES": "+1",
+     "Peso": "3",
+     "Valore": "Costoso",
+     "Zone tipiche": "solo torso",
+     "Note": "inserto in acciaio o ceramica dentro un giubbotto Antiproiettile; se la RES scende si rompe la piastra e non il giubbotto; Rigida"
+    }
+   }
+  ]
+ },
  "regole": [
   {
    "id": "c1",

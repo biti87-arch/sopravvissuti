@@ -197,6 +197,70 @@
     return out.sort(function (a, b) { return b.punti - a.punti; });
   }
 
+
+  // ---------------------------------------------------------------- scheda del personaggio (cap. 2-4, Scheda del personaggio)
+  var GRADI = [-10, 5, 20, 35, 50], NOMI_GRADI = ['Inesperto', 'Addestrato', 'Esperto', 'Specialista', 'Leggendario'];
+  var TS = ['Vigore', 'Riflessi', 'Volontà'], TETTO_TS = { 2: 4, 1: 3, 0: 1 };
+  var CASELLE_TAGLIA = { MP: 0.25, P: 0.5, M: 1, G: 2, MG: 4 };
+  // grado massimo di un'abilità: creazione Esperto, Specialista dal 6°, Leggendario dal 12°; tiri salvezza fermi alla predisposizione al 1° e poi al tetto
+  function gradoMassimo(abilita, livello, pred) {
+    var m = livello >= 12 ? 4 : livello >= 6 ? 3 : 2;
+    if (TS.indexOf(abilita) >= 0) { var p = pred == null ? 0 : pred; return livello <= 1 ? p : Math.min(m, TETTO_TS[p]); }
+    return m;
+  }
+  function pfTabella(tab, sal, livello) {
+    var riga = tab[livello] || tab[String(livello)]; if (!riga) return 3;
+    var p = Math.max(-4, Math.min(5, parametro(sal)));
+    return riga[p + 4];
+  }
+  // pg: {livello, car:{FOR,PRO,SAL,PER,INT}, abil:{nome:{g,mod,temp}}, pred:{Vigore,Riflessi,Volontà}, zone:[{pr}], fatica:{liv}}
+  function calcolaPG(pg, tabPF) {
+    var c = pg.car, lv = Math.max(1, Math.min(21, pg.livello || 1)), P = {};
+    ['FOR', 'PRO', 'SAL', 'PER', 'INT'].forEach(function (k) { P[k] = parametro(c[k]); });
+    var abil = {};
+    Object.keys(pg.abil || {}).forEach(function (n) {
+      var a = pg.abil[n] || {}, g = Math.max(0, Math.min(4, a.g || 0));
+      abil[n] = { grado: g, valore: GRADI[g], tot: GRADI[g] + (+a.mod || 0) + (+a.temp || 0), max: gradoMassimo(n, lv, (pg.pred || {})[n]) };
+    });
+    var sal = c.SAL;
+    return {
+      parametri: P, livello: lv,
+      pfMax: sal + pfTabella(tabPF, sal, lv), psMax: c.PER + 3 + (lv - 1),
+      strategia: c.PRO * 3, movimento: 4 + P.PRO, bonusCac: P.FOR, bonusCacMeta: Math.trunc(P.FOR / 2),
+      colpiMirati: P.PER * 5, pesoMax: c.FOR * 4, addestramento: 8 + P.INT,
+      limiti: { fame: sal, sete: Math.ceil(sal / 5), sonno: Math.ceil(sal / 2) },
+      recuperoPF: Math.max(1, 2 + P.SAL), zone: zoneUmane(sal), abil: abil,
+      oreMorbo: sal, morteA: -sal
+    };
+  }
+  // valore di un test: abilità = CAR × 2 + abilità + livello + modificatori; caratteristica = CAR × 5 + livello
+  function testAbilita(pg, k, nome, car) { var a = k.abil[nome] || { tot: -10 }; return pg.car[car] * 2 + a.tot + k.livello; }
+  function testCaratteristica(pg, k, car) { return pg.car[car] * 5 + k.livello; }
+  // arma: PRO × 2 + abilità + livello + mod dell'arma, -10% per ogni RES persa
+  function percArma(pg, k, arma) {
+    var a = k.abil[arma.abilita] || { tot: -10 };
+    var persa = Math.max(0, (+arma.resMax || 0) - (+arma.res || 0));
+    return pg.car.PRO * 2 + a.tot + k.livello + (+arma.mod || 0) - 10 * persa;
+  }
+  // ingombro: oltre il Peso Trasportabile fino a 1,5× -2 SA e -10% PRO; fino a 2× in più -1 SA -1 SR -20% PRO; oltre non ti muovi
+  function ingombro(peso, pesoMax, pesoArmature) {
+    var liv = peso <= pesoMax ? 0 : peso <= pesoMax * 1.5 ? 1 : peso <= pesoMax * 2 ? 2 : 3;
+    return { livello: liv, testo: ['', '-2 SA, -10% ai test su PRO', '-3 SA, -1 SR, -20% su PRO, niente azioni fisiche complesse', 'non ti muovi'][liv],
+      armatura: Math.floor((pesoArmature || 0) / 15) };
+  }
+  // Morbo: ore per stadio = SAL; stadio 1 Incubazione, 2 Febbre, 3 Agonia
+  function morbo(sal, ore) {
+    var st = Math.min(3, 1 + Math.floor(ore / sal));
+    return { stadio: st, restano: st < 3 ? sal - (ore % sal) : null, amputazione: ore < 1 };
+  }
+  // fine giornata: PS = recupera 6 - giorni segnati nei bisogni (min 0), riposo precario -2, comodo +1 (+2 PF); niente PF con la febbre
+  function fineGiornata(k, stato, riposo, febbre) {
+    var segnati = (stato.fame || 0) + (stato.sete || 0) + (stato.sonno || 0);
+    var ps = Math.max(0, 6 - segnati + (riposo === 'precario' ? -2 : riposo === 'comodo' ? 1 : 0));
+    var pf = febbre ? 0 : k.recuperoPF + (riposo === 'comodo' ? 2 : 0);
+    return { ps: ps, pf: pf };
+  }
+
   var M = {
     d: d, tiraEspressione: tiraEspressione, esitoTest: esitoTest,
     ritrovamentiDaTest: ritrovamentiDaTest, voceDa: voceDa, quantita: quantita, tiraSpazzatura: tiraSpazzatura,
@@ -204,7 +268,9 @@
     parametro: parametro, STAZZE: STAZZE, GRADI_ABILITA: GRADI_ABILITA, prUmani: prUmani, zoneUmane: zoneUmane,
     calcolaCreatura: calcolaCreatura, percAttacco: percAttacco,
     tiraIniziativa: tiraIniziativa, ordinaIniziativa: ordinaIniziativa, zonaDaD10: zonaDaD10,
-    normalizza: normalizza, cercaRegole: cercaRegole
+    normalizza: normalizza, cercaRegole: cercaRegole,
+    GRADI: GRADI, NOMI_GRADI: NOMI_GRADI, TS: TS, TETTO_TS: TETTO_TS, CASELLE_TAGLIA: CASELLE_TAGLIA, gradoMassimo: gradoMassimo, pfTabella: pfTabella,
+    calcolaPG: calcolaPG, testAbilita: testAbilita, testCaratteristica: testCaratteristica, percArma: percArma, ingombro: ingombro, morbo: morbo, fineGiornata: fineGiornata
   };
   if (typeof module !== 'undefined' && module.exports) module.exports = M; else root.Motore = M;
 })(this);

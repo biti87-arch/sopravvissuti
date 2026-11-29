@@ -53,6 +53,15 @@ eq(M.zonaDaD10(prof('Zombi comune').zone, 10), 6, 'd10 0 = testa'); eq(M.zonaDaD
 var g = M.tiraIniziativa([{ nome: 'z1', strategia: 24, gruppo: 'z', n: 1 }, { nome: 'p', strategia: 24 }, { nome: 'z2', strategia: 24, gruppo: 'z', n: 2 }, { nome: 'z3', strategia: 24, gruppo: 'z', n: 3 }], seq([0.1, 0.5, 0.9, 0.3]), true);
 eq([g[0].dado, g[2].dado, g[3].dado, g[1].dado], [2, 2, 2, 10], 'un tiro per gruppo');
 var og = M.ordinaIniziativa(g).map(function (x) { return x.nome; }); eq(og, ['p', 'z1', 'z2', 'z3'], 'gruppo unito e in ordine');
+// scheda: esempio del manuale (SAL 14: 17 PF al 1°, 38 al 10°; Atletica PRO 15 Esperto 3° = 53%)
+var tab = D.scheda.tabellaPF, pg = { livello: 1, car: { FOR: 12, PRO: 15, SAL: 14, PER: 13, INT: 11 }, abil: { Atletica: { g: 2 } }, pred: { Vigore: 2, Riflessi: 1, 'Volontà': 0 } };
+var k = M.calcolaPG(pg, tab); eq([k.pfMax, k.psMax, k.strategia, k.movimento, k.pesoMax, k.addestramento], [17, 16, 45, 7, 48, 9], 'attributi PG');
+pg.livello = 10; eq(M.calcolaPG(pg, tab).pfMax, 38, 'PF al 10°'); pg.livello = 3; eq(M.testAbilita(pg, M.calcolaPG(pg, tab), 'Atletica', 'PRO'), 53, 'test Atletica');
+eq([M.gradoMassimo('Vigore', 1, 2), M.gradoMassimo('Volontà', 8, 0), M.gradoMassimo('Riflessi', 14, 1), M.gradoMassimo('Atletica', 1), M.gradoMassimo('Atletica', 6), M.gradoMassimo('Atletica', 12)], [2, 1, 3, 2, 3, 4], 'tetti');
+eq([k.limiti.fame, k.limiti.sete, k.limiti.sonno], [14, 3, 7], 'limiti bisogni');
+eq(M.morbo(14, 15).stadio, 2, 'morbo stadio 2'); eq(M.morbo(14, 0).amputazione, true, 'amputazione');
+eq(M.percArma(pg, M.calcolaPG(pg, tab), { abilita: 'Atletica', res: 2, resMax: 3 }), 53 - 10, 'arma danneggiata');
+eq(M.fineGiornata(k, { fame: 1 }, 'comodo', false), { ps: 6, pf: 6 }, 'fine giornata');
 // ricerca
 var ris = M.cercaRegole(D.regole, 'azione scatenante');
 eq(ris.length > 0 && ris[0].capitolo, 'c8', 'ricerca azione scatenante');

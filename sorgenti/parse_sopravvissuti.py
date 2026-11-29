@@ -229,7 +229,8 @@ for h1, tit, corpo in blocchi3(zb):
         aggiungi(pulisci(tit), 'Zombi', corpo, base=comune, h1='Varianti dello zombi comune')
 
 # ---------------------------------------------------------------- uscita
-dati = {'regole': regole, 'saccheggio': {'zone': zone, 'spazzatura': spazzatura, 'tipica': tipica}, 'bestiario': bestiario}
+from parse_scheda import scheda
+dati = {'scheda': scheda(MD, avvisi), 'regole': regole, 'saccheggio': {'zone': zone, 'spazzatura': spazzatura, 'tipica': tipica}, 'bestiario': bestiario}
 json.dump(dati, open(os.path.join(R, 'sopravvissuti.json'), 'w', encoding='utf8'), ensure_ascii=False, indent=1)
 print('capitoli', len(regole), 'sezioni', sum(len(c['sezioni']) for c in regole),
       '| zone saccheggio', len(zone), '| creature', len(bestiario))

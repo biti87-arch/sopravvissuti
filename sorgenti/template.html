@@ -194,6 +194,32 @@ mark{background:var(--mark);color:inherit;padding:0 1px;border-radius:2px}
 .tv-barra span{flex:1}
 .tv-barra button{background:none;border:1px solid #363D31;color:#E6E9DF;border-radius:4px;padding:3px 8px;cursor:pointer;font-size:.8rem;text-transform:none;letter-spacing:0}
 .tv-pann .tv-box{flex:1;min-height:0}
+
+/* scheda del personaggio */
+.pg-testa{display:flex;gap:12px;align-items:end;flex-wrap:wrap}
+.pg-id{flex:1 1 240px;min-width:0}
+.pg-testa .gr{font-size:.75rem;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.pg-nome{font-size:2rem;text-transform:uppercase;letter-spacing:.02em;overflow-wrap:break-word;word-break:normal;margin:0}
+.pg-vitali{display:flex;gap:10px;flex-wrap:wrap}
+.vit{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:6px 10px}
+.vit small{display:block;font-size:.7rem;letter-spacing:.1em;color:var(--muted);font-weight:600}
+.vit .val{font-family:var(--f-mono);font-size:1.3rem;min-width:70px;text-align:center}
+.pg-tabs{position:sticky;top:calc(env(safe-area-inset-top,0px) + 52px);z-index:5;overflow-x:auto;flex-wrap:nowrap;max-width:100%}
+.pg-tabs button{white-space:nowrap}
+h3.sez{font-size:1.15rem}
+.gradi{display:inline-flex;align-items:center;gap:3px;flex-wrap:wrap}
+.pallino{width:18px;height:18px;border-radius:50%;border:2px solid var(--olive);background:transparent;cursor:pointer;padding:0}
+.pallino.pieno{background:var(--olive)}
+.pallino.oltre{border-style:dotted;opacity:.35;cursor:not-allowed}
+.pallino.oltre-lim{border-color:var(--bad)}
+.pallino.oltre-lim.pieno{background:var(--bad)}
+.link-abil{background:none;border:0;padding:0;cursor:pointer;font-weight:600;text-align:left;color:var(--ink);text-decoration:underline dotted var(--muted)}
+table.abil tr.ts td:first-child{box-shadow:inset 3px 0 0 var(--accent)}
+.tbl input,.tbl select{padding:5px 6px}
+.elenco td{padding:4px}
+.arma{border:1px solid var(--line);border-radius:8px;padding:12px;background:var(--bg);display:flex;flex-direction:column;gap:8px}
+.cap{border-bottom:1px dotted var(--line);padding-bottom:8px}
+.morbo.attivo{border-color:var(--bad)}
 dialog{border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);padding:20px;max-width:min(460px,calc(100vw - 32px));width:100%}
 dialog::backdrop{background:rgba(0,0,0,.5)}
 .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(96px + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--bg);padding:8px 16px;border-radius:6px;z-index:50;font-size:.9rem}
@@ -711,7 +737,7 @@ function vistaIniziativa() {
   $('#per-gruppo').onchange = function () { S.perGruppo = this.checked; salva(); };
   $('#cr-add').onclick = function () { var c = creatura($('#cr-sel').value); if (c) { aggiungiCreatureScontro(c, Math.max(1, Math.min(30, +$('#cr-n').value || 1))); vistaIniziativa(); } };
   $('#tira').onclick = function () {
-    var t = M.tiraIniziativa(l, R, S.perGruppo); SCN.lista = M.ordinaIniziativa(t); SCN.round = 1; SCN.turno = 0; S.tavolo.aperto = true; salva(); vistaIniziativa(); toast('Round 1');
+    var t = M.tiraIniziativa(l, R, S.perGruppo); SCN.lista = M.ordinaIniziativa(t); SCN.round = 1; SCN.turno = 0; if (DESK || window.innerWidth >= 760) S.tavolo.aperto = true; salva(); vistaIniziativa(); toast('Round 1');
   };
   $('#avanti').onclick = avanzaTurno;
   $('#tv-apri').onclick = function () { S.tavolo.aperto = !S.tavolo.aperto; salva(); vistaIniziativa(); };
@@ -811,13 +837,7 @@ function vistaDadi() {
 }
 function disegnaStorico() { $('#d-storico').innerHTML = S.dadi.length ? S.dadi.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') : '<li class="vuoto" style="font-family:var(--f-body)">Ancora nessun tiro.</li>'; }
 
-/* ============================================================ SCHEDE (giocatore) */
-function vistaSchede() {
-  $('#main').innerHTML = '<div class="intest"><h1>Schede</h1><p>Scheda del personaggio, del mezzo e del rifugio.</p></div>' +
-    '<div class="griglia">' + [['Personaggio', 'Calcoli automatici, contatori a tocco, zaino, Morbo e fine giornata.'], ['Mezzo', 'Posti, carico utile, casse da 24 caselle, modifiche.'], ['Rifugio', 'Accessi con RES e Struttura, barricate, Attenzione, scorte.']].map(function (x) {
-      return '<div class="pann"><h3 style="font-size:1.2rem">' + x[0] + '</h3><p class="nota">' + x[1] + '</p><span class="chip" style="color:var(--warn)">In arrivo</span></div>';
-    }).join('') + '</div><p class="nota" style="margin-top:16px">Le schede sono il prossimo passo dell\'app. Intanto puoi consultare le regole e tirare i dadi.</p>';
-}
+__SCHEDA__
 
 /* ============================================================ VISTA TAVOLO (finestra di Windows o riquadro mobile) */
 var T = window.Tavolo, DESK = window.sopravvissutiDesktop && window.sopravvissutiDesktop.tavolo;
