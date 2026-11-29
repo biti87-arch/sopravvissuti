@@ -2,7 +2,7 @@
   "name": "sopravvissuti",
   "productName": "Sopravvissuti",
   "version": "1.0.0",
-  "description": "Schede e strumenti del master per il GDR Sopravvissuti",
+  "description": "Schede e strumenti del master per il GDR Sopravvissuti, con finestra dei turni per il tavolo",
   "author": "Collana",
   "main": "main.js",
   "devDependencies": {
@@ -14,6 +14,11 @@
     "productName": "Sopravvissuti",
     "files": [
       "main.js",
+      "preload.js",
+      "preload_tavolo.js",
+      "tv_posizione.js",
+      "tavolo.html",
+      "tavolo_finestra.js",
       "icon.png",
       "www/**/*"
     ],

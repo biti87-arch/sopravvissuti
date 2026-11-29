@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:">
+<title>Sopravvissuti - Turni</title>
+<link rel="stylesheet" href="www/vendor/fonts.css">
+<style>
+html,body{margin:0;height:100%;background:#141611;overflow:hidden}
+.tv-box{width:100%;height:100%;-webkit-app-region:drag;cursor:move}
+body.bloccata .tv-box{-webkit-app-region:no-drag;cursor:default}
+.barra{position:fixed;top:6px;right:6px;display:flex;gap:4px;opacity:0;transition:opacity .15s;z-index:5;-webkit-app-region:no-drag}
+body:hover .barra{opacity:1}
+.barra button{background:rgba(20,22,17,.92);color:#E6E9DF;border:1px solid #4A5242;border-radius:4px;padding:4px 8px;font:600 12px "IBM Plex Sans",system-ui,sans-serif;cursor:pointer}
+.barra button:hover{border-color:#E8814F;color:#E8814F}
+.avviso{position:fixed;left:50%;bottom:8px;transform:translateX(-50%);background:#E8814F;color:#1A0E07;padding:4px 10px;border-radius:4px;font:600 12px system-ui;z-index:6}
+</style>
+<style id="css"></style>
+</head><body>
+<div class="barra">
+  <button id="b-ruota" title="Gira di 90° (0°, 90°, 180°, 270°)">⟳ Gira</button>
+  <button id="b-sposta" title="Sposta sull'altro schermo">⇄ Schermo</button>
+  <button id="b-blocca" title="Blocca posizione e dimensione">Blocca</button>
+  <button id="b-ripristina" title="Posizione e dimensione iniziali">Ripristina</button>
+  <button id="b-nascondi" title="Nascondi">✕</button>
+</div>
+<div class="tv-box" id="box"><div class="tv-giro" id="giro"></div></div>
+<div class="avviso" id="avviso" hidden></div>
+<script src="www/tavolo.js"></script>
+<script src="tavolo_finestra.js"></script>
+</body></html>

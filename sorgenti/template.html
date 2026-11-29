@@ -188,6 +188,12 @@ mark{background:var(--mark);color:inherit;padding:0 1px;border-radius:2px}
 .storico li{font-family:var(--f-mono);font-size:.88rem;padding:4px 0;border-bottom:1px dotted var(--line);list-style:none}
 .storico{padding:0;margin:0}
 
+.tv-pann{position:fixed;z-index:40;display:flex;flex-direction:column;background:#141611;border:1px solid #363D31;border-radius:8px;box-shadow:0 12px 40px rgba(0,0,0,.45);overflow:hidden;resize:both;min-width:220px;min-height:150px;max-width:calc(100vw - 8px);max-height:calc(100vh - 8px)}
+.tv-pann.pieno{inset:0!important;width:auto!important;height:auto!important;border-radius:0;resize:none;max-width:none;max-height:none;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)}
+.tv-barra{display:flex;align-items:center;gap:4px;padding:4px 6px 4px 10px;background:#1E231A;color:#9AA391;font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;font-weight:600;cursor:move;user-select:none;touch-action:none}
+.tv-barra span{flex:1}
+.tv-barra button{background:none;border:1px solid #363D31;color:#E6E9DF;border-radius:4px;padding:3px 8px;cursor:pointer;font-size:.8rem;text-transform:none;letter-spacing:0}
+.tv-pann .tv-box{flex:1;min-height:0}
 dialog{border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);padding:20px;max-width:min(460px,calc(100vw - 32px));width:100%}
 dialog::backdrop{background:rgba(0,0,0,.5)}
 .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(96px + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--bg);padding:8px 16px;border-radius:6px;z-index:50;font-size:.9rem}
@@ -208,11 +214,16 @@ dialog::backdrop{background:rgba(0,0,0,.5)}
 </div>
 </div>
 
+<div class="tv-pann" id="tv-pann" hidden><div class="tv-barra" id="tv-barra"><span>Turni · tavolo</span><button type="button" id="tv-ruota" title="Gira di 90°">⟳ Gira</button><button type="button" id="tv-pieno" title="Schermo intero">⛶</button><button type="button" id="tv-chiudi" title="Chiudi">✕</button></div><div class="tv-box" id="tv-box"><div class="tv-giro" id="tv-giro"></div></div></div>
+<style id="tv-css"></style>
 <dialog id="dlg"></dialog>
 <div class="toast" id="toast" hidden></div>
 
 <script>
 __MOTORE__
+</script>
+<script>
+__TAVOLO__
 </script>
 <script>
 var DATI = __DATI__;
@@ -223,9 +234,9 @@ var DATI = __DATI__;
 var M = window.Motore, R = Math.random;
 var CHIAVE = 'sopravvissuti-v1';
 var S = { modo: 'master', pin: '', segnalibri: [], storicoSacc: [], luogo: { zona: 'Casa o appartamento', scorte: 'Toccato', trovati: 0 },
-  creature: [], scontro: { lista: [], round: 0, turno: -1 }, dadi: [], tema: '' };
+  creature: [], scontro: { lista: [], round: 0, turno: -1 }, dadi: [], tema: '', tavolo: { aperto: false, rot: 0, x: null, y: null, w: 380, h: 300, pieno: false } };
 try { var sv = JSON.parse(localStorage.getItem(CHIAVE) || 'null'); if (sv) Object.assign(S, sv); } catch (e) {}
-function salva() { try { localStorage.setItem(CHIAVE, JSON.stringify(S)); } catch (e) {} }
+function salva() { try { localStorage.setItem(CHIAVE, JSON.stringify(S)); } catch (e) {} if (window.aggiornaTavolo) aggiornaTavolo(); }
 if (S.tema) document.documentElement.setAttribute('data-theme', S.tema);
 
 var $ = function (s, r) { return (r || document).querySelector(s); };
@@ -678,7 +689,8 @@ function vistaIniziativa() {
     '<label class="campo" style="flex:1 1 70px"><span>PF</span><input type="number" id="pg-pf"></label><button class="btn" id="pg-add">+ PG</button></div>' +
     '<div class="riga"><label class="campo" style="flex:3 1 200px"><span>Creatura dal bestiario</span><select id="cr-sel">' + opzioni + '</select></label><label class="campo" style="width:80px"><span>Quanti</span><input type="number" id="cr-n" min="1" max="30" value="3"></label><button class="btn" id="cr-add">+ Creature</button></div></div>' +
     '<div class="riga" style="align-items:center;justify-content:space-between"><div class="riga" style="align-items:center"><button class="btn prim" id="tira"' + (l.length ? '' : ' disabled') + '>Tira iniziativa</button>' +
-    '<button class="btn" id="avanti"' + (l.length ? '' : ' disabled') + '>Turno successivo →</button></div>' +
+    '<button class="btn" id="avanti"' + (l.length ? '' : ' disabled') + '>Turno successivo →</button>' +
+    '<button class="btn" id="tv-apri">' + (S.tavolo.aperto ? 'Chiudi la vista tavolo' : 'Vista per il tavolo') + '</button></div>' +
     '<div class="riga" style="align-items:center"><span class="mono" style="font-size:1.1rem">Round <b>' + (SCN.round || '—') + '</b></span><button class="btn picc rischio" id="svuota"' + (l.length ? '' : ' disabled') + '>Fine scontro</button></div></div>' +
     '<div id="conf-svuota"></div><div class="lista" id="comb"></div></div>';
   $('#pg-add').onclick = function () {
@@ -689,12 +701,13 @@ function vistaIniziativa() {
   };
   $('#cr-add').onclick = function () { var c = creatura($('#cr-sel').value); if (c) { aggiungiCreatureScontro(c, Math.max(1, Math.min(30, +$('#cr-n').value || 1))); vistaIniziativa(); } };
   $('#tira').onclick = function () {
-    var t = M.tiraIniziativa(l, R); SCN.lista = M.ordinaIniziativa(t); SCN.round = 1; SCN.turno = 0; salva(); vistaIniziativa(); toast('Round 1');
+    var t = M.tiraIniziativa(l, R); SCN.lista = M.ordinaIniziativa(t); SCN.round = 1; SCN.turno = 0; S.tavolo.aperto = true; salva(); vistaIniziativa(); toast('Round 1');
   };
   $('#avanti').onclick = avanzaTurno;
+  $('#tv-apri').onclick = function () { S.tavolo.aperto = !S.tavolo.aperto; salva(); vistaIniziativa(); };
   $('#svuota').onclick = function () {
     $('#conf-svuota').innerHTML = '<div class="avviso riga" style="align-items:center">Togliere tutti i combattenti? <button class="btn picc rischio" id="si">Fine scontro</button><button class="btn picc" id="no">Annulla</button></div>';
-    $('#si').onclick = function () { S.scontro = { lista: [], round: 0, turno: -1 }; salva(); vistaIniziativa(); };
+    $('#si').onclick = function () { S.scontro = { lista: [], round: 0, turno: -1 }; S.tavolo.aperto = false; salva(); vistaIniziativa(); };
     $('#no').onclick = function () { $('#conf-svuota').innerHTML = ''; };
   };
   disegnaCombattenti();
@@ -793,6 +806,43 @@ function vistaSchede() {
     }).join('') + '</div><p class="nota" style="margin-top:16px">Le schede sono il prossimo passo dell\'app. Intanto puoi consultare le regole e tirare i dadi.</p>';
 }
 
+/* ============================================================ VISTA TAVOLO (finestra di Windows o riquadro mobile) */
+var T = window.Tavolo, DESK = window.sopravvissutiDesktop && window.sopravvissutiDesktop.tavolo;
+$('#tv-css').textContent = T.CSS;
+var pann = $('#tv-pann'), giro = $('#tv-giro'), box = $('#tv-box');
+function adatta() { T.adattaTavolo(box, S.tavolo.rot); }
+window.aggiornaTavolo = function () {
+  var vis = !!S.tavolo.aperto && S.modo === 'master', html = T.htmlTavolo(S.scontro);
+  if (DESK) { DESK.stato({ html: html, visibile: vis }); pann.hidden = true; return; }
+  pann.hidden = !vis; if (!vis) return;
+  if (giro.innerHTML !== html) giro.innerHTML = html;
+  var st = S.tavolo, stretto = window.innerWidth < 760;
+  pann.classList.toggle('pieno', !!st.pieno || stretto);
+  if (!st.pieno && !stretto) {
+    var w = Math.min(st.w || 380, window.innerWidth - 16), h = Math.min(st.h || 300, window.innerHeight - 16);
+    var x = st.x == null ? window.innerWidth - w - 24 : Math.min(Math.max(0, st.x), window.innerWidth - 60);
+    var y = st.y == null ? 80 : Math.min(Math.max(0, st.y), window.innerHeight - 40);
+    pann.style.width = w + 'px'; pann.style.height = h + 'px'; pann.style.left = x + 'px'; pann.style.top = y + 'px';
+  }
+  $('#tv-pieno').hidden = stretto;
+  adatta();
+};
+if (DESK) DESK.suChiuso(function () { S.tavolo.aperto = false; try { localStorage.setItem(CHIAVE, JSON.stringify(S)); } catch (e) {} if (vista === 'iniziativa') vistaIniziativa(); });
+$('#tv-ruota').onclick = function () { var st = S.tavolo; st.rot = (st.rot + 90) % 360; var w = st.w; st.w = st.h; st.h = w; salva(); };
+$('#tv-pieno').onclick = function () { S.tavolo.pieno = !S.tavolo.pieno; salva(); };
+$('#tv-chiudi').onclick = function () { S.tavolo.aperto = false; salva(); if (vista === 'iniziativa') vistaIniziativa(); };
+(function () {
+  var bar = $('#tv-barra'), dx = 0, dy = 0, tira = false;
+  bar.addEventListener('pointerdown', function (e) { if (e.target.closest('button') || pann.classList.contains('pieno')) return; tira = true; dx = e.clientX - pann.offsetLeft; dy = e.clientY - pann.offsetTop; bar.setPointerCapture(e.pointerId); });
+  bar.addEventListener('pointermove', function (e) { if (!tira) return; pann.style.left = Math.max(0, e.clientX - dx) + 'px'; pann.style.top = Math.max(0, e.clientY - dy) + 'px'; });
+  bar.addEventListener('pointerup', function () { if (!tira) return; tira = false; S.tavolo.x = pann.offsetLeft; S.tavolo.y = pann.offsetTop; try { localStorage.setItem(CHIAVE, JSON.stringify(S)); } catch (e) {} });
+  if (window.ResizeObserver) new ResizeObserver(function () {
+    adatta();
+    if (!pann.hidden && !pann.classList.contains('pieno')) { S.tavolo.w = pann.offsetWidth; S.tavolo.h = pann.offsetHeight; try { localStorage.setItem(CHIAVE, JSON.stringify(S)); } catch (e) {} }
+  }).observe(pann);
+  window.addEventListener('resize', function () { aggiornaTavolo(); });
+})();
+
 var VISTE = { regole: vistaRegole, saccheggio: vistaSaccheggio, bestiario: vistaBestiario, iniziativa: vistaIniziativa, dadi: vistaDadi, schede: vistaSchede };
 
 /* ============================================================ MODALITÀ E IMPOSTAZIONI */
@@ -828,5 +878,6 @@ $('#apri-impostazioni').onclick = function () {
   });
 };
 mostra();
+aggiornaTavolo();
 })();
 </script>
