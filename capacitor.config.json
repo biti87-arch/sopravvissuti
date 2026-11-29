@@ -1,0 +1,13 @@
+{
+  "appId": "it.collana.sopravvissuti",
+  "appName": "Sopravvissuti",
+  "webDir": "www",
+  "android": {
+    "allowMixedContent": false
+  },
+  "plugins": {
+    "CapacitorHttp": {
+      "enabled": true
+    }
+  }
+}

@@ -1,0 +1,59 @@
+// Test del motore: stampa solo errori e conteggi. Uso: node sorgenti/test_motore.js
+var M = require('./motore.js'), D = require('./sopravvissuti.json');
+var ok = 0, err = 0;
+function eq(a, b, cosa) { if (JSON.stringify(a) === JSON.stringify(b)) ok++; else { err++; console.log('ERRORE', cosa, 'atteso', JSON.stringify(b), 'ottenuto', JSON.stringify(a)); } }
+function seq(arr) { var i = 0; return function () { return arr[i++ % arr.length]; }; }
+
+// parametri
+eq([1, 2, 9, 10, 11, 20, 28].map(M.parametro), [-4, -4, 0, 0, 1, 5, 9], 'parametro');
+// test e critici
+eq(M.esitoTest(50, 3).critico, true, 'critico 03 riuscito'); eq(M.esitoTest(2, 2).critico, true, 'critico 02');
+eq(M.esitoTest(3, 4).critico, false, 'nessun critico se fallito'); eq(M.esitoTest(97, 97).fallCritico, false, '97 riuscito');
+eq(M.esitoTest(50, 97).fallCritico, true, 'fallimento critico 97'); eq(M.esitoTest(53, 21).gradi, 3, 'gradi');
+eq(M.esitoTest(150, 99).riuscito, false, '99 fallisce sempre');
+eq(M.ritrovamentiDaTest(M.esitoTest(60, 31)), 3, 'ritrovamenti 1 + gradi');
+// espressioni
+eq(M.tiraEspressione('2d6+3', seq([0, 0.99])).tot, 1 + 6 + 3, 'espressione');
+eq(M.tiraEspressione('ciao', Math.random), null, 'espressione errata');
+
+// confronto con i profili del bestiario (Regole delle creature)
+function prof(nome) { return D.bestiario.filter(function (b) { return b.nome === nome; })[0]; }
+var z = M.calcolaCreatura({ tipo: 'zombi', stazza: 'normale', FOR: 12, PRO: 8, SAL: 12, INT: 1, PER: 10 });
+eq([z.strategia, z.movimento, z.pf, z.pfL], [24, 3, 15, 3], 'zombi comune'); eq(z.zone.map(function (x) { return x.pr; }), prof('Zombi comune').zone.map(function (x) { return x.pr; }), 'PR zombi comune');
+var b = M.calcolaCreatura({ tipo: 'zombi', stazza: 'grossa', FOR: 18, PRO: 8, SAL: 18, INT: 1, PER: 10 });
+eq([b.pf, b.pfL], [26, 4], 'bruto'); eq(b.zone.map(function (x) { return x.pr; }), prof('Bruto').zone.map(function (x) { return x.pr; }), 'PR bruto');
+var cane = M.calcolaCreatura({ tipo: 'animale', stazza: 'normale', FOR: 12, PRO: 14, SAL: 12, INT: 7, PER: 15 });
+eq([cane.strategia, cane.movimento, cane.pf], [42, 6, 15], 'cane medio');
+eq(M.percAttacco({ PRO: 14, FOR: 12 }, { abilita: 20 }), 48, 'morso cane medio');
+var civ = M.calcolaCreatura({ tipo: 'umano', stazza: 'normale', FOR: 10, PRO: 10, SAL: 10, INT: 11, PER: 10 });
+eq([civ.strategia, civ.movimento, civ.pf], [30, 4, 13], 'civile');
+
+// saccheggio: tabelle complete e regole delle Scorte
+eq(D.saccheggio.zone.length, 14, 'zone');
+var sacc = D.saccheggio, casa = 'Casa o appartamento';
+var r = M.tiraRitrovamento(sacc, casa, 'Toccato', seq([0.0]));          // d100 = 1: gioielli, molto raro
+eq([r.d100, r.rarita], [1, 'Molto raro'], 'casa 01');
+r = M.tiraRitrovamento(sacc, casa, 'Saccheggiato', seq([0.0, 0.5]));    // molto raro → spazzatura
+eq([r.tipo, r.da.d100], ['spazzatura', 1], 'saccheggiato');
+r = M.tiraRitrovamento(sacc, casa, 'Toccato', seq([0.05, 0.0]));        // 06 = voce Spazzatura → tabella spazzatura 01
+eq([r.tipo, r.d100], ['spazzatura', 1], 'voce spazzatura');
+r = M.tiraSpazzatura(sacc, casa, seq([0.21, 0.0]));                      // 22 doppio → tipica d6 = 1
+eq([r.doppio, r.testo], [true, sacc.tipica[casa][0]], 'spazzatura doppia');
+eq(M.tiraRitrovamento(sacc, casa, 'Spogliato', seq([0.5])).tipo, 'spazzatura', 'spogliato');
+eq(M.saccheggia(sacc, casa, 'Intatto', 3, true, Math.random).map(function (x) { return x.scelta.length; }), [2, 2, 2], 'intatto critico');
+eq(M.quantita('Razioni (1d4 razioni)', seq([0.99]))[0].tot, 4, 'quantità');
+var mille = 0; for (var i = 0; i < 1000; i++) if (M.tiraRitrovamento(sacc, 'Supermercato', 'Toccato', Math.random)) mille++;
+eq(mille, 1000, 'mille tiri senza errori');
+
+// iniziativa
+var ord = M.ordinaIniziativa([{ nome: 'a', punteggio: 30, strategia: 25, per: 10 }, { nome: 'b', punteggio: 30, strategia: 25, per: 12 }, { nome: 'c', punteggio: 31, strategia: 21 }]);
+eq(ord.map(function (x) { return x.nome; }), ['c', 'b', 'a'], 'spareggi');
+eq(M.zonaDaD10(prof('Zombi comune').zone, 10), 6, 'd10 0 = testa'); eq(M.zonaDaD10(prof('Cane medio').zone, 2), 0, 'zampe ant.');
+
+// ricerca
+var ris = M.cercaRegole(D.regole, 'azione scatenante');
+eq(ris.length > 0 && ris[0].capitolo, 'c8', 'ricerca azione scatenante');
+eq(M.cercaRegole(D.regole, 'capacita').length > 0, true, 'ricerca senza accenti');
+
+console.log('test ok', ok, 'errori', err);
+if (err) process.exit(1);

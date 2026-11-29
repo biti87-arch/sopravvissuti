@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Sopravvissuti</string>
+    <string name="title_activity_main">Sopravvissuti</string>
+    <string name="package_name">it.collana.sopravvissuti</string>
+    <string name="custom_url_scheme">it.collana.sopravvissuti</string>
+</resources>

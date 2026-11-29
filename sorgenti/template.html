@@ -1,0 +1,832 @@
+<title>Sopravvissuti</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Layout: quaderno da campo. Barra in alto con modalità, schede di lavoro in colonna, navigazione in basso sul telefono e di lato sul PC. Arancio di sicurezza per le azioni, oliva per i dati. */
+:root{
+  --bg:#E9EBE4; --surface:#F7F8F4; --surface2:#DDE1D6; --line:#C3C9BB;
+  --ink:#1A1E18; --muted:#596155; --accent:#B4471C; --accent-ink:#FFFFFF; --olive:#4D5B36;
+  --good:#2F6B3E; --bad:#A3231B; --warn:#94600F; --mark:#F3D9A6;
+  --r-comune:#6B7266; --r-noncomune:#4D6B2E; --r-raro:#2D5E8C; --r-moltoraro:#8C4F0E; --r-spazz:#8A8578;
+  --f-display:"Barlow Condensed", "Arial Narrow", "Roboto Condensed", sans-serif;
+  --f-body:"IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-mono:"IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#121411; --surface:#1A1D18; --surface2:#252A22; --line:#363D31;
+    --ink:#E3E7DD; --muted:#9AA391; --accent:#E8814F; --accent-ink:#1A0E07; --olive:#A9BC84;
+    --good:#7CC48C; --bad:#FF7A6E; --warn:#E6AE5A; --mark:#5A4520;
+    --r-comune:#A3AA9C; --r-noncomune:#9FC072; --r-raro:#7FB2E3; --r-moltoraro:#E8A65A; --r-spazz:#8F8A7E; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#121411; --surface:#1A1D18; --surface2:#252A22; --line:#363D31;
+  --ink:#E3E7DD; --muted:#9AA391; --accent:#E8814F; --accent-ink:#1A0E07; --olive:#A9BC84;
+  --good:#7CC48C; --bad:#FF7A6E; --warn:#E6AE5A; --mark:#5A4520;
+  --r-comune:#A3AA9C; --r-noncomune:#9FC072; --r-raro:#7FB2E3; --r-moltoraro:#E8A65A; --r-spazz:#8F8A7E; color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{background:var(--bg);color:var(--ink)}
+body{font:15px/1.5 var(--f-body);-webkit-text-size-adjust:100%}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+h1,h2,h3,h4{font-family:var(--f-display);font-weight:700;line-height:1.15;text-wrap:balance;margin:0}
+.mono{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--ink)}
+
+/* barra */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--ink);color:var(--bg);
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:8px;
+  display:flex;align-items:center;gap:12px}
+.marchio{font-family:var(--f-display);font-size:1.45rem;letter-spacing:.06em;text-transform:uppercase;font-weight:700;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.marchio small{font-size:.7rem;letter-spacing:.14em;color:var(--accent);margin-left:6px;vertical-align:middle}
+.modo{display:flex;border:1px solid color-mix(in srgb,var(--bg) 35%,transparent);border-radius:6px;overflow:hidden}
+.modo button{background:none;border:0;padding:6px 10px;color:var(--bg);cursor:pointer;font-size:.85rem;font-weight:600}
+.modo button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+.icona{background:none;border:0;color:var(--bg);cursor:pointer;padding:6px;border-radius:6px;font-size:1.2rem;line-height:1}
+
+.corpo{display:grid;grid-template-columns:200px minmax(0,1fr);max-width:1180px;margin:0 auto;gap:24px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 40px}
+nav.schede{position:sticky;top:calc(env(safe-area-inset-top,0px) + 64px);align-self:start;display:flex;flex-direction:column;gap:2px}
+nav.schede a{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:6px;color:var(--ink);text-decoration:none;font-weight:500}
+nav.schede a:hover{background:var(--surface2)}
+nav.schede a[aria-current="page"]{background:var(--surface);box-shadow:inset 3px 0 0 var(--accent);font-weight:600}
+nav.schede svg{width:20px;height:20px;flex:none;stroke:currentColor;fill:none;stroke-width:1.8}
+main{min-width:0}
+@media (max-width:760px){
+  .corpo{grid-template-columns:minmax(0,1fr);padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+  nav.schede{position:fixed;top:auto;bottom:0;left:0;right:0;z-index:20;flex-direction:row;justify-content:space-around;background:var(--surface);
+    border-top:1px solid var(--line);padding:4px max(8px,env(safe-area-inset-left,0px)) calc(4px + env(safe-area-inset-bottom,0px)) max(8px,env(safe-area-inset-right,0px))}
+  nav.schede a{flex-direction:column;gap:2px;font-size:.72rem;padding:6px 4px;flex:1;text-align:center}
+  nav.schede a[aria-current="page"]{box-shadow:inset 0 3px 0 var(--accent);background:none;color:var(--accent)}
+}
+
+/* elementi comuni */
+.intest{display:flex;align-items:end;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.intest h1{font-size:2rem;text-transform:uppercase;letter-spacing:.03em;flex:1}
+.intest p{margin:0;color:var(--muted);width:100%}
+.pann{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:16px}
+.riga{display:flex;gap:8px;flex-wrap:wrap;align-items:end}
+.campo{display:flex;flex-direction:column;gap:4px;min-width:0}
+.campo>span{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
+input[type=text],input[type=number],input[type=search],select,textarea{background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:8px 10px;min-width:0;width:100%}
+textarea{min-height:70px;resize:vertical}
+input[type=number]{font-family:var(--f-mono)}
+.btn{background:var(--surface2);border:1px solid var(--line);border-radius:6px;padding:8px 14px;cursor:pointer;font-weight:600;white-space:nowrap}
+.btn:hover{border-color:var(--muted)}
+.btn.prim{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn.picc{padding:4px 9px;font-size:.85rem}
+.btn.rischio{color:var(--bad)}
+.btn:disabled{opacity:.5;cursor:default}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:6px;overflow:hidden;flex-wrap:wrap}
+.seg button{background:var(--bg);border:0;border-right:1px solid var(--line);padding:7px 11px;cursor:pointer;font-size:.88rem}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed="true"]{background:var(--olive);color:var(--surface);font-weight:600}
+.chip{display:inline-block;font-size:.72rem;font-weight:600;letter-spacing:.04em;padding:2px 7px;border-radius:4px;border:1px solid currentColor;white-space:nowrap}
+.vuoto{color:var(--muted);font-style:italic}
+.nota{font-size:.85rem;color:var(--muted)}
+.lista{display:flex;flex-direction:column;gap:8px}
+.griglia{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px}
+.cliccabile{cursor:pointer;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:12px 14px;width:100%}
+.cliccabile:hover{border-color:var(--olive)}
+.stack{display:flex;flex-direction:column;gap:16px}
+.indietro{background:none;border:0;color:var(--accent);cursor:pointer;padding:0;font-weight:600}
+mark{background:var(--mark);color:inherit;padding:0 1px;border-radius:2px}
+.avviso{border-left:3px solid var(--warn);padding:6px 10px;background:var(--surface2);border-radius:0 6px 6px 0;font-size:.9rem}
+
+/* testo delle regole */
+.testo{max-width:72ch}
+.testo h2{font-size:1.5rem;margin:28px 0 8px;padding-top:8px;border-top:2px solid var(--ink);display:flex;gap:8px;align-items:baseline}
+.testo h3{font-size:1.2rem;margin:22px 0 6px;display:flex;gap:8px;align-items:baseline}
+.testo h2 .tit,.testo h3 .tit{flex:1}
+.testo p,.testo li{margin:6px 0}
+.testo ul,.testo ol{padding-left:22px}
+.testo blockquote{margin:10px 0;padding:6px 12px;border-left:3px solid var(--olive);background:var(--surface2);border-radius:0 6px 6px 0}
+.testo hr{border:0;border-top:1px dashed var(--line);margin:18px 0}
+.testo a.rif{color:var(--accent);text-decoration:underline;text-decoration-style:dotted;cursor:pointer}
+.testo code{font-family:var(--f-mono);font-size:.9em}
+.testo pre{background:var(--surface2);padding:10px;border-radius:6px;overflow-x:auto;font-size:.82rem}
+.tbl{overflow-x:auto;margin:10px 0;border:1px solid var(--line);border-radius:6px}
+.tbl table{border-collapse:collapse;width:100%;font-size:.88rem;font-variant-numeric:tabular-nums}
+.tbl th,.tbl td{padding:6px 9px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.tbl th{background:var(--surface2);font-weight:600;white-space:nowrap}
+.tbl tr:last-child td{border-bottom:0}
+.stella{background:none;border:0;cursor:pointer;font-size:1.05rem;color:var(--muted);padding:0 4px;font-family:var(--f-body)}
+.stella[aria-pressed="true"]{color:var(--accent)}
+.indice-cap{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 4px}
+.indice-cap a{font-size:.82rem;padding:3px 8px;border:1px solid var(--line);border-radius:4px;text-decoration:none;color:var(--ink);background:var(--surface)}
+.cap-card .n{font-family:var(--f-mono);color:var(--accent);font-size:.8rem}
+.cap-card h3{font-size:1.15rem;margin-top:2px}
+.risultato h3{font-size:1.05rem}
+.risultato .dove{font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.risultato p{margin:4px 0 0;font-size:.9rem;color:var(--muted)}
+
+/* saccheggio */
+.trovato{display:grid;grid-template-columns:62px minmax(0,1fr);gap:12px;align-items:start;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:12px}
+.trovato .dado{font-family:var(--f-mono);font-size:1.6rem;font-weight:500;text-align:center;line-height:1;padding:8px 0;border:2px solid var(--ink);border-radius:6px}
+.trovato .cosa{font-weight:600;font-size:1.02rem}
+.trovato .catena{font-size:.8rem;color:var(--muted);margin-top:2px}
+.trovato.spazz .dado{border-style:dashed;color:var(--r-spazz);border-color:var(--r-spazz)}
+.scelta{border:2px dashed var(--accent);border-radius:10px;padding:10px;display:flex;flex-direction:column;gap:8px}
+.scelta>b{font-size:.8rem;text-transform:uppercase;letter-spacing:.08em;color:var(--accent)}
+.r-Comune{color:var(--r-comune)} .r-Non{color:var(--r-noncomune)} .r-Raro{color:var(--r-raro)} .r-Molto{color:var(--r-moltoraro)} .r-spazz{color:var(--r-spazz)}
+.esito{display:flex;gap:16px;flex-wrap:wrap;align-items:center;padding:10px 14px;border-radius:8px;background:var(--surface2)}
+.esito .grande{font-family:var(--f-mono);font-size:2rem;line-height:1}
+.ok{color:var(--good)} .ko{color:var(--bad)}
+.contatore-luogo{display:flex;gap:4px}
+.contatore-luogo i{width:14px;height:14px;border:2px solid var(--olive);border-radius:3px;display:inline-block}
+.contatore-luogo i.pieno{background:var(--olive)}
+
+/* bestiario */
+.cr-card h3{font-size:1.2rem}
+.cr-card .gr{font-size:.75rem;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.stat{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.stat span{font-family:var(--f-mono);font-size:.78rem;background:var(--surface2);padding:2px 6px;border-radius:4px}
+.striscia{display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:8px;margin:12px 0}
+.striscia div{background:var(--surface2);border-radius:6px;padding:8px 10px}
+.striscia b{display:block;font-family:var(--f-mono);font-size:1.25rem;font-weight:500}
+.striscia small{font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.descr{font-style:italic;color:var(--muted)}
+.editor .riga>.campo{flex:1 1 120px}
+.car5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.calc{position:sticky;top:calc(env(safe-area-inset-top,0px) + 64px)}
+.calc table{width:100%;border-collapse:collapse;font-size:.88rem}
+.calc td{padding:3px 0;border-bottom:1px dotted var(--line)}
+.calc td:last-child{text-align:right;font-family:var(--f-mono)}
+.ed-grid{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:16px;align-items:start}
+@media (max-width:900px){.ed-grid{grid-template-columns:minmax(0,1fr)}.calc{position:static}}
+.att-riga{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:6px;padding:10px;border:1px solid var(--line);border-radius:6px;background:var(--bg)}
+
+/* iniziativa */
+.comb{background:var(--surface);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.comb.attivo{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent)}
+.comb.fuori{opacity:.55}
+.comb-testa{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 12px}
+.comb-testa .pos{font-family:var(--f-mono);font-size:1.3rem;text-align:center}
+.comb-testa .nome{font-weight:600}
+.comb-testa .sub{font-size:.78rem;color:var(--muted)}
+.pf{display:flex;align-items:center;gap:4px}
+.pf .val{font-family:var(--f-mono);min-width:56px;text-align:center}
+.barra{height:4px;background:var(--surface2)}
+.barra i{display:block;height:100%;background:var(--good)}
+.comb-corpo{padding:10px 12px;border-top:1px dashed var(--line);display:flex;flex-direction:column;gap:10px}
+.zone{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px}
+.zona{display:flex;align-items:center;justify-content:space-between;gap:4px;padding:4px 6px;border:1px solid var(--line);border-radius:6px;font-size:.85rem}
+.zona.colpita{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 14%,transparent)}
+.zona.zero{color:var(--bad)}
+.zona .val{font-family:var(--f-mono);min-width:22px;text-align:center}
+.stato{font-size:.8rem;font-weight:600}
+.tondo{width:28px;height:28px;border-radius:50%;border:1px solid var(--line);background:var(--bg);cursor:pointer;font-weight:700;line-height:1;padding:0}
+
+/* dadi */
+.dadi{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:8px}
+.dadi button{aspect-ratio:1;max-width:100%;border:2px solid var(--ink);background:var(--surface);border-radius:8px;font-family:var(--f-display);font-size:1.3rem;cursor:pointer}
+.dadi button:hover{background:var(--surface2)}
+.storico li{font-family:var(--f-mono);font-size:.88rem;padding:4px 0;border-bottom:1px dotted var(--line);list-style:none}
+.storico{padding:0;margin:0}
+
+dialog{border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);padding:20px;max-width:min(460px,calc(100vw - 32px));width:100%}
+dialog::backdrop{background:rgba(0,0,0,.5)}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(96px + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--bg);padding:8px 16px;border-radius:6px;z-index:50;font-size:.9rem}
+@media (prefers-reduced-motion:no-preference){.trovato,.esito{animation:entra .25s ease-out}@keyframes entra{from{transform:translateY(4px);opacity:.4}to{transform:none;opacity:1}}}
+</style>
+<div class="wrap">
+<header class="top">
+  <div class="marchio">Sopravvissuti<small id="etichetta-modo">MASTER</small></div>
+  <div class="modo" role="group" aria-label="Modalità">
+    <button id="m-giocatore" type="button">Giocatore</button>
+    <button id="m-master" type="button">Master</button>
+  </div>
+  <button class="icona" id="apri-impostazioni" type="button" aria-label="Impostazioni" title="Impostazioni">⚙</button>
+</header>
+<div class="corpo">
+<nav class="schede" id="nav" aria-label="Sezioni"></nav>
+<main id="main"></main>
+</div>
+</div>
+
+<dialog id="dlg"></dialog>
+<div class="toast" id="toast" hidden></div>
+
+<script>
+__MOTORE__
+</script>
+<script>
+var DATI = __DATI__;
+</script>
+<script>
+(function () {
+'use strict';
+var M = window.Motore, R = Math.random;
+var CHIAVE = 'sopravvissuti-v1';
+var S = { modo: 'master', pin: '', segnalibri: [], storicoSacc: [], luogo: { zona: 'Casa o appartamento', scorte: 'Toccato', trovati: 0 },
+  creature: [], scontro: { lista: [], round: 0, turno: -1 }, dadi: [], tema: '' };
+try { var sv = JSON.parse(localStorage.getItem(CHIAVE) || 'null'); if (sv) Object.assign(S, sv); } catch (e) {}
+function salva() { try { localStorage.setItem(CHIAVE, JSON.stringify(S)); } catch (e) {} }
+if (S.tema) document.documentElement.setAttribute('data-theme', S.tema);
+
+var $ = function (s, r) { return (r || document).querySelector(s); };
+var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+function toast(t) { var el = $('#toast'); el.textContent = t; el.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(function () { el.hidden = true; }, 2200); }
+function uid() { return Date.now().toString(36) + Math.floor(R() * 1e6).toString(36); }
+function copia(testo, area) {
+  var fatto = function () { toast('Copiato'); };
+  try { navigator.clipboard.writeText(testo).then(fatto, function () { if (area) { area.focus(); area.select(); } toast('Seleziona e copia il testo'); }); }
+  catch (e) { if (area) { area.focus(); area.select(); } }
+}
+
+var ICONE = {
+  regole: '<svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M8 7h7M8 11h7"/></svg>',
+  saccheggio: '<svg viewBox="0 0 24 24"><path d="M6 8h12l-1 12H7z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>',
+  bestiario: '<svg viewBox="0 0 24 24"><circle cx="12" cy="10" r="6"/><path d="M9 10h.01M15 10h.01M9 14l1.5-1 1.5 1 1.5-1 1.5 1M8 16v5h8v-5"/></svg>',
+  iniziativa: '<svg viewBox="0 0 24 24"><path d="M5 6h14M5 12h10M5 18h6"/><path d="M18 14l3 3-3 3"/></svg>',
+  dadi: '<svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="9" cy="9" r="1"/><circle cx="15" cy="15" r="1"/><circle cx="15" cy="9" r="1"/><circle cx="9" cy="15" r="1"/></svg>',
+  schede: '<svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/></svg>'
+};
+var SEZIONI = {
+  master: [['regole', 'Regole'], ['saccheggio', 'Saccheggio'], ['bestiario', 'Bestiario'], ['iniziativa', 'Iniziativa'], ['dadi', 'Dadi']],
+  giocatore: [['schede', 'Schede'], ['regole', 'Regole'], ['dadi', 'Dadi']]
+};
+var vista = '';
+function sezioniModo() { return SEZIONI[S.modo]; }
+function vai(v) { if (location.hash !== '#' + v) location.hash = v; else mostra(); }
+function mostra() {
+  var h = location.hash.replace('#', ''), elenco = sezioniModo().map(function (x) { return x[0]; });
+  vista = elenco.indexOf(h) >= 0 ? h : elenco[0];
+  $('#nav').innerHTML = sezioniModo().map(function (x) {
+    return '<a href="#' + x[0] + '"' + (x[0] === vista ? ' aria-current="page"' : '') + '>' + ICONE[x[0]] + '<span>' + x[1] + '</span></a>';
+  }).join('');
+  $('#m-giocatore').setAttribute('aria-pressed', S.modo === 'giocatore');
+  $('#m-master').setAttribute('aria-pressed', S.modo === 'master');
+  $('#etichetta-modo').textContent = S.modo === 'master' ? 'MASTER' : 'GIOCATORE';
+  VISTE[vista]();
+  window.scrollTo(0, 0);
+}
+window.addEventListener('hashchange', mostra);
+
+/* ============================================================ REGOLE */
+var RG = { q: '', cap: null, sez: null, evid: '' };
+function gruppiVisibili() { return S.modo === 'master' ? ['manuale', 'bestiario'] : ['manuale']; }
+function capitolo(id) { return DATI.regole.filter(function (c) { return c.id === id; })[0]; }
+function sezione(c, id) { return c.sezioni.filter(function (s) { return s.id === id; })[0]; }
+function titoloBreve(c) { return c.titolo.replace(/^Capitolo \d+\.\s*/, ''); }
+function numCap(c) { var m = c.id.match(/^c(\d+)$/); return m ? 'Cap. ' + m[1] : 'Bestiario'; }
+
+function vistaRegole() {
+  if (RG.cap) return lettore();
+  var gv = gruppiVisibili();
+  var h = '<div class="intest"><h1>Regole</h1><p>Cerca una parola o apri un capitolo. Le parole si cercano anche senza accenti.</p></div>' +
+    '<div class="stack"><input type="search" id="q" placeholder="Es. azione scatenante, amputazione, pressione orda" value="' + esc(RG.q) + '" aria-label="Cerca nelle regole">' +
+    '<div id="ris"></div></div>';
+  $('#main').innerHTML = h;
+  var q = $('#q');
+  q.addEventListener('input', function () { RG.q = q.value; risultati(); });
+  risultati();
+  if (!RG.q) q.focus({ preventScroll: true });
+}
+function risultati() {
+  var box = $('#ris'), gv = gruppiVisibili();
+  if (RG.q.trim().length < 2) {
+    var segn = S.segnalibri.map(function (k) { var p = k.split('|'), c = capitolo(p[0]); if (!c || gv.indexOf(c.gruppo) < 0) return ''; var s = sezione(c, p[1]); return s ? '<button class="cliccabile risultato" data-cap="' + c.id + '" data-sez="' + s.id + '"><div class="dove">' + esc(numCap(c) + ' · ' + titoloBreve(c)) + '</div><h3>★ ' + esc(s.titolo) + '</h3></button>' : ''; }).join('');
+    var gruppi = [['manuale', 'Manuale delle regole'], ['bestiario', 'Bestiario (solo master)']].filter(function (g) { return gv.indexOf(g[0]) >= 0; });
+    box.innerHTML = (segn ? '<h2 style="font-size:1.2rem;margin-bottom:8px">Segnalibri</h2><div class="lista" style="margin-bottom:20px">' + segn + '</div>' : '') +
+      gruppi.map(function (g) {
+        return '<h2 style="font-size:1.2rem;margin:4px 0 8px">' + g[1] + '</h2><div class="griglia" style="margin-bottom:20px">' +
+          DATI.regole.filter(function (c) { return c.gruppo === g[0]; }).map(function (c) {
+            return '<button class="cliccabile cap-card" data-cap="' + c.id + '"><div class="n">' + esc(numCap(c)) + '</div><h3>' + esc(titoloBreve(c)) + '</h3><div class="nota">' + c.sezioni.filter(function (s) { return s.livello === 1 && s.titolo !== 'Introduzione'; }).length + ' paragrafi</div></button>';
+          }).join('') + '</div>';
+      }).join('');
+  } else {
+    var r = M.cercaRegole(DATI.regole, RG.q, gv).slice(0, 40);
+    var parole = M.normalizza(RG.q).split(/\s+/).filter(function (p) { return p.length > 1; });
+    box.innerHTML = r.length ? '<div class="nota" style="margin-bottom:8px">' + r.length + (r.length === 40 ? '+' : '') + ' risultati</div><div class="lista">' + r.map(function (x) {
+      var c = capitolo(x.capitolo), s = sezione(c, x.sezione);
+      return '<button class="cliccabile risultato" data-cap="' + c.id + '" data-sez="' + s.id + '"><div class="dove">' + esc(numCap(c) + ' · ' + titoloBreve(c) + (s.padre ? ' · ' + s.padre : '')) + '</div><h3>' + evidenzia(esc(s.titolo), parole) + '</h3><p>' + estratto(s.testo, parole) + '</p></button>';
+    }).join('') + '</div>' : '<p class="vuoto">Nessun paragrafo contiene tutte queste parole. Prova con meno parole o con la radice (es. "contag").</p>';
+  }
+  $$('[data-cap]', box).forEach(function (b) { b.addEventListener('click', function () { apriCap(b.dataset.cap, b.dataset.sez, RG.q); }); });
+}
+function evidenzia(html, parole) {
+  if (!parole.length) return html;
+  // evidenzia confrontando senza accenti, carattere per carattere
+  var norm = M.normalizza(html), out = '', i = 0;
+  var re = new RegExp(parole.map(function (p) { return p.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }).join('|'), 'g'), m, ult = 0;
+  while ((m = re.exec(norm))) { out += html.slice(ult, m.index) + '<mark>' + html.slice(m.index, m.index + m[0].length) + '</mark>'; ult = m.index + m[0].length; }
+  return out + html.slice(ult);
+}
+function estratto(testo, parole) {
+  var n = M.normalizza(testo), pos = n.indexOf(parole[0]); if (pos < 0) pos = 0;
+  var da = Math.max(0, pos - 70), a = Math.min(testo.length, pos + 150);
+  return (da > 0 ? '…' : '') + evidenzia(esc(testo.slice(da, a)), parole) + (a < testo.length ? '…' : '');
+}
+function apriCap(id, sez, evid) { RG.cap = id; RG.sez = sez || null; RG.evid = evid || ''; if (vista !== 'regole') vai('regole'); else vistaRegole(); }
+
+function lettore() {
+  var c = capitolo(RG.cap); if (!c) { RG.cap = null; return vistaRegole(); }
+  var lista = DATI.regole.filter(function (x) { return gruppiVisibili().indexOf(x.gruppo) >= 0; }), i = lista.indexOf(c);
+  var h = '<div class="stack"><div class="riga" style="justify-content:space-between"><button class="indietro" id="torna">← Tutte le regole' + (RG.q ? ' (ricerca)' : '') + '</button>' +
+    '<div class="riga">' + (i > 0 ? '<button class="btn picc" id="prec">← ' + esc(numCap(lista[i - 1])) + '</button>' : '') + (i < lista.length - 1 ? '<button class="btn picc" id="succ">' + esc(numCap(lista[i + 1])) + ' →</button>' : '') + '</div></div>' +
+    '<div class="intest" style="margin:0"><h1>' + esc(titoloBreve(c)) + '</h1><p>' + esc(numCap(c)) + '</p></div>' +
+    '<div class="indice-cap">' + c.sezioni.filter(function (s) { return s.livello === 1 && s.titolo !== 'Introduzione'; }).map(function (s) { return '<a href="#regole" data-vai="' + s.id + '">' + esc(s.titolo) + '</a>'; }).join('') + '</div>' +
+    '<article class="testo" id="testo">' + c.sezioni.map(function (s) {
+      var tag = s.titolo === 'Introduzione' ? '' : (s.livello === 1 ? 'h2' : 'h3'), k = c.id + '|' + s.id, on = S.segnalibri.indexOf(k) >= 0;
+      return '<section id="s-' + s.id + '">' + (tag ? '<' + tag + '><span class="tit">' + esc(s.titolo) + '</span><button class="stella" data-k="' + k + '" aria-pressed="' + on + '" title="Segnalibro" aria-label="Segnalibro">' + (on ? '★' : '☆') + '</button></' + tag + '>' : '') + s.html + '</section>';
+    }).join('') + '</article></div>';
+  $('#main').innerHTML = h;
+  $$('#testo table').forEach(function (t) { var d = document.createElement('div'); d.className = 'tbl'; t.parentNode.insertBefore(d, t); d.appendChild(t); });
+  collegaRiferimenti($('#testo'), c);
+  $('#torna').onclick = function () { RG.cap = null; vistaRegole(); };
+  if ($('#prec')) $('#prec').onclick = function () { apriCap(lista[i - 1].id); window.scrollTo(0, 0); };
+  if ($('#succ')) $('#succ').onclick = function () { apriCap(lista[i + 1].id); window.scrollTo(0, 0); };
+  $$('[data-vai]').forEach(function (a) { a.onclick = function (e) { e.preventDefault(); scorri($('#s-' + a.dataset.vai)); }; });
+  $$('.stella').forEach(function (b) { b.onclick = function () { var k = b.dataset.k, j = S.segnalibri.indexOf(k); if (j >= 0) S.segnalibri.splice(j, 1); else S.segnalibri.push(k); salva(); b.setAttribute('aria-pressed', j < 0); b.textContent = j < 0 ? '★' : '☆'; toast(j < 0 ? 'Segnalibro aggiunto' : 'Segnalibro tolto'); }; });
+  $$('a.rif').forEach(function (a) { a.onclick = function (e) { e.preventDefault(); var cc = a.dataset.c, ss = a.dataset.s; if (cc !== RG.cap) { apriCap(cc, ss); } else if (ss) scorri($('#s-' + ss)); }; });
+  if (RG.sez) {
+    var sec = $('#s-' + RG.sez);
+    if (sec && RG.evid) evidenziaNodo(sec, M.normalizza(RG.evid).split(/\s+/).filter(function (p) { return p.length > 1; }));
+    var primo = sec && $('mark', sec);
+    setTimeout(function () { scorri(primo || sec); }, 30);
+  } else window.scrollTo(0, 0);
+}
+function scorri(el) { if (!el) return; var y = el.getBoundingClientRect().top + window.scrollY - 80; window.scrollTo({ top: y, behavior: 'smooth' }); }
+function nodiTesto(radice, f) {
+  var w = document.createTreeWalker(radice, NodeFilter.SHOW_TEXT, null), n, l = [];
+  while ((n = w.nextNode())) if (!n.parentNode.closest('a,button,mark')) l.push(n);
+  l.forEach(f);
+}
+function evidenziaNodo(radice, parole) {
+  if (!parole.length) return;
+  nodiTesto(radice, function (n) {
+    var h = esc(n.nodeValue), e = evidenzia(h, parole);
+    if (e !== h) { var s = document.createElement('span'); s.innerHTML = e; n.parentNode.replaceChild(s, n); }
+  });
+}
+// "cap. 12, §9.5", "cap. 7", "(§3)" → collegamenti
+function idSez(cid, num) {
+  var c = capitolo(cid); if (!c) return null;
+  var p = num.split('.');
+  while (p.length) { var id = cid + '-' + p.join('-'); if (sezione(c, id)) return id; p.pop(); }
+  return null;
+}
+function collegaRiferimenti(radice, c) {
+  var interno = c.gruppo === 'manuale';
+  var re = /cap\.\s*(\d+)(?:,\s*§\s*(\d+(?:\.\d+)*))?|§\s*(\d+(?:\.\d+)*)/g;
+  nodiTesto(radice, function (n) {
+    var t = n.nodeValue; if (!/cap\.|§/.test(t)) return;
+    var out = '', ult = 0, m, cambiato = false; re.lastIndex = 0;
+    while ((m = re.exec(t))) {
+      var cid = null, sid = null;
+      if (m[1]) { cid = 'c' + m[1]; if (!capitolo(cid)) continue; if (m[2]) sid = idSez(cid, m[2]); }
+      else if (interno) { cid = c.id; sid = idSez(cid, m[3]); if (!sid) continue; }
+      else continue;
+      out += esc(t.slice(ult, m.index)) + '<a class="rif" href="#regole" data-c="' + cid + '" data-s="' + (sid || '') + '">' + esc(m[0]) + '</a>';
+      ult = m.index + m[0].length; cambiato = true;
+    }
+    if (!cambiato) return;
+    var s = document.createElement('span'); s.innerHTML = out + esc(t.slice(ult)); n.parentNode.replaceChild(s, n);
+  });
+}
+
+/* ============================================================ SACCHEGGIO */
+var SC = { ultimo: null };
+var SCORTE = ['Intatto', 'Toccato', 'Saccheggiato', 'Spogliato'];
+var EFFETTO = { Intatto: 'con un successo critico tiri due volte e scegli', Toccato: 'tiro normale', Saccheggiato: 'Raro e Molto raro diventano spazzatura', Spogliato: 'solo tabella della spazzatura' };
+function classeRarita(r) { return r ? (r === 'tipica della zona' || r === 'Frequente' || r === 'Rara' ? 'r-spazz' : 'r-' + r.split(' ')[0]) : 'r-spazz'; }
+function vistaSaccheggio() {
+  var L = S.luogo;
+  var h = '<div class="intest"><h1>Saccheggio</h1><p>Cercare costa 1 ora per zona e un test di Rovistare con il modificatore delle Scorte. Ogni 3 ritrovamenti il luogo scende di un livello.</p></div>' +
+    '<div class="stack"><div class="pann stack">' +
+    '<div class="riga"><label class="campo" style="flex:1 1 240px"><span>Zona</span><select id="zona">' + DATI.saccheggio.zone.map(function (z) { return '<option' + (z.nome === L.zona ? ' selected' : '') + '>' + esc(z.nome) + '</option>'; }).join('') + '</select></label>' +
+    '<div class="campo"><span>Scorte del luogo</span><div class="seg" id="scorte">' + SCORTE.map(function (s) { return '<button type="button" aria-pressed="' + (s === L.scorte) + '">' + s + '</button>'; }).join('') + '</div></div></div>' +
+    '<div class="riga" style="justify-content:space-between"><div class="nota" id="eff">' + esc(L.scorte + ': ' + EFFETTO[L.scorte]) + '</div>' +
+    '<div class="riga" style="align-items:center;gap:8px"><span class="nota">Ritrovamenti in questo luogo</span><span class="contatore-luogo">' + [0, 1, 2].map(function (i) { return '<i class="' + (i < L.trovati % 3 ? 'pieno' : '') + '"></i>'; }).join('') + '</span><button class="btn picc" id="nuovo-luogo">Nuovo luogo</button></div></div>' +
+    '<hr style="border:0;border-top:1px solid var(--line);margin:0;width:100%">' +
+    '<div class="riga"><label class="campo" style="flex:1 1 150px"><span>Valore del test di Rovistare</span><input type="number" id="val" inputmode="numeric" placeholder="es. 45" value="' + (SC.val || '') + '"></label>' +
+    '<label class="campo" style="flex:1 1 150px"><span>Tiro d100 (vuoto: tira l\'app)</span><input type="number" id="tiro" inputmode="numeric" min="1" max="100" placeholder="1-100"></label>' +
+    '<button class="btn prim" id="cerca">Fai il test e cerca</button></div>' +
+    '<div class="riga" style="align-items:center"><span class="nota">Oppure, senza test:</span>' + [1, 2, 3].map(function (n) { return '<button class="btn picc" data-n="' + n + '">' + n + ' ritrovament' + (n === 1 ? 'o' : 'i') + '</button>'; }).join('') + '<button class="btn picc" id="solo-spazz">Solo spazzatura</button></div>' +
+    '</div><div id="esito-sacc"></div><div class="lista" id="trovati"></div>' +
+    '<details class="pann"><summary style="cursor:pointer;font-weight:600">Cronologia (' + S.storicoSacc.length + ')</summary><div id="storico" class="lista" style="margin-top:10px"></div></details></div>';
+  $('#main').innerHTML = h;
+  $('#zona').onchange = function () { L.zona = this.value; salva(); };
+  $$('#scorte button').forEach(function (b) { b.onclick = function () { L.scorte = b.textContent; salva(); $$('#scorte button').forEach(function (x) { x.setAttribute('aria-pressed', x === b); }); $('#eff').textContent = L.scorte + ': ' + EFFETTO[L.scorte]; }; });
+  $('#nuovo-luogo').onclick = function () { L.trovati = 0; L.scorte = 'Toccato'; salva(); vistaSaccheggio(); toast('Nuovo luogo: Scorte Toccato'); };
+  $('#cerca').onclick = function () {
+    var v = parseInt($('#val').value, 10); if (isNaN(v)) { $('#val').focus(); toast('Scrivi il valore del test'); return; }
+    SC.val = v;
+    var t = parseInt($('#tiro').value, 10); if (isNaN(t) || t < 1 || t > 100) t = M.d(100, R);
+    var es = M.esitoTest(v, t), n = M.ritrovamentiDaTest(es);
+    esegui(n, es.critico, { valore: v, tiro: t, es: es });
+  };
+  $$('[data-n]').forEach(function (b) { b.onclick = function () { esegui(+b.dataset.n, false, null); }; });
+  $('#solo-spazz').onclick = function () { var r = M.tiraSpazzatura(DATI.saccheggio, L.zona, R); mostraTrovati([{ scelta: [r] }], null, 'Spazzatura'); };
+  if (SC.ultimo) mostraTrovati(SC.ultimo.ris, SC.ultimo.test, SC.ultimo.titolo, true);
+  storico();
+}
+function esegui(n, critico, test) {
+  var L = S.luogo, scorteUsate = L.scorte;
+  var ris = M.saccheggia(DATI.saccheggio, L.zona, L.scorte, n, critico, R);
+  var prima = L.trovati, cali = Math.floor((prima + n) / 3) - Math.floor(prima / 3);
+  L.trovati = prima + n;
+  var i = SCORTE.indexOf(L.scorte), nuovo = SCORTE[Math.min(3, i + cali)], calo = nuovo !== L.scorte ? nuovo : '';
+  L.scorte = nuovo;
+  S.storicoSacc.unshift({ quando: new Date().toLocaleString('it-IT', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }), zona: L.zona, scorte: scorteUsate,
+    voci: ris.map(function (x) { return x.scelta.map(function (r) { return r.testo; }).join(' / '); }) });
+  S.storicoSacc = S.storicoSacc.slice(0, 40);
+  salva();
+  var titolo = L.zona + ' · ' + scorteUsate;
+  vistaSaccheggio();
+  mostraTrovati(ris, test, titolo, false, calo);
+}
+function cartaTrovato(r) {
+  var catena = [];
+  if (r.da) catena.push('d100 ' + pad(r.da.d100) + ': ' + r.da.testo + (r.motivo ? ' (' + r.motivo + ')' : ''));
+  else if (r.motivo) catena.push(r.motivo);
+  if (r.tipo === 'spazzatura') catena.push('spazzatura d100 ' + pad(r.d100) + (r.doppio ? ' doppio → spazzatura tipica d6 = ' + r.d6 : ''));
+  var q = r.quantita && r.quantita.length ? ' <span class="mono" style="color:var(--accent)">' + r.quantita.map(function (x) { return x.espr + ' = ' + x.tot; }).join(', ') + '</span>' : '';
+  return '<div class="trovato' + (r.tipo === 'spazzatura' ? ' spazz' : '') + '"><div class="dado">' + pad(r.tipo === 'spazzatura' && r.doppio ? r.d6 : r.d100) + '</div><div><div class="cosa">' + esc(r.testo) + q + '</div>' +
+    '<div class="riga" style="gap:6px;margin-top:4px"><span class="chip ' + classeRarita(r.rarita) + '">' + esc(r.tipo === 'spazzatura' ? 'Spazzatura' + (r.rarita ? ' · ' + r.rarita : '') : r.rarita) + '</span></div>' +
+    (catena.length ? '<div class="catena">' + esc(catena.join(' → ')) + '</div>' : '') + '</div></div>';
+}
+function pad(n) { return n === 100 ? '00' : (n < 10 ? '0' + n : '' + n); }
+function mostraTrovati(ris, test, titolo, vecchio, calo) {
+  SC.ultimo = { ris: ris, test: test, titolo: titolo };
+  var e = '';
+  if (test) {
+    var es = test.es;
+    e = '<div class="esito"><div class="grande">' + pad(test.tiro) + '</div><div><div class="' + (es.riuscito ? 'ok' : 'ko') + '" style="font-weight:700">' +
+      (es.critico ? 'Successo critico' : es.fallCritico ? 'Fallimento critico' : es.riuscito ? 'Riuscito' : 'Fallito') + '</div><div class="nota">su ' + test.valore + '% · margine ' + es.margine + ' · ' + es.gradi + ' grad' + (es.gradi === 1 ? 'o' : 'i') + '</div></div>' +
+      '<div><b class="mono" style="font-size:1.3rem">' + ris.length + '</b> ritrovament' + (ris.length === 1 ? 'o' : 'i') + '</div></div>';
+  }
+  if (calo) e += '<div class="avviso">3 ritrovamenti: le Scorte del luogo scendono a <b>' + esc(calo) + '</b>.</div>';
+  $('#esito-sacc').innerHTML = e ? '<div class="stack" style="gap:8px">' + e + '</div>' : '';
+  $('#trovati').innerHTML = (titolo ? '<div class="nota">' + esc(titolo) + '</div>' : '') + (ris.length ? ris.map(function (x) {
+    return x.scelta.length > 1 ? '<div class="scelta"><b>Luogo intatto e critico: scegli uno dei due</b>' + x.scelta.map(cartaTrovato).join('') + '</div>' : cartaTrovato(x.scelta[0]);
+  }).join('') : (test ? '<p class="vuoto">Niente di utile. Con i PS si può sempre scegliere un oggetto irrisorio (mani nel pattume).</p>' : ''));
+}
+function storico() {
+  var b = $('#storico'); if (!b) return;
+  b.innerHTML = S.storicoSacc.length ? S.storicoSacc.map(function (s) { return '<div style="font-size:.88rem;border-bottom:1px dotted var(--line);padding-bottom:6px"><b>' + esc(s.zona) + '</b> <span class="nota">' + esc(s.scorte + ' · ' + s.quando) + '</span><br>' + (s.voci.length ? esc(s.voci.join('; ')) : '<span class="vuoto">niente</span>') + '</div>'; }).join('') + '<div><button class="btn picc rischio" id="svuota-st">Svuota la cronologia</button></div>' : '<p class="vuoto">Ancora nessuna ricerca.</p>';
+  if ($('#svuota-st')) $('#svuota-st').onclick = function () { S.storicoSacc = []; salva(); vistaSaccheggio(); };
+}
+
+/* ============================================================ BESTIARIO */
+var BS = { q: '', cat: 'Tutti', aperta: null, editor: null };
+function tutteCreature() { return DATI.bestiario.concat(S.creature); }
+function creatura(id) { return tutteCreature().filter(function (c) { return c.id === id; })[0]; }
+function vistaBestiario() {
+  if (BS.editor) return editorCreatura();
+  if (BS.aperta) return schedaCreatura();
+  var cat = ['Tutti', 'Zombi', 'Animali', 'PNG umani', 'Mie creature'];
+  $('#main').innerHTML = '<div class="intest"><h1>Bestiario</h1><button class="btn prim" id="nuova">+ Nuova creatura</button><p>Zombi, animali e PNG umani. Le creature nuove si compilano col Format: i numeri si calcolano da soli.</p></div>' +
+    '<div class="stack"><div class="riga"><input type="search" id="bq" placeholder="Cerca per nome o capacità" value="' + esc(BS.q) + '" style="flex:1 1 220px" aria-label="Cerca nel bestiario">' +
+    '<div class="seg" id="bcat">' + cat.map(function (c) { return '<button type="button" aria-pressed="' + (c === BS.cat) + '">' + c + '</button>'; }).join('') + '</div></div><div id="blista"></div></div>';
+  $('#nuova').onclick = function () { BS.editor = nuovaBozza(); vistaBestiario(); };
+  $('#bq').oninput = function () { BS.q = this.value; listaCreature(); };
+  $$('#bcat button').forEach(function (b) { b.onclick = function () { BS.cat = b.textContent; $$('#bcat button').forEach(function (x) { x.setAttribute('aria-pressed', x === b); }); listaCreature(); }; });
+  listaCreature();
+}
+function listaCreature() {
+  var q = M.normalizza(BS.q.trim()), l = tutteCreature().filter(function (c) {
+    return (BS.cat === 'Tutti' || c.categoria === BS.cat) && (!q || M.normalizza(c.nome + ' ' + c.testo).indexOf(q) >= 0);
+  });
+  var gruppi = {}; l.forEach(function (c) { var g = c.categoria + (c.gruppo && c.categoria !== 'Mie creature' ? ' · ' + c.gruppo : ''); (gruppi[g] = gruppi[g] || []).push(c); });
+  $('#blista').innerHTML = l.length ? Object.keys(gruppi).map(function (g) {
+    return '<h2 style="font-size:1.1rem;margin:8px 0">' + esc(g) + '</h2><div class="griglia" style="margin-bottom:12px">' + gruppi[g].map(function (c) {
+      return '<button class="cliccabile cr-card" data-id="' + c.id + '"><h3>' + esc(c.nome) + '</h3>' + (c.descr ? '<div class="nota" style="display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden">' + esc(c.descr) + '</div>' : '') +
+        '<div class="stat"><span>' + (c.pf != null ? c.pf + ' PF' : '—') + '</span><span>Str ' + (c.strategia != null ? c.strategia : '—') + '</span><span>Mov ' + esc(c.mov != null ? c.mov : '—') + '</span>' + (c.stazza ? '<span>' + esc(c.stazza) + '</span>' : '') + '</div></button>';
+    }).join('') + '</div>';
+  }).join('') : '<p class="vuoto">' + (BS.cat === 'Mie creature' && !q ? 'Non hai ancora creature tue. Premi «Nuova creatura».' : 'Nessuna creatura trovata.') + '</p>';
+  $$('#blista [data-id]').forEach(function (b) { b.onclick = function () { BS.aperta = b.dataset.id; vistaBestiario(); }; });
+}
+function schedaCreatura() {
+  var c = creatura(BS.aperta); if (!c) { BS.aperta = null; return vistaBestiario(); }
+  var mia = c.categoria === 'Mie creature';
+  $('#main').innerHTML = '<div class="stack"><button class="indietro" id="torna" style="align-self:start">← Bestiario</button>' +
+    '<div class="intest" style="margin:0"><h1>' + esc(c.nome) + '</h1><p>' + esc(c.categoria + (c.gruppo ? ' · ' + c.gruppo : '')) + '</p></div>' +
+    '<div class="striscia">' + [['PF', c.pf != null ? c.pf + (c.pfL ? ' +' + c.pfL + 'L' : '') : '—'], ['Strategia', c.strategia], ['Movimento', c.mov], ['Stazza', c.stazza || '—']].map(function (x) { return '<div><small>' + x[0] + '</small><b>' + esc(x[1] == null ? '—' : x[1]) + '</b></div>'; }).join('') + '</div>' +
+    '<div class="pann riga"><label class="campo" style="width:90px"><span>Quanti</span><input type="number" id="quanti" min="1" max="30" value="1"></label><button class="btn prim" id="a-iniz">Aggiungi all\'iniziativa</button>' +
+    (mia ? '<span style="flex:1"></span><button class="btn" id="modifica">Modifica</button><button class="btn rischio" id="elimina">Elimina</button>' : '') + '</div>' +
+    '<div id="conferma"></div><article class="testo" id="testo">' + c.html + '</article></div>';
+  $$('#testo table').forEach(function (t) { var d = document.createElement('div'); d.className = 'tbl'; t.parentNode.insertBefore(d, t); d.appendChild(t); });
+  $('#torna').onclick = function () { BS.aperta = null; vistaBestiario(); };
+  $('#a-iniz').onclick = function () { var n = Math.max(1, Math.min(30, parseInt($('#quanti').value, 10) || 1)); aggiungiCreatureScontro(c, n); toast(n + ' × ' + c.nome + ' nello scontro'); };
+  if (mia) {
+    $('#modifica').onclick = function () { BS.editor = JSON.parse(JSON.stringify(c.dati)); BS.editor.id = c.id; vistaBestiario(); };
+    $('#elimina').onclick = function () {
+      $('#conferma').innerHTML = '<div class="avviso riga" style="align-items:center">Eliminare «' + esc(c.nome) + '»? Non si può annullare. <button class="btn picc rischio" id="si">Elimina</button><button class="btn picc" id="no">Annulla</button></div>';
+      $('#si').onclick = function () { S.creature = S.creature.filter(function (x) { return x.id !== c.id; }); salva(); BS.aperta = null; vistaBestiario(); toast('Creatura eliminata'); };
+      $('#no').onclick = function () { $('#conferma').innerHTML = ''; };
+    };
+  }
+}
+
+// ---- editor (Format nuova creatura)
+var ZONE_ANIMALE = [{ nome: 'Zampe ant.', cifre: '1-2', pr: 3 }, { nome: 'Zampe post.', cifre: '3-4', pr: 3 }, { nome: 'Torso', cifre: '5-7', pr: 5 }, { nome: 'Ventre', cifre: '8-9', pr: 3 }, { nome: 'Testa', cifre: '0', pr: 2 }];
+function nuovaBozza() {
+  return { nome: '', tipo: 'zombi', stazza: 'normale', livello: 1, FOR: 12, PRO: 8, SAL: 12, INT: 1, PER: 10, descr: '', misure: '', sottotipi: 'Aggressivo, Animalesco, Zombi',
+    abilita: 'Armi da Lotta +20%, Sensorialità +20%', ribellione: '', equip: '', bottino: '', ad: '', zoneMano: false, zone: ZONE_ANIMALE.map(function (z) { return Object.assign({}, z); }),
+    attacchi: [{ nome: 'Morso', abilita: 'Lotta', bonus: 20, preciso: 0, requisito: '', dado: '1d4', danno: 'naturale', tipoDanno: 'affondo', lesioni: 1, prop: 'Contagioso (certo)' }],
+    capacita: '', pressione: '1', note: '' };
+}
+var TIPI = { animale: 'Animale', umano: 'Umano vivo', zombi: 'Zombi (umano morto)' };
+function bonusDanni(c, a) {
+  var p = M.parametro(c.FOR);
+  if (a.danno === 'naturale' || a.danno === 'media') return Math.trunc(p / 2);
+  if (a.danno === 'grande') return p;
+  return 0;
+}
+function testoDanni(c, a) { var b = bonusDanni(c, a); return a.dado + (b > 0 ? '+' + b : b < 0 ? String(b) : ''); }
+function calcolaBozza(b) {
+  var k = M.calcolaCreatura(b);
+  var zone = b.tipo === 'animale' || b.zoneMano ? b.zone : k.zone;
+  return { k: k, zone: zone, attacchi: b.attacchi.map(function (a) { return { perc: M.percAttacco(b, { abilita: +a.bonus || 0, preciso: +a.preciso || 0, requisito: a.requisito }), danni: testoDanni(b, a) }; }) };
+}
+function editorCreatura() {
+  var b = BS.editor;
+  var opt = function (val, lista) { return Object.keys(lista).map(function (k) { return '<option value="' + k + '"' + (k === val ? ' selected' : '') + '>' + esc(lista[k]) + '</option>'; }).join(''); };
+  var stazze = {}; Object.keys(M.STAZZE).forEach(function (s) { stazze[s] = s; });
+  $('#main').innerHTML = '<div class="stack editor"><button class="indietro" id="annulla" style="align-self:start">← Annulla</button>' +
+    '<div class="intest" style="margin:0"><h1>' + (b.id ? 'Modifica creatura' : 'Nuova creatura') + '</h1><p>Format nuova creatura: le formule della guida rapida sono già applicate.</p></div>' +
+    '<div class="ed-grid"><div class="stack">' +
+    '<div class="pann stack"><div class="riga"><label class="campo" style="flex:2 1 200px"><span>Nome</span><input type="text" id="e-nome" value="' + esc(b.nome) + '" placeholder="Es. Zombi annegato"></label>' +
+    '<label class="campo"><span>Tipo</span><select id="e-tipo">' + opt(b.tipo, TIPI) + '</select></label>' +
+    '<label class="campo"><span>Stazza</span><select id="e-stazza">' + opt(b.stazza, stazze) + '</select></label>' +
+    '<label class="campo" style="width:80px"><span>Livello</span><select id="e-livello">' + opt(String(b.livello), { 1: '1', 2: '2', 3: '3' }) + '</select></label></div>' +
+    '<label class="campo"><span>Descrizione</span><input type="text" id="e-descr" value="' + esc(b.descr) + '" placeholder="Che cos\'è, dove si trova, come si comporta"></label>' +
+    '<div class="riga"><label class="campo" style="flex:1 1 200px"><span>Misure</span><input type="text" id="e-misure" value="' + esc(b.misure) + '" placeholder="altezza, peso"></label><label class="campo" style="flex:1 1 200px"><span>Sottotipi</span><input type="text" id="e-sottotipi" value="' + esc(b.sottotipi) + '"></label></div></div>' +
+    '<div class="pann stack"><h3 style="font-size:1.1rem">Caratteristiche</h3><div class="car5">' + ['FOR', 'PRO', 'SAL', 'INT', 'PER'].map(function (k) { return '<label class="campo"><span>' + k + '</span><input type="number" id="e-' + k + '" min="1" max="40" value="' + b[k] + '"></label>'; }).join('') + '</div>' +
+    '<label class="campo"><span>Abilità (con il bonus)</span><input type="text" id="e-abilita" value="' + esc(b.abilita) + '"></label>' +
+    '<div class="riga">' + (b.tipo === 'animale' ? '<label class="campo" style="flex:1 1 160px"><span>Ribellione</span><input type="text" id="e-ribellione" value="' + esc(b.ribellione) + '" placeholder="es. 30% o non addestrabile"></label>' : '') +
+    '<label class="campo" style="flex:1 1 120px"><span>AD / Resistenza Naturale</span><input type="text" id="e-ad" value="' + esc(b.ad) + '" placeholder="es. AD 1"></label>' +
+    (b.tipo === 'zombi' ? '<label class="campo" style="flex:1 1 120px"><span>Pressione dell\'orda</span><input type="text" id="e-pressione" value="' + esc(b.pressione) + '"></label>' : '') + '</div>' +
+    (b.tipo !== 'animale' ? '<label class="campo"><span>Equipaggiamento</span><input type="text" id="e-equip" value="' + esc(b.equip) + '"></label>' : '') +
+    '<label class="campo"><span>Bottino</span><input type="text" id="e-bottino" value="' + esc(b.bottino) + '" placeholder="macellazione / equipaggiamento + tasche Nd6"></label></div>' +
+    '<div class="pann stack"><div class="riga" style="justify-content:space-between;align-items:center"><h3 style="font-size:1.1rem">Zone e PR</h3>' + (b.tipo !== 'animale' ? '<label class="nota"><input type="checkbox" id="e-zonemano"' + (b.zoneMano ? ' checked' : '') + '> modifica a mano</label>' : '') + '</div><div id="e-zone"></div></div>' +
+    '<div class="pann stack"><div class="riga" style="justify-content:space-between"><h3 style="font-size:1.1rem">Attacchi</h3><button class="btn picc" id="e-addatt">+ Attacco</button></div><div id="e-att" class="stack" style="gap:8px"></div></div>' +
+    '<div class="pann stack"><label class="campo"><span>Capacità speciali (una per riga, [1] [2] [3] per livello)</span><textarea id="e-capacita" placeholder="[1] Nome: effetto">' + esc(b.capacita) + '</textarea></label>' +
+    '<label class="campo"><span>Note per il master</span><textarea id="e-note">' + esc(b.note) + '</textarea></label></div>' +
+    '<div class="riga"><button class="btn prim" id="e-salva">Salva creatura</button><span class="nota" id="e-err"></span></div>' +
+    '</div><aside class="pann calc" id="e-calc"></aside></div></div>';
+  var leggi = function () {
+    b.nome = $('#e-nome').value.trim(); b.descr = $('#e-descr').value; b.misure = $('#e-misure').value; b.sottotipi = $('#e-sottotipi').value;
+    ['FOR', 'PRO', 'SAL', 'INT', 'PER'].forEach(function (k) { b[k] = Math.max(1, parseInt($('#e-' + k).value, 10) || 1); });
+    b.stazza = $('#e-stazza').value; b.livello = +$('#e-livello').value; b.abilita = $('#e-abilita').value; b.ad = $('#e-ad').value; b.bottino = $('#e-bottino').value;
+    if ($('#e-ribellione')) b.ribellione = $('#e-ribellione').value; if ($('#e-pressione')) b.pressione = $('#e-pressione').value; if ($('#e-equip')) b.equip = $('#e-equip').value;
+    b.capacita = $('#e-capacita').value; b.note = $('#e-note').value;
+    $$('#e-att .att-riga').forEach(function (r, i) { var a = b.attacchi[i]; $$('[data-f]', r).forEach(function (el) { a[el.dataset.f] = el.value; }); });
+    $$('#e-zone [data-z]').forEach(function (el) { var p = el.dataset.z.split(':'); var z = b.zone[+p[0]]; z[p[1]] = p[1] === 'pr' ? (parseInt(el.value, 10) || 0) : el.value; });
+  };
+  var disegnaZone = function () {
+    var c = calcolaBozza(b), man = b.tipo === 'animale' || b.zoneMano;
+    if (b.tipo !== 'animale' && b.zoneMano && b.zone.length !== 7) b.zone = c.k.zone.map(function (z) { return Object.assign({}, z); });
+    var zz = man ? b.zone : c.zone;
+    $('#e-zone').innerHTML = (man ? '' : '<p class="nota" style="margin:0">Calcolate dalla Salute: base 5/5/7/4/3, ogni punto di parametro SAL aggiunge 1 a braccia, gambe, torso, ventre, testa.</p>') +
+      '<div class="zone">' + zz.map(function (z, i) {
+        return man ? '<div class="zona" style="flex-wrap:wrap"><input type="text" data-z="' + i + ':nome" value="' + esc(z.nome) + '" style="flex:2 1 80px;padding:4px"><input type="text" data-z="' + i + ':cifre" value="' + esc(z.cifre) + '" style="width:48px;padding:4px" title="cifre del d10"><input type="number" data-z="' + i + ':pr" value="' + z.pr + '" style="width:54px;padding:4px" title="PR"><button class="tondo" data-tz="' + i + '" title="Togli">×</button></div>'
+          : '<div class="zona"><span>' + esc(z.nome) + ' <span class="nota">(' + z.cifre + ')</span></span><b class="val">' + z.pr + '</b></div>';
+      }).join('') + (man ? '<button class="btn picc" id="e-addz">+ Zona</button>' : '') + '</div>';
+    $$('#e-zone input').forEach(function (el) { el.oninput = function () { leggi(); aggiornaCalc(); }; });
+    $$('[data-tz]').forEach(function (el) { el.onclick = function () { leggi(); b.zone.splice(+el.dataset.tz, 1); disegnaZone(); aggiornaCalc(); }; });
+    if ($('#e-addz')) $('#e-addz').onclick = function () { leggi(); b.zone.push({ nome: 'Zona', cifre: '0', pr: 2 }); disegnaZone(); };
+  };
+  var disegnaAtt = function () {
+    var sel = function (f, val, lista) { return '<select data-f="' + f + '">' + lista.map(function (o) { return '<option value="' + o[0] + '"' + (String(o[0]) === String(val) ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('') + '</select>'; };
+    $('#e-att').innerHTML = b.attacchi.map(function (a, i) {
+      return '<div class="att-riga">' +
+        '<label class="campo" style="grid-column:span 2"><span>Nome</span><input type="text" data-f="nome" value="' + esc(a.nome) + '"></label>' +
+        '<label class="campo"><span>Abilità</span>' + sel('abilita', a.abilita, [['Lotta', 'Lotta'], ['Mischia', 'Mischia'], ['Distanza', 'Distanza'], ['Fuoco', 'Fuoco']]) + '</label>' +
+        '<label class="campo"><span>Grado</span>' + sel('bonus', a.bonus, [[-10, 'Inesperto -10'], [5, 'Addestrato +5'], [20, 'Esperto +20'], [35, 'Specialista +35'], [50, 'Leggendario +50']]) + '</label>' +
+        '<label class="campo"><span>Preciso X</span><input type="number" data-f="preciso" min="0" max="10" value="' + (a.preciso || 0) + '"></label>' +
+        '<label class="campo"><span>Requisito FOR</span>' + sel('requisito', a.requisito, [['', 'nessuno'], ['semplice', 'Semplice 5'], ['complesso', 'Complesso 12'], ['ostico', 'Ostico 16']]) + '</label>' +
+        '<label class="campo"><span>Dado</span><input type="text" data-f="dado" value="' + esc(a.dado) + '"></label>' +
+        '<label class="campo"><span>Bonus FOR</span>' + sel('danno', a.danno, [['naturale', 'naturale (½)'], ['media', 'arma piccola/media (½)'], ['grande', 'arma grande (intero)'], ['nessuno', 'nessuno (fuoco)']]) + '</label>' +
+        '<label class="campo"><span>Tipo danno</span><input type="text" data-f="tipoDanno" value="' + esc(a.tipoDanno) + '"></label>' +
+        '<label class="campo"><span>Lesioni</span><input type="number" data-f="lesioni" min="0" max="5" value="' + a.lesioni + '"></label>' +
+        '<label class="campo" style="grid-column:span 2"><span>Proprietà</span><input type="text" data-f="prop" value="' + esc(a.prop) + '"></label>' +
+        '<div class="campo" style="justify-content:end"><button class="btn picc rischio" data-ta="' + i + '">Togli</button></div></div>';
+    }).join('') || '<p class="vuoto">Nessun attacco.</p>';
+    $$('#e-att input,#e-att select').forEach(function (el) { el.oninput = el.onchange = function () { leggi(); aggiornaCalc(); }; });
+    $$('[data-ta]').forEach(function (el) { el.onclick = function () { leggi(); b.attacchi.splice(+el.dataset.ta, 1); disegnaAtt(); aggiornaCalc(); }; });
+  };
+  var aggiornaCalc = function () {
+    var c = calcolaBozza(b), k = c.k, P = k.parametri;
+    var sg = function (n) { return n > 0 ? '+' + n : String(n); };
+    $('#e-calc').innerHTML = '<h3 style="font-size:1.1rem;margin-bottom:6px">Calcolato</h3><table>' +
+      [['Parametri', 'FOR ' + sg(P.FOR) + ' · PRO ' + sg(P.PRO) + ' · SAL ' + sg(P.SAL)], ['Strategia', k.strategia], ['Movimento', String(k.movimento).replace('0.5', '½')], ['PF', k.pf + ' [+' + k.pfL + 'L]'],
+        ['Attaccato con', k.attaccatoCon ? sg(k.attaccatoCon) + '%' : '—'], ['Bonus livello', k.bonusLivello ? '+' + k.bonusLivello + '%' : '—']].map(function (r) { return '<tr><td>' + r[0] + '</td><td>' + r[1] + '</td></tr>'; }).join('') +
+      c.attacchi.map(function (a, i) { return '<tr><td>' + esc(b.attacchi[i].nome || 'Attacco') + '</td><td>' + a.perc + '% · ' + esc(a.danni) + '</td></tr>'; }).join('') + '</table>' +
+      '<p class="nota" style="margin:10px 0 0">' + (b.tipo === 'umano' ? 'Umani: PF = Salute + 3, +3 per livello.' : b.tipo === 'zombi' ? 'Zombi: PF = Salute + stazza; per livello +3 (o di più con stazza grossa).' : 'Animali: PF = Salute + bonus della stazza.') + '</p>';
+  };
+  ['e-nome', 'e-descr', 'e-misure', 'e-sottotipi', 'e-abilita', 'e-ad', 'e-bottino', 'e-capacita', 'e-note', 'e-ribellione', 'e-pressione', 'e-equip'].forEach(function (id) { if ($('#' + id)) $('#' + id).oninput = function () { leggi(); }; });
+  ['FOR', 'PRO', 'SAL', 'INT', 'PER'].forEach(function (k) { $('#e-' + k).oninput = function () { leggi(); disegnaZone(); aggiornaCalc(); }; });
+  $('#e-stazza').onchange = $('#e-livello').onchange = function () { leggi(); aggiornaCalc(); };
+  $('#e-tipo').onchange = function () { leggi(); b.tipo = this.value; if (b.tipo === 'animale' && b.zone.length === 7) b.zone = ZONE_ANIMALE.map(function (z) { return Object.assign({}, z); }); editorCreatura(); };
+  if ($('#e-zonemano')) $('#e-zonemano').onchange = function () { leggi(); b.zoneMano = this.checked; if (b.zoneMano) b.zone = M.calcolaCreatura(b).zone; disegnaZone(); };
+  $('#e-addatt').onclick = function () { leggi(); b.attacchi.push({ nome: '', abilita: 'Lotta', bonus: 5, preciso: 0, requisito: '', dado: '1d6', danno: 'naturale', tipoDanno: 'affondo', lesioni: 1, prop: '' }); disegnaAtt(); aggiornaCalc(); };
+  $('#annulla').onclick = function () { BS.editor = null; vistaBestiario(); };
+  $('#e-salva').onclick = function () {
+    leggi(); if (!b.nome) { $('#e-err').textContent = 'Serve un nome.'; $('#e-nome').focus(); return; }
+    var cr = creaturaDaBozza(b), i = S.creature.map(function (x) { return x.id; }).indexOf(cr.id);
+    if (i >= 0) S.creature[i] = cr; else S.creature.push(cr);
+    salva(); BS.editor = null; BS.aperta = cr.id; vistaBestiario(); toast('Creatura salvata');
+  };
+  disegnaZone(); disegnaAtt(); aggiornaCalc();
+}
+function creaturaDaBozza(b) {
+  var c = calcolaBozza(b), k = c.k, mov = String(k.movimento).replace('0.5', '½');
+  var tipologia = (b.tipo === 'animale' ? 'Animale' : b.tipo === 'umano' ? 'Umano vivo' : 'Umano morto') + ' (' + (b.misure ? b.misure + ', ' : '') + 'stazza ' + b.stazza + ')' + (b.sottotipi ? '; ' + b.sottotipi : '');
+  var li = function (k, v) { return v ? '<li><strong>' + k + '</strong>: ' + esc(v) + '</li>' : ''; };
+  var html = (b.descr ? '<p><em>' + esc(b.descr) + '</em></p>' : '') + '<p><strong>Statistiche</strong></p><ul>' + li('Tipologia', tipologia) +
+    li('Caratteristiche', 'Forza ' + b.FOR + ', Prontezza ' + b.PRO + ', Salute ' + b.SAL + ', Intelligenza ' + b.INT + ', Percezione ' + b.PER) + li('Abilità', b.abilita) +
+    (b.tipo === 'animale' ? li('Ribellione', b.ribellione) : '') + (b.tipo !== 'animale' ? li('Equipaggiamento', b.equip) : '') + li('Bottino', b.bottino) + '</ul>' +
+    '<p><strong>Combattimento</strong></p><ul><li>Strategia ' + k.strategia + '; Movimento ' + mov + '.</li><li><strong>' + k.pf + ' PF</strong> [+' + k.pfL + 'L]' + (b.ad ? '; ' + esc(b.ad) : '') + '.</li>' +
+    '<li>' + c.zone.map(function (z) { return esc(z.nome) + ' (' + esc(z.cifre) + ') ' + z.pr; }).join(', ') + '.</li>' +
+    b.attacchi.map(function (a, i) { return '<li><strong>' + esc(a.nome || 'Attacco') + '</strong>: ' + esc(a.abilita) + ' ' + c.attacchi[i].perc + '%; ' + esc(c.attacchi[i].danni) + ' danni da ' + esc(a.tipoDanno) + ' e ' + a.lesioni + ' lesion' + (+a.lesioni === 1 ? 'e' : 'i') + (a.prop ? '; ' + esc(a.prop) : '') + '.</li>'; }).join('') + '</ul>' +
+    (b.capacita.trim() ? '<p><strong>Capacità speciali</strong></p><ul>' + b.capacita.split('\n').filter(function (r) { return r.trim(); }).map(function (r) { return '<li>' + esc(r) + '</li>'; }).join('') + '</ul>' : '') +
+    (b.tipo === 'zombi' ? '<p><strong>Solo zombi</strong>: pressione ' + esc(b.pressione) + '.</p>' : '') + (b.note.trim() ? '<p><strong>Note per il master</strong>: ' + esc(b.note) + '</p>' : '');
+  var tmp = document.createElement('div'); tmp.innerHTML = html;
+  return { id: b.id || 'mia-' + uid(), nome: b.nome, categoria: 'Mie creature', gruppo: TIPI[b.tipo], descr: b.descr, html: html, testo: tmp.textContent,
+    stazza: b.stazza, pf: k.pf, pfL: k.pfL, strategia: k.strategia, mov: mov, per: b.PER, zone: c.zone.map(function (z) { return Object.assign({}, z); }),
+    sottotipi: b.sottotipi.split(',').map(function (s) { return s.trim(); }), sal: b.SAL,
+    attacchi: b.attacchi.map(function (a, i) { return { nome: a.nome, perc: c.attacchi[i].perc, testo: c.attacchi[i].danni }; }), dati: b };
+}
+
+/* ============================================================ INIZIATIVA */
+function eZombi(c) { return (c.sottotipi || []).some(function (s) { return /zombi/i.test(s); }); }
+function aggiungiCreatureScontro(c, n) {
+  var esist = S.scontro.lista.filter(function (x) { return x.base === c.id; }).length;
+  for (var i = 0; i < n; i++) {
+    var sal = c.sal || (c.testo.match(/Salute (\d+)/) || [0, 10])[1];
+    S.scontro.lista.push({ id: uid(), base: c.id, nome: c.nome + (n > 1 || esist ? ' ' + (esist + i + 1) : ''), tipo: 'creatura', strategia: c.strategia || 0, per: c.per || 0,
+      pf: c.pf || 0, pfMax: c.pf || 0, sal: +sal, zone: (c.zone || []).map(function (z) { return { nome: z.nome, cifre: z.cifre, pr: z.pr, max: z.pr }; }), zombi: eZombi(c),
+      attacchi: c.attacchi || [], punteggio: null, dado: null, stato: '', rialza: 0, note: '', aperto: false });
+  }
+  salva();
+}
+function vistaIniziativa() {
+  var SCN = S.scontro, l = SCN.lista;
+  var opzioni = tutteCreature().map(function (c) { return '<option value="' + c.id + '">' + esc(c.nome) + '</option>'; }).join('');
+  $('#main').innerHTML = '<div class="intest"><h1>Iniziativa</h1><p>Ordine dei turni: Strategia + 1d10, dal più alto. A pari punteggio: Strategia, poi Percezione, poi un dado. L\'azione scatenante (test di Strategia, 1 SA prima del primo turno) si dichiara prima di tirare.</p></div>' +
+    '<div class="stack"><div class="pann stack">' +
+    '<div class="riga"><label class="campo" style="flex:2 1 140px"><span>Personaggio</span><input type="text" id="pg-nome" placeholder="Nome del PG"></label>' +
+    '<label class="campo" style="flex:1 1 80px"><span>Strategia</span><input type="number" id="pg-str"></label><label class="campo" style="flex:1 1 80px"><span>Percezione</span><input type="number" id="pg-per"></label>' +
+    '<label class="campo" style="flex:1 1 70px"><span>PF</span><input type="number" id="pg-pf"></label><button class="btn" id="pg-add">+ PG</button></div>' +
+    '<div class="riga"><label class="campo" style="flex:3 1 200px"><span>Creatura dal bestiario</span><select id="cr-sel">' + opzioni + '</select></label><label class="campo" style="width:80px"><span>Quanti</span><input type="number" id="cr-n" min="1" max="30" value="3"></label><button class="btn" id="cr-add">+ Creature</button></div></div>' +
+    '<div class="riga" style="align-items:center;justify-content:space-between"><div class="riga" style="align-items:center"><button class="btn prim" id="tira"' + (l.length ? '' : ' disabled') + '>Tira iniziativa</button>' +
+    '<button class="btn" id="avanti"' + (l.length ? '' : ' disabled') + '>Turno successivo →</button></div>' +
+    '<div class="riga" style="align-items:center"><span class="mono" style="font-size:1.1rem">Round <b>' + (SCN.round || '—') + '</b></span><button class="btn picc rischio" id="svuota"' + (l.length ? '' : ' disabled') + '>Fine scontro</button></div></div>' +
+    '<div id="conf-svuota"></div><div class="lista" id="comb"></div></div>';
+  $('#pg-add').onclick = function () {
+    var nome = $('#pg-nome').value.trim(); if (!nome) { $('#pg-nome').focus(); return; }
+    var pf = parseInt($('#pg-pf').value, 10);
+    l.push({ id: uid(), nome: nome, tipo: 'pg', strategia: parseInt($('#pg-str').value, 10) || 0, per: parseInt($('#pg-per').value, 10) || 0, pf: isNaN(pf) ? null : pf, pfMax: isNaN(pf) ? null : pf, zone: [], punteggio: null, dado: null, stato: '', note: '', aperto: false });
+    salva(); vistaIniziativa(); $('#pg-nome').focus();
+  };
+  $('#cr-add').onclick = function () { var c = creatura($('#cr-sel').value); if (c) { aggiungiCreatureScontro(c, Math.max(1, Math.min(30, +$('#cr-n').value || 1))); vistaIniziativa(); } };
+  $('#tira').onclick = function () {
+    var t = M.tiraIniziativa(l, R); SCN.lista = M.ordinaIniziativa(t); SCN.round = 1; SCN.turno = 0; salva(); vistaIniziativa(); toast('Round 1');
+  };
+  $('#avanti').onclick = avanzaTurno;
+  $('#svuota').onclick = function () {
+    $('#conf-svuota').innerHTML = '<div class="avviso riga" style="align-items:center">Togliere tutti i combattenti? <button class="btn picc rischio" id="si">Fine scontro</button><button class="btn picc" id="no">Annulla</button></div>';
+    $('#si').onclick = function () { S.scontro = { lista: [], round: 0, turno: -1 }; salva(); vistaIniziativa(); };
+    $('#no').onclick = function () { $('#conf-svuota').innerHTML = ''; };
+  };
+  disegnaCombattenti();
+}
+function attivi() { return S.scontro.lista; }
+function avanzaTurno() {
+  var SCN = S.scontro, l = SCN.lista; if (!l.length) return;
+  if (SCN.round === 0) { $('#tira').click(); return; }
+  var giri = 0;
+  do {
+    SCN.turno++;
+    if (SCN.turno >= l.length) { SCN.turno = 0; SCN.round++; nuovoRound(); }
+    giri++;
+  } while (l[SCN.turno].stato === 'distrutto' && giri <= l.length + 1);
+  salva(); vistaIniziativa();
+  var el = $('.comb.attivo'); if (el) el.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+}
+function nuovoRound() {
+  S.scontro.lista.forEach(function (x) {
+    if (x.stato === 'a terra' && x.rialza > 0) {
+      x.rialza--;
+      if (x.rialza === 0) { x.stato = ''; x.pf = Math.floor(x.sal / 2); toast(x.nome + ' si rialza con ' + x.pf + ' PF'); }
+    }
+  });
+}
+// regole dello zombi: 0 PF crolla e si rialza in 1d6 round con metà Salute; testa a 0 PR distrutto; -SAL testa che morde
+function aggiornaStato(x) {
+  if (x.tipo === 'pg' || x.pf == null) return;
+  var testa = x.zone.filter(function (z) { return /testa/i.test(z.nome); })[0];
+  if (x.zombi) {
+    if (testa && testa.pr <= 0) { x.stato = 'distrutto'; return; }
+    if (x.pf <= -x.sal) { x.stato = 'solo testa'; return; }
+    if (x.pf <= 0) { if (x.stato !== 'a terra') { x.stato = 'a terra'; x.rialza = M.d(6, R); } return; }
+    x.stato = ''; x.rialza = 0;
+  } else x.stato = x.pf <= 0 ? 'a terra' : '';
+}
+function disegnaCombattenti() {
+  var SCN = S.scontro, l = SCN.lista;
+  $('#comb').innerHTML = l.length ? l.map(function (x, i) {
+    var att = SCN.round > 0 && i === SCN.turno, perc = x.pfMax ? Math.max(0, Math.min(100, x.pf / x.pfMax * 100)) : 0;
+    var stato = x.stato === 'a terra' && x.zombi ? 'A terra · si rialza tra ' + x.rialza + ' round' : x.stato === 'solo testa' ? 'Corpo a pezzi · la testa morde chi si avvicina' : x.stato === 'distrutto' ? 'Distrutto' : x.stato === 'a terra' ? 'A terra' : '';
+    return '<div class="comb' + (att ? ' attivo' : '') + (x.stato === 'distrutto' ? ' fuori' : '') + '" data-i="' + i + '">' +
+      '<div class="comb-testa"><div class="pos">' + (x.punteggio != null ? x.punteggio : '—') + '</div><div style="min-width:0"><div class="nome">' + esc(x.nome) + (x.tipo === 'pg' ? ' <span class="chip" style="color:var(--accent)">PG</span>' : '') + '</div>' +
+      '<div class="sub">Str ' + x.strategia + (x.dado != null ? ' + d10 ' + x.dado : '') + ' · Per ' + x.per + (stato ? ' · <span class="stato ko">' + esc(stato) + '</span>' : '') + '</div></div>' +
+      '<div class="pf">' + (x.pf != null ? '<button class="tondo" data-pf="-1" aria-label="Togli 1 PF">−</button><span class="val">' + x.pf + '/' + x.pfMax + '</span><button class="tondo" data-pf="1" aria-label="Aggiungi 1 PF">+</button>' : '') +
+      '<button class="btn picc" data-apri>' + (x.aperto ? '▲' : '▼') + '</button></div></div>' +
+      (x.pfMax ? '<div class="barra"><i style="width:' + perc + '%;background:' + (perc > 50 ? 'var(--good)' : perc > 0 ? 'var(--warn)' : 'var(--bad)') + '"></i></div>' : '') +
+      (x.aperto ? '<div class="comb-corpo">' +
+        '<div class="riga"><label class="campo" style="width:96px"><span>Punteggio</span><input type="number" data-punt value="' + (x.punteggio != null ? x.punteggio : '') + '"></label>' +
+        '<label class="campo" style="width:96px"><span>Danni</span><input type="number" data-danni min="0" placeholder="0"></label><button class="btn picc" data-applica>Togli PF</button>' +
+        (x.zone.length ? '<button class="btn picc" data-colpo>Zona colpita (d10)</button>' : '') + '<span style="flex:1"></span><button class="btn picc rischio" data-togli>Togli</button></div>' +
+        (x.zone.length ? '<div class="zone">' + x.zone.map(function (z, j) { return '<div class="zona' + (x.colpita === j ? ' colpita' : '') + (z.pr <= 0 ? ' zero' : '') + '"><span>' + esc(z.nome) + ' <span class="nota">' + esc(z.cifre) + '</span></span><span style="display:flex;align-items:center;gap:2px"><button class="tondo" data-pr="' + j + ':-1" aria-label="Togli 1 PR">−</button><b class="val">' + z.pr + '</b><button class="tondo" data-pr="' + j + ':1" aria-label="Aggiungi 1 PR">+</button></span></div>'; }).join('') + '</div>' : '') +
+        (x.attacchi && x.attacchi.length ? '<div class="nota">' + x.attacchi.map(function (a) { return '<b>' + esc(a.nome) + '</b> ' + a.perc + '% · ' + esc(a.testo); }).join('<br>') + '</div>' : '') +
+        '<label class="campo"><span>Note e condizioni</span><input type="text" data-note value="' + esc(x.note) + '" placeholder="es. afferrato, a terra, 1 SA usata"></label></div>' : '') + '</div>';
+  }).join('') : '<p class="vuoto">Aggiungi i personaggi e le creature, poi tira l\'iniziativa. Dalla scheda di una creatura del bestiario puoi aggiungerne quante vuoi.</p>';
+  $$('#comb .comb').forEach(function (el) {
+    var x = l[+el.dataset.i], ri = function () { aggiornaStato(x); salva(); disegnaCombattenti(); };
+    $$('[data-pf]', el).forEach(function (b) { b.onclick = function () { x.pf += +b.dataset.pf; ri(); }; });
+    $('[data-apri]', el).onclick = function () { x.aperto = !x.aperto; salva(); disegnaCombattenti(); };
+    if (!x.aperto) return;
+    $('[data-punt]', el).onchange = function () { x.punteggio = parseInt(this.value, 10); x.dado = null; S.scontro.lista = M.ordinaIniziativa(l); salva(); vistaIniziativa(); };
+    $('[data-applica]', el).onclick = function () { var dd = parseInt($('[data-danni]', el).value, 10) || 0; if (x.pf != null) { x.pf -= dd; ri(); } };
+    $('[data-togli]', el).onclick = function () { l.splice(+el.dataset.i, 1); if (S.scontro.turno >= l.length) S.scontro.turno = 0; salva(); vistaIniziativa(); };
+    $('[data-note]', el).onchange = function () { x.note = this.value; salva(); };
+    if ($('[data-colpo]', el)) $('[data-colpo]', el).onclick = function () { var n = M.d(10, R); x.colpita = M.zonaDaD10(x.zone, n); salva(); disegnaCombattenti(); toast('d10 = ' + (n % 10) + ': ' + (x.zone[x.colpita] ? x.zone[x.colpita].nome : 'nessuna zona')); };
+    $$('[data-pr]', el).forEach(function (b) { b.onclick = function () { var p = b.dataset.pr.split(':'); x.zone[+p[0]].pr += +p[1]; ri(); }; });
+  });
+}
+
+/* ============================================================ DADI */
+function vistaDadi() {
+  $('#main').innerHTML = '<div class="intest"><h1>Dadi</h1><p>Il d100 si legge con 00 = 100. Il test riesce se il risultato è pari o inferiore al valore.</p></div>' +
+    '<div class="stack"><div class="pann stack"><div class="dadi">' + [4, 6, 8, 10, 12, 20, 100].map(function (f) { return '<button data-f="' + f + '">d' + f + '</button>'; }).join('') + '</div>' +
+    '<div class="riga"><label class="campo" style="flex:1 1 160px"><span>Espressione</span><input type="text" id="espr" placeholder="es. 1d6+2, 2d4" value="1d6+2"></label><button class="btn" id="tira-espr">Tira</button></div></div>' +
+    '<div class="pann stack"><h3 style="font-size:1.1rem">Test d100</h3><div class="riga"><label class="campo" style="flex:1 1 140px"><span>Valore del test</span><input type="number" id="t-val" placeholder="es. 53"></label><button class="btn prim" id="t-tira">Tira il test</button></div><div id="t-esito"></div></div>' +
+    '<div class="pann"><div class="riga" style="justify-content:space-between;margin-bottom:6px"><h3 style="font-size:1.1rem">Ultimi tiri</h3><button class="btn picc" id="d-svuota">Svuota</button></div><ul class="storico" id="d-storico"></ul></div></div>';
+  var reg = function (t) { S.dadi.unshift(t); S.dadi = S.dadi.slice(0, 25); salva(); disegnaStorico(); };
+  $$('.dadi button').forEach(function (b) { b.onclick = function () { var f = +b.dataset.f, n = M.d(f, R); reg('d' + f + ' → ' + (f === 100 ? pad(n) : n)); toast('d' + f + ': ' + (f === 100 ? pad(n) : n)); }; });
+  $('#tira-espr').onclick = function () { var r = M.tiraEspressione($('#espr').value, R); if (!r) { toast('Espressione non valida: es. 2d6+1'); return; } reg(r.testo + ' → ' + r.tot + (r.dadi.length > 1 || r.mod ? '  [' + r.dadi.join(', ') + (r.mod ? (r.mod > 0 ? ' +' : ' ') + r.mod : '') + ']' : '')); };
+  $('#t-tira').onclick = function () {
+    var v = parseInt($('#t-val').value, 10); if (isNaN(v)) { $('#t-val').focus(); return; }
+    var t = M.d(100, R), es = M.esitoTest(v, t), nome = es.critico ? 'Successo critico' : es.fallCritico ? 'Fallimento critico' : es.riuscito ? 'Riuscito' : 'Fallito';
+    $('#t-esito').innerHTML = '<div class="esito"><div class="grande">' + pad(t) + '</div><div><b class="' + (es.riuscito ? 'ok' : 'ko') + '">' + nome + '</b><div class="nota">su ' + v + '% · margine ' + es.margine + ' · ' + es.gradi + ' grad' + (es.gradi === 1 ? 'o' : 'i') + '</div></div></div>';
+    reg('test ' + v + '% → ' + pad(t) + ' ' + nome.toLowerCase() + ' (margine ' + es.margine + ')');
+  };
+  $('#d-svuota').onclick = function () { S.dadi = []; salva(); disegnaStorico(); };
+  disegnaStorico();
+}
+function disegnaStorico() { $('#d-storico').innerHTML = S.dadi.length ? S.dadi.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') : '<li class="vuoto" style="font-family:var(--f-body)">Ancora nessun tiro.</li>'; }
+
+/* ============================================================ SCHEDE (giocatore) */
+function vistaSchede() {
+  $('#main').innerHTML = '<div class="intest"><h1>Schede</h1><p>Scheda del personaggio, del mezzo e del rifugio.</p></div>' +
+    '<div class="griglia">' + [['Personaggio', 'Calcoli automatici, contatori a tocco, zaino, Morbo e fine giornata.'], ['Mezzo', 'Posti, carico utile, casse da 24 caselle, modifiche.'], ['Rifugio', 'Accessi con RES e Struttura, barricate, Attenzione, scorte.']].map(function (x) {
+      return '<div class="pann"><h3 style="font-size:1.2rem">' + x[0] + '</h3><p class="nota">' + x[1] + '</p><span class="chip" style="color:var(--warn)">In arrivo</span></div>';
+    }).join('') + '</div><p class="nota" style="margin-top:16px">Le schede sono il prossimo passo dell\'app. Intanto puoi consultare le regole e tirare i dadi.</p>';
+}
+
+var VISTE = { regole: vistaRegole, saccheggio: vistaSaccheggio, bestiario: vistaBestiario, iniziativa: vistaIniziativa, dadi: vistaDadi, schede: vistaSchede };
+
+/* ============================================================ MODALITÀ E IMPOSTAZIONI */
+function dialogo(html, dopo) { var d = $('#dlg'); d.innerHTML = html; if (!d.open) d.showModal(); if (dopo) dopo(d); }
+function chiudi() { $('#dlg').close(); }
+$('#m-giocatore').onclick = function () { S.modo = 'giocatore'; salva(); RG.cap = null; vai('schede'); };
+$('#m-master').onclick = function () {
+  if (S.modo === 'master') return;
+  var entra = function () { S.modo = 'master'; salva(); RG.cap = null; vai('regole'); };
+  if (!S.pin) return entra();
+  dialogo('<form method="dialog" class="stack" id="f-pin"><h2>Modalità master</h2><label class="campo"><span>PIN</span><input type="password" id="pin-in" inputmode="numeric" autocomplete="off"></label><div class="nota ko" id="pin-err"></div><div class="riga"><button class="btn prim" type="submit">Entra</button><button class="btn" type="button" id="pin-no">Annulla</button></div></form>', function () {
+    $('#pin-in').focus(); $('#pin-no').onclick = chiudi;
+    $('#f-pin').onsubmit = function (e) { e.preventDefault(); if ($('#pin-in').value === S.pin) { chiudi(); entra(); } else $('#pin-err').textContent = 'PIN sbagliato.'; };
+  });
+};
+$('#apri-impostazioni').onclick = function () {
+  var temi = [['', 'Sistema'], ['light', 'Chiaro'], ['dark', 'Scuro']];
+  dialogo('<div class="stack"><h2>Impostazioni</h2>' +
+    '<div class="campo"><span>Tema</span><div class="seg" id="i-tema">' + temi.map(function (t) { return '<button type="button" data-t="' + t[0] + '" aria-pressed="' + (S.tema === t[0]) + '">' + t[1] + '</button>'; }).join('') + '</div></div>' +
+    (S.modo === 'master' ? '<div class="campo"><span>PIN della modalità master</span><div class="riga"><input type="password" id="i-pin" inputmode="numeric" placeholder="' + (S.pin ? 'PIN impostato: scrivine uno nuovo' : 'nessun PIN') + '" style="flex:1"><button class="btn picc" id="i-pin-salva">Salva</button>' + (S.pin ? '<button class="btn picc" id="i-pin-togli">Togli</button>' : '') + '</div><span class="nota" style="text-transform:none;letter-spacing:0;font-weight:400">Chi apre l\'app in modalità giocatore deve scrivere il PIN per vedere bestiario e strumenti.</span></div>' : '') +
+    '<div class="campo"><span>Salvataggio dei dati</span><textarea id="i-dati" placeholder="Incolla qui un salvataggio per caricarlo" style="min-height:90px;font-family:var(--f-mono);font-size:.75rem"></textarea><div class="riga"><button class="btn picc" id="i-esporta">Copia i miei dati</button><button class="btn picc" id="i-importa">Carica dal testo</button></div>' +
+    '<span class="nota" style="text-transform:none;letter-spacing:0;font-weight:400">Creature, scontro, segnalibri e cronologie restano su questo dispositivo. Per passarli a un altro, copia il testo e incollalo di là.</span></div>' +
+    '<div class="riga" style="justify-content:space-between;align-items:center"><span class="nota">Versione di prova · manuale e bestiario del 29/11/2026</span><button class="btn" id="i-chiudi">Chiudi</button></div></div>', function () {
+    $$('#i-tema button').forEach(function (b) { b.onclick = function () { S.tema = b.dataset.t; salva(); if (S.tema) document.documentElement.setAttribute('data-theme', S.tema); else document.documentElement.removeAttribute('data-theme'); $$('#i-tema button').forEach(function (x) { x.setAttribute('aria-pressed', x === b); }); }; });
+    if ($('#i-pin-salva')) $('#i-pin-salva').onclick = function () { var p = $('#i-pin').value.trim(); if (!p) return; S.pin = p; salva(); toast('PIN salvato'); chiudi(); };
+    if ($('#i-pin-togli')) $('#i-pin-togli').onclick = function () { S.pin = ''; salva(); toast('PIN tolto'); chiudi(); };
+    $('#i-esporta').onclick = function () { var t = JSON.stringify({ app: 'sopravvissuti', v: 1, dati: S }); $('#i-dati').value = t; copia(t, $('#i-dati')); };
+    $('#i-importa').onclick = function () {
+      try { var o = JSON.parse($('#i-dati').value); if (!o || o.app !== 'sopravvissuti') throw 0; var pin = S.pin; Object.assign(S, o.dati); S.pin = pin; salva(); chiudi(); mostra(); toast('Dati caricati'); }
+      catch (e) { toast('Il testo non è un salvataggio di Sopravvissuti'); }
+    };
+    $('#i-chiudi').onclick = chiudi;
+  });
+};
+mostra();
+})();
+</script>

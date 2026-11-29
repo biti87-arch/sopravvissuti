@@ -1,0 +1,37 @@
+{
+  "name": "sopravvissuti",
+  "productName": "Sopravvissuti",
+  "version": "1.0.0",
+  "description": "Schede e strumenti del master per il GDR Sopravvissuti",
+  "author": "Collana",
+  "main": "main.js",
+  "devDependencies": {
+    "electron": "^31.7.7",
+    "electron-builder": "^24.13.3"
+  },
+  "build": {
+    "appId": "it.collana.sopravvissuti",
+    "productName": "Sopravvissuti",
+    "files": [
+      "main.js",
+      "icon.png",
+      "www/**/*"
+    ],
+    "win": {
+      "target": [
+        "portable",
+        "nsis"
+      ],
+      "icon": "icon.png"
+    },
+    "portable": {
+      "artifactName": "Sopravvissuti-${version}-portatile.exe"
+    },
+    "nsis": {
+      "artifactName": "Sopravvissuti-${version}-installazione.exe",
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    },
+    "publish": null
+  }
+}
