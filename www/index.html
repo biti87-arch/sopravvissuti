@@ -1051,15 +1051,35 @@ function creaturaDaBozza(b) {
 
 /* ============================================================ INIZIATIVA */
 function eZombi(c) { return (c.sottotipi || []).some(function (s) { return /zombi/i.test(s); }); }
-function aggiungiCreatureScontro(c, n) {
-  var esist = S.scontro.lista.filter(function (x) { return x.base === c.id; }).length;
+function lettereGruppi() {
+  var l = S.scontro.lista, usate = {}, k = 0;
+  l.forEach(function (x) { if (x.gruppo && x.etichetta) usate[x.gruppo] = x.etichetta; });
+  l.forEach(function (x) { if (x.gruppo && !usate[x.gruppo]) usate[x.gruppo] = nuovaLettera(usate); if (x.gruppo) x.etichetta = usate[x.gruppo]; });
+  return usate;
+}
+function nuovaLettera(usate) {
+  var gia = Object.keys(usate).map(function (g) { return usate[g]; });
+  for (var i = 0; ; i++) { var s = 'Gruppo ' + (i < 26 ? String.fromCharCode(65 + i) : String(i + 1)); if (gia.indexOf(s) < 0) return s; }
+}
+function aggiungiCreatureScontro(c, n, modo) {
+  modo = modo || S.modoIniz || 'gruppo';
+  var esist = S.scontro.lista.filter(function (x) { return x.base === c.id; }).length, gr = lettereGruppi(), g = null, et = '';
+  if (modo === 'gruppo') { g = 'g-' + uid(); et = nuovaLettera(gr); }
+  else if (modo !== 'singolo' && gr[modo]) { g = modo; et = gr[modo]; }
   for (var i = 0; i < n; i++) {
     var sal = c.sal || (c.testo.match(/Salute (\d+)/) || [0, 10])[1];
-    S.scontro.lista.push({ id: uid(), base: c.id, gruppo: c.id, n: esist + i + 1, nome: c.nome + (n > 1 || esist ? ' ' + (esist + i + 1) : ''), tipo: 'creatura', strategia: c.strategia || 0, per: c.per || 0,
+    S.scontro.lista.push({ id: uid(), base: c.id, gruppo: g, etichetta: et, n: esist + i + 1, nome: c.nome + (n > 1 || esist ? ' ' + (esist + i + 1) : ''), tipo: 'creatura', strategia: c.strategia || 0, per: c.per || 0,
       pf: c.pf || 0, pfMax: c.pf || 0, sal: +sal, zone: (c.zone || []).map(function (z) { return { nome: z.nome, cifre: z.cifre, pr: z.pr, max: z.pr }; }), zombi: eZombi(c),
       attacchi: c.attacchi || [], punteggio: null, dado: null, stato: '', rialza: 0, note: '', aperto: false });
   }
   salva();
+}
+function opzioniModo(sel, conNuovo) {
+  var gr = lettereGruppi(), nomi = {};
+  S.scontro.lista.forEach(function (x) { if (x.gruppo && !nomi[x.gruppo]) nomi[x.gruppo] = x.nome.replace(/ \d+$/, ''); });
+  var o = [['gruppo', conNuovo ? 'Nuovo gruppo' : 'In gruppo: un tiro per tutti (nuovo gruppo)'], ['singolo', conNuovo ? 'Da solo' : 'Singolarmente: un tiro a testa']]
+    .concat(Object.keys(gr).map(function (g) { return [g, (conNuovo ? '' : 'Aggiungi al ') + gr[g] + ' (' + nomi[g] + ')']; }));
+  return o.map(function (v) { return '<option value="' + esc(v[0]) + '"' + (v[0] === sel ? ' selected' : '') + '>' + esc(v[1]) + '</option>'; }).join('');
 }
 function vistaIniziativa() {
   var SCN = S.scontro, l = SCN.lista;
@@ -1072,8 +1092,9 @@ function vistaIniziativa() {
     '<label class="nota"><input type="checkbox" id="pg-ricorda" checked> Ricorda questo PG per i prossimi scontri</label>' +
     (S.pgSalvati.length ? '<div class="stack" style="gap:6px"><div class="riga" style="align-items:center;justify-content:space-between"><span class="campo"><span>PG salvati</span></span><button class="btn picc" id="pg-tutti">Aggiungi tutti</button></div><div class="riga" style="gap:6px">' +
       S.pgSalvati.map(function (p, i) { var dentro = l.some(function (x) { return x.tipo === 'pg' && x.nome === p.nome; }); return '<span class="seg"><button type="button" data-pgs="' + i + '"' + (dentro ? ' aria-pressed="true" title="Già nello scontro"' : ' title="Aggiungi allo scontro"') + '>' + esc(p.nome) + ' <span class="mono">Str ' + p.strategia + '</span></button><button type="button" data-pgx="' + i + '" title="Dimentica" aria-label="Dimentica ' + esc(p.nome) + '">×</button></span>'; }).join('') + '</div></div>' : '') +
-    '<div class="riga"><label class="campo" style="flex:3 1 200px"><span>Creatura dal bestiario</span><select id="cr-sel">' + opzioni + '</select></label><label class="campo" style="width:80px"><span>Quanti</span><input type="number" id="cr-n" min="1" max="30" value="3"></label><button class="btn" id="cr-add">+ Creature</button></div>' +
-    '<label class="nota"><input type="checkbox" id="per-gruppo"' + (S.perGruppo ? ' checked' : '') + '> Un solo tiro di iniziativa per ogni gruppo di creature uguali</label></div>' +
+    '<div class="riga"><label class="campo" style="flex:3 1 200px"><span>Creatura dal bestiario</span><select id="cr-sel">' + opzioni + '</select></label><label class="campo" style="width:80px"><span>Quanti</span><input type="number" id="cr-n" min="1" max="30" value="3"></label>' +
+    '<label class="campo" style="flex:3 1 200px"><span>Iniziativa</span><select id="cr-modo">' + opzioniModo(S.modoIniz || 'gruppo') + '</select></label><button class="btn" id="cr-add">+ Creature</button></div>' +
+    '<p class="nota" style="margin:0">Ogni aggiunta \u00abin gruppo\u00bb crea un gruppo nuovo con il suo tiro: due gruppi della stessa creatura possono agire in momenti diversi. Il gruppo si cambia anche dalla scheda del combattente (▼).</p></div>' +
     '<div class="riga" style="align-items:center;justify-content:space-between"><div class="riga" style="align-items:center"><button class="btn prim" id="tira"' + (l.length ? '' : ' disabled') + '>Tira iniziativa</button>' +
     '<button class="btn" id="avanti"' + (l.length ? '' : ' disabled') + '>Turno successivo →</button>' +
     '<button class="btn" id="tv-apri">' + (S.tavolo.aperto ? 'Chiudi la vista tavolo' : 'Vista per il tavolo') + '</button></div>' +
@@ -1090,10 +1111,10 @@ function vistaIniziativa() {
   $$('[data-pgs]').forEach(function (b) { b.onclick = function () { var p = S.pgSalvati[+b.dataset.pgs]; if (l.some(function (x) { return x.tipo === 'pg' && x.nome === p.nome; })) { toast(p.nome + ' è già nello scontro'); return; } aggiungiPG(p); salva(); vistaIniziativa(); }; });
   $$('[data-pgx]').forEach(function (b) { b.onclick = function () { S.pgSalvati.splice(+b.dataset.pgx, 1); salva(); vistaIniziativa(); }; });
   if ($('#pg-tutti')) $('#pg-tutti').onclick = function () { S.pgSalvati.forEach(function (p) { if (!l.some(function (x) { return x.tipo === 'pg' && x.nome === p.nome; })) aggiungiPG(p); }); salva(); vistaIniziativa(); };
-  $('#per-gruppo').onchange = function () { S.perGruppo = this.checked; salva(); };
-  $('#cr-add').onclick = function () { var c = creatura($('#cr-sel').value); if (c) { aggiungiCreatureScontro(c, Math.max(1, Math.min(30, +$('#cr-n').value || 1))); vistaIniziativa(); } };
+  $('#cr-modo').onchange = function () { if (this.value === 'gruppo' || this.value === 'singolo') { S.modoIniz = this.value; salva(); } };
+  $('#cr-add').onclick = function () { var c = creatura($('#cr-sel').value); if (c) { aggiungiCreatureScontro(c, Math.max(1, Math.min(30, +$('#cr-n').value || 1)), $('#cr-modo').value); vistaIniziativa(); } };
   $('#tira').onclick = function () {
-    var t = M.tiraIniziativa(l, R, S.perGruppo); SCN.lista = M.ordinaIniziativa(t); SCN.round = 1; SCN.turno = 0; if (DESK || window.innerWidth >= 760) S.tavolo.aperto = true; salva(); vistaIniziativa(); toast('Round 1');
+    var t = M.tiraIniziativa(l, R, true); SCN.lista = M.ordinaIniziativa(t); SCN.round = 1; SCN.turno = 0; if (DESK || window.innerWidth >= 760) S.tavolo.aperto = true; salva(); vistaIniziativa(); toast('Round 1');
   };
   $('#avanti').onclick = avanzaTurno;
   $('#tv-apri').onclick = function () { S.tavolo.aperto = !S.tavolo.aperto; salva(); vistaIniziativa(); };
@@ -1145,7 +1166,7 @@ function disegnaCombattenti() {
     var att = SCN.round > 0 && i === SCN.turno, perc = x.pfMax ? Math.max(0, Math.min(100, x.pf / x.pfMax * 100)) : 0;
     var stato = x.stato === 'a terra' && x.zombi ? 'A terra · si rialza tra ' + x.rialza + ' round' : x.stato === 'solo testa' ? 'Corpo a pezzi · la testa morde chi si avvicina' : x.stato === 'distrutto' ? 'Distrutto' : x.stato === 'a terra' ? 'A terra' : '';
     return '<div class="comb' + (att ? ' attivo' : '') + (x.stato === 'distrutto' ? ' fuori' : '') + '" data-i="' + i + '">' +
-      '<div class="comb-testa"><div class="pos">' + (x.punteggio != null ? x.punteggio : '—') + '</div><div style="min-width:0"><div class="nome">' + esc(x.nome) + (x.tipo === 'pg' ? ' <span class="chip" style="color:var(--accent)">PG</span>' : '') + '</div>' +
+      '<div class="comb-testa"><div class="pos">' + (x.punteggio != null ? x.punteggio : '—') + '</div><div style="min-width:0"><div class="nome">' + esc(x.nome) + (x.tipo === 'pg' ? ' <span class="chip" style="color:var(--accent)">PG</span>' : '') + (x.gruppo && x.etichetta ? ' <span class="chip">' + esc(x.etichetta) + '</span>' : '') + '</div>' +
       '<div class="sub">Str ' + x.strategia + (x.dado != null ? ' + d10 ' + x.dado : '') + ' · Per ' + x.per + (stato ? ' · <span class="stato ko">' + esc(stato) + '</span>' : '') + '</div></div>' +
       '<div class="pf">' + (x.pf != null ? '<button class="tondo" data-pf="-1" aria-label="Togli 1 PF">−</button><span class="val">' + x.pf + '/' + x.pfMax + '</span><button class="tondo" data-pf="1" aria-label="Aggiungi 1 PF">+</button>' : '') +
       '<button class="btn picc" data-apri>' + (x.aperto ? '▲' : '▼') + '</button></div></div>' +
@@ -1154,6 +1175,7 @@ function disegnaCombattenti() {
         '<div class="riga"><label class="campo" style="width:96px"><span>Punteggio</span><input type="number" data-punt value="' + (x.punteggio != null ? x.punteggio : '') + '"></label>' +
         '<label class="campo" style="width:96px"><span>Danni</span><input type="number" data-danni min="0" placeholder="0"></label><button class="btn picc" data-applica>Togli PF</button>' +
         (x.zone.length ? '<button class="btn picc" data-colpo>Zona colpita (d10)</button>' : '') + '<span style="flex:1"></span><button class="btn picc rischio" data-togli>Togli</button></div>' +
+        (x.tipo !== 'pg' ? '<label class="campo" style="max-width:260px"><span>Tiro di iniziativa</span><select data-gruppo>' + opzioniModo(x.gruppo || 'singolo', true) + '</select></label>' : '') +
         (x.zone.length ? '<div class="zone">' + x.zone.map(function (z, j) { return '<div class="zona' + (x.colpita === j ? ' colpita' : '') + (z.pr <= 0 ? ' zero' : '') + '"><span>' + esc(z.nome) + ' <span class="nota">' + esc(z.cifre) + '</span></span><span style="display:flex;align-items:center;gap:2px"><button class="tondo" data-pr="' + j + ':-1" aria-label="Togli 1 PR">−</button><b class="val">' + z.pr + '</b><button class="tondo" data-pr="' + j + ':1" aria-label="Aggiungi 1 PR">+</button></span></div>'; }).join('') + '</div>' : '') +
         (x.attacchi && x.attacchi.length ? '<div class="nota">' + x.attacchi.map(function (a) { return '<b>' + esc(a.nome) + '</b> ' + a.perc + '% · ' + esc(a.testo); }).join('<br>') + '</div>' : '') +
         '<label class="campo"><span>Note e condizioni</span><input type="text" data-note value="' + esc(x.note) + '" placeholder="es. afferrato, a terra, 1 SA usata"></label></div>' : '') + '</div>';
@@ -1167,6 +1189,13 @@ function disegnaCombattenti() {
     $('[data-applica]', el).onclick = function () { var dd = parseInt($('[data-danni]', el).value, 10) || 0; if (x.pf != null) { x.pf -= dd; ri(); } };
     $('[data-togli]', el).onclick = function () { l.splice(+el.dataset.i, 1); if (S.scontro.turno >= l.length) S.scontro.turno = 0; salva(); vistaIniziativa(); };
     $('[data-note]', el).onchange = function () { x.note = this.value; salva(); };
+    if ($('[data-gruppo]', el)) $('[data-gruppo]', el).onchange = function () {
+      var v = this.value, gr = lettereGruppi();
+      if (v === 'singolo') { x.gruppo = null; x.etichetta = ''; }
+      else if (v === 'gruppo') { x.gruppo = 'g-' + uid(); x.etichetta = nuovaLettera(gr); }
+      else { x.gruppo = v; x.etichetta = gr[v]; }
+      salva(); toast('Vale dal prossimo tiro di iniziativa'); disegnaCombattenti();
+    };
     if ($('[data-colpo]', el)) $('[data-colpo]', el).onclick = function () { var n = M.d(10, R); x.colpita = M.zonaDaD10(x.zone, n); salva(); disegnaCombattenti(); toast('d10 = ' + (n % 10) + ': ' + (x.zone[x.colpita] ? x.zone[x.colpita].nome : 'nessuna zona')); };
     $$('[data-pr]', el).forEach(function (b) { b.onclick = function () { var p = b.dataset.pr.split(':'); x.zone[+p[0]].pr += +p[1]; ri(); }; });
   });
