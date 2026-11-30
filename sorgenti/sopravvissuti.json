@@ -6376,7 +6376,10 @@
     "e": {
      "str": 1,
      "kml": -1
-    }
+    },
+    "dove": "nomoto",
+    "doveNota": "serve un muso: non su bici e moto",
+    "officina": true
    },
    {
     "nome": "Paraurti rinforzato (bull bar)",
@@ -6391,7 +6394,10 @@
     "spazi": 1,
     "e": {
      "kml": 0
-    }
+    },
+    "dove": "nomoto",
+    "doveNota": "serve un paraurti: non su bici e moto",
+    "officina": false
    },
    {
     "nome": "Grate ai finestrini",
@@ -6407,7 +6413,10 @@
     "e": {
      "grate": true,
      "kml": 0
-    }
+    },
+    "dove": "chiuso",
+    "doveNota": "servono i finestrini: auto, furgoni, trattore",
+    "officina": false
    },
    {
     "nome": "Lamiere sulla carrozzeria (blindatura leggera)",
@@ -6425,7 +6434,10 @@
      "instab": 1,
      "copertura": -50,
      "kml": -2
-    }
+    },
+    "dove": "chiuso",
+    "doveNota": "serve una carrozzeria: auto, furgoni, trattore",
+    "officina": true
    },
    {
     "nome": "Spuntoni sulla carrozzeria",
@@ -6440,7 +6452,10 @@
     "spazi": 1,
     "e": {
      "kml": 0
-    }
+    },
+    "dove": "",
+    "doveNota": "",
+    "officina": false
    },
    {
     "nome": "Gomme piene o antiforatura",
@@ -6456,7 +6471,10 @@
     "e": {
      "vel": 0.75,
      "kml": 0
-    }
+    },
+    "dove": "",
+    "doveNota": "",
+    "officina": false
    },
    {
     "nome": "Feritoie nelle portiere",
@@ -6471,7 +6489,10 @@
     "spazi": 0,
     "e": {
      "kml": 0
-    }
+    },
+    "dove": "chiuso",
+    "doveNota": "servono le portiere: auto, furgoni, trattore",
+    "officina": false
    },
    {
     "nome": "Postazione di tiro sul tetto",
@@ -6486,7 +6507,10 @@
     "spazi": 1,
     "e": {
      "kml": -1
-    }
+    },
+    "dove": "cassone",
+    "doveNota": "torretta su pick-up o camion (furgoni)",
+    "officina": true
    },
    {
     "nome": "Lame laterali",
@@ -6501,7 +6525,10 @@
     "spazi": 1,
     "e": {
      "kml": 0
-    }
+    },
+    "dove": "motore",
+    "doveNota": "non sulla bicicletta",
+    "officina": true
    },
    {
     "nome": "Serbatoio supplementare",
@@ -6517,7 +6544,10 @@
     "e": {
      "serbatoio": 1.5,
      "kml": 0
-    }
+    },
+    "dove": "motore",
+    "doveNota": "serve un serbatoio",
+    "officina": false
    },
    {
     "nome": "Portapacchi o box sul tetto",
@@ -6533,7 +6563,10 @@
     "e": {
      "casse": 2,
      "kml": -1
-    }
+    },
+    "dove": "chiuso",
+    "doveNota": "serve un tetto",
+    "officina": false
    },
    {
     "nome": "Gancio di traino",
@@ -6549,7 +6582,10 @@
     "e": {
      "gancio": true,
      "kml": 0
-    }
+    },
+    "dove": "motore",
+    "doveNota": "la bici ha il suo carrellino",
+    "officina": false
    },
    {
     "nome": "Verricello",
@@ -6564,7 +6600,10 @@
     "spazi": 1,
     "e": {
      "kml": 0
-    }
+    },
+    "dove": "nomoto",
+    "doveNota": "serve un mezzo pesante: non su bici e moto",
+    "officina": false
    },
    {
     "nome": "Assetto fuoristrada (sospensioni rialzate, gomme tassellate)",
@@ -6579,7 +6618,10 @@
     "spazi": 1,
     "e": {
      "kml": -1
-    }
+    },
+    "dove": "motore",
+    "doveNota": "non sulla bicicletta",
+    "officina": true
    },
    {
     "nome": "Cuccette nel vano",
@@ -6589,14 +6631,17 @@
     "cc": 2.0,
     "materiali": "2 legno, materassi",
     "peso": 40.0,
-    "effetto": "2 posti letto; con le grate (o un vano chiuso) e qualcuno di guardia, il riposo è **sicuro** invece che precario (cap. 12, §8.3)",
+    "effetto": "2 posti letto; con le grate (o un vano chiuso) e qualcuno di guardia, il riposo è sicuro invece che precario (cap. 12, §8.3)",
     "consumo": "—",
     "spazi": 1,
     "e": {
      "occupaCasse": 6,
      "letti": 2,
      "kml": 0
-    }
+    },
+    "dove": "vano",
+    "doveNota": "serve un vano chiuso: furgoni",
+    "officina": false
    },
    {
     "nome": "Motore insonorizzato (marmitta silenziata, pannelli fonoassorbenti)",
@@ -6606,13 +6651,16 @@
     "cc": 4.0,
     "materiali": "marmitta, 2 materiale fonoassorbente",
     "peso": 20.0,
-    "effetto": "il motore fa rumore **Normale** invece di **Forte** (cap. 12, §7)",
+    "effetto": "il motore fa rumore Normale invece di Forte (cap. 12, §7)",
     "consumo": "—",
     "spazi": 1,
     "e": {
      "rumore": "Normale",
      "kml": 0
-    }
+    },
+    "dove": "motore",
+    "doveNota": "serve un motore",
+    "officina": false
    },
    {
     "nome": "Luci schermate",
@@ -6627,7 +6675,10 @@
     "spazi": 0,
     "e": {
      "kml": 0
-    }
+    },
+    "dove": "motore",
+    "doveNota": "servono i fari",
+    "officina": false
    },
    {
     "nome": "Interruttore nascosto (antifurto)",
@@ -6642,7 +6693,10 @@
     "spazi": 0,
     "e": {
      "kml": 0
-    }
+    },
+    "dove": "motore",
+    "doveNota": "serve un avviamento",
+    "officina": false
    },
    {
     "nome": "Batteria supplementare e pannello solare",
@@ -6657,7 +6711,10 @@
     "spazi": 1,
     "e": {
      "kml": 0
-    }
+    },
+    "dove": "motore",
+    "doveNota": "serve un impianto elettrico",
+    "officina": false
    }
   ],
   "rimorchi": [
@@ -6709,6 +6766,724 @@
     "letti": 4,
     "valore": "Prezioso"
    }
+  ],
+  "modArmi": [
+   {
+    "nome": "Mazza chiodata",
+    "sezione": "Esempi di crafting",
+    "abilita": "Fabbricare",
+    "cc": 1.0,
+    "materiali": "",
+    "effetto": "chiodi su mazza da baseball o bastone: +1 danni e Lacerante",
+    "limiti": "",
+    "officina": false,
+    "add": [
+     "Lacerante"
+    ],
+    "toglie": [],
+    "danni": 1,
+    "lim": "impatto",
+    "nonConta": false
+   },
+   {
+    "nome": "Ascia rinforzata",
+    "sezione": "Esempi di crafting",
+    "abilita": "Fabbricare",
+    "cc": 2.0,
+    "materiali": "",
+    "effetto": "+1 danni e Straziante 1",
+    "limiti": "",
+    "officina": false,
+    "add": [
+     "Straziante 1"
+    ],
+    "toglie": [],
+    "danni": 1,
+    "lim": "ascia",
+    "nonConta": false
+   },
+   {
+    "nome": "Testa tranciatrice",
+    "sezione": "Esempi di crafting",
+    "abilita": "Fabbricare",
+    "cc": 3.0,
+    "materiali": "",
+    "effetto": "sega a motore su bastone: +3 danni e Lacerante per 10 attacchi",
+    "limiti": "",
+    "officina": false,
+    "add": [
+     "Lacerante"
+    ],
+    "toglie": [],
+    "danni": 3,
+    "lim": "mischia",
+    "nonConta": false
+   },
+   {
+    "nome": "Impugnatura in nastro o cuoio",
+    "sezione": "Armi da mischia e improprie (Fabbricare)",
+    "abilita": "Fabbricare",
+    "cc": 1.0,
+    "materiali": "nastro adesivo o cuoio",
+    "effetto": "Bilanciata 1, oppure toglie Sbilanciata 1",
+    "limiti": "",
+    "officina": false,
+    "add": [
+     "Bilanciata 1"
+    ],
+    "toglie": [],
+    "danni": 0,
+    "lim": "mischia",
+    "nonConta": false
+   },
+   {
+    "nome": "Contrappeso",
+    "sezione": "Armi da mischia e improprie (Fabbricare)",
+    "abilita": "Fabbricare",
+    "cc": 2.0,
+    "materiali": "bulloni o piombo",
+    "effetto": "Bilanciata +1 (massimo Bilanciata 2)",
+    "limiti": "servono già l'impugnatura o Bilanciata 1",
+    "officina": false,
+    "add": [
+     "Bilanciata 1"
+    ],
+    "toglie": [],
+    "danni": 0,
+    "lim": "contrappeso",
+    "nonConta": false
+   },
+   {
+    "nome": "Affilatura da professionista",
+    "sezione": "Armi da mischia e improprie (Fabbricare)",
+    "abilita": "Fabbricare",
+    "cc": 2.0,
+    "materiali": "cote o mola",
+    "effetto": "Affilata",
+    "limiti": "solo lame (taglio o affondo)",
+    "officina": false,
+    "add": [
+     "Affilata"
+    ],
+    "toglie": [],
+    "danni": 0,
+    "lim": "lama",
+    "nonConta": false
+   },
+   {
+    "nome": "Filo spinato",
+    "sezione": "Armi da mischia e improprie (Fabbricare)",
+    "abilita": "Fabbricare",
+    "cc": 1.0,
+    "materiali": "filo spinato",
+    "effetto": "Brutale; senza guanti diventa anche Pericolosa",
+    "limiti": "solo armi da impatto",
+    "officina": false,
+    "add": [
+     "Brutale"
+    ],
+    "toglie": [],
+    "danni": 0,
+    "lim": "impatto",
+    "nonConta": false
+   },
+   {
+    "nome": "Testa appesantita",
+    "sezione": "Armi da mischia e improprie (Fabbricare)",
+    "abilita": "Fabbricare",
+    "cc": 2.0,
+    "materiali": "piombo, bulloni, catena",
+    "effetto": "Pesante 2, Lenta 1",
+    "limiti": "solo armi da impatto; si somma alla mazza chiodata",
+    "officina": false,
+    "add": [
+     "Pesante 2",
+     "Lenta 1"
+    ],
+    "toglie": [],
+    "danni": 0,
+    "lim": "impatto",
+    "nonConta": false
+   },
+   {
+    "nome": "Manico allungato",
+    "sezione": "Armi da mischia e improprie (Fabbricare)",
+    "abilita": "Fabbricare",
+    "cc": 1.0,
+    "materiali": "bastone o tubo",
+    "effetto": "Asta e Portata 2, Sbilanciata 1",
+    "limiti": "non su armi di taglia P",
+    "officina": false,
+    "add": [
+     "Asta",
+     "Portata 2",
+     "Sbilanciata 1"
+    ],
+    "toglie": [],
+    "danni": 0,
+    "lim": "nonP",
+    "nonConta": false
+   },
+   {
+    "nome": "Manico accorciato",
+    "sezione": "Armi da mischia e improprie (Fabbricare)",
+    "abilita": "Fabbricare",
+    "cc": 1.0,
+    "materiali": "—",
+    "effetto": "Agile e Veloce 1, -1 danni; perde Portata 2 e Asta",
+    "limiti": "",
+    "officina": false,
+    "add": [
+     "Agile",
+     "Veloce 1"
+    ],
+    "toglie": [
+     "Portata 2",
+     "Asta"
+    ],
+    "danni": -1,
+    "lim": "mischia",
+    "nonConta": false
+   },
+   {
+    "nome": "Gancio",
+    "sezione": "Armi da mischia e improprie (Fabbricare)",
+    "abilita": "Fabbricare",
+    "cc": 2.0,
+    "materiali": "gancio di ferro (officina portatile per saldarlo)",
+    "effetto": "Uncino",
+    "limiti": "",
+    "officina": true,
+    "add": [
+     "Uncino"
+    ],
+    "toglie": [],
+    "danni": 0,
+    "lim": "mischia",
+    "nonConta": false
+   },
+   {
+    "nome": "Laccio da polso",
+    "sezione": "Armi da mischia e improprie (Fabbricare)",
+    "abilita": "Fabbricare",
+    "cc": 1.0,
+    "materiali": "corda o cinghia",
+    "effetto": "chi prova a disarmarti ha -20%",
+    "limiti": "",
+    "officina": false,
+    "add": [],
+    "toglie": [],
+    "danni": 0,
+    "lim": "mischia",
+    "nonConta": false
+   },
+   {
+    "nome": "Mirino telescopico montato",
+    "sezione": "Armi da fuoco (Meccanica)",
+    "abilita": "Meccanica",
+    "cc": 1.0,
+    "materiali": "mirino telescopico (§5.1)",
+    "effetto": "Accurata",
+    "limiti": "fucili e carabine",
+    "officina": false,
+    "add": [
+     "Accurata"
+    ],
+    "toglie": [],
+    "danni": 0,
+    "lim": "fucCarab",
+    "nonConta": false
+   },
+   {
+    "nome": "Mirino semplice montato",
+    "sezione": "Armi da fuoco (Meccanica)",
+    "abilita": "Meccanica",
+    "cc": 1.0,
+    "materiali": "mirino semplice (§5.1)",
+    "effetto": "Calibrata",
+    "limiti": "pistole, fucili, balestre",
+    "officina": false,
+    "add": [
+     "Calibrata"
+    ],
+    "toglie": [],
+    "danni": 0,
+    "lim": "pistFucBal",
+    "nonConta": false
+   },
+   {
+    "nome": "Revisione completa",
+    "sezione": "Armi da fuoco (Meccanica)",
+    "abilita": "Meccanica",
+    "cc": 3.0,
+    "materiali": "olio, molle, pezzi di ricambio (officina portatile)",
+    "effetto": "toglie Deviazione 1",
+    "limiti": "armi vecchie o artigianali",
+    "officina": true,
+    "add": [],
+    "toglie": [
+     "Deviazione 1"
+    ],
+    "danni": 0,
+    "lim": "fuoco",
+    "nonConta": false
+   },
+   {
+    "nome": "Calcio accorciato o pieghevole",
+    "sezione": "Armi da fuoco (Meccanica)",
+    "abilita": "Meccanica",
+    "cc": 2.0,
+    "materiali": "—",
+    "effetto": "Agile, gittata -25%",
+    "limiti": "fucili e pistole mitragliatrici",
+    "officina": false,
+    "add": [
+     "Agile"
+    ],
+    "toglie": [],
+    "danni": 0,
+    "lim": "fucPM",
+    "nonConta": false
+   },
+   {
+    "nome": "Canne mozze",
+    "sezione": "Armi da fuoco (Meccanica)",
+    "abilita": "Meccanica",
+    "cc": 2.0,
+    "materiali": "seghetto",
+    "effetto": "Corto raggio, Agile, Molto imprecisa, gittata dimezzata",
+    "limiti": "fucili a pallettoni (la doppietta ha già la sua regola)",
+    "officina": false,
+    "add": [
+     "Corto raggio",
+     "Agile",
+     "Molto imprecisa"
+    ],
+    "toglie": [],
+    "danni": 0,
+    "lim": "pallettoni",
+    "nonConta": false
+   },
+   {
+    "nome": "Bipede o appoggio",
+    "sezione": "Armi da fuoco (Meccanica)",
+    "abilita": "Meccanica",
+    "cc": 1.0,
+    "materiali": "treppiede o sacchetto",
+    "effetto": "da fermo e appoggiato toglie Sbilanciata e dà +5% all'Attacco preciso",
+    "limiti": "fucili e mitragliatrice",
+    "officina": false,
+    "add": [],
+    "toglie": [],
+    "danni": 0,
+    "lim": "fucMitra",
+    "nonConta": false
+   },
+   {
+    "nome": "Silenziatore artigianale",
+    "sezione": "Armi da fuoco (Meccanica)",
+    "abilita": "Meccanica",
+    "cc": 2.0,
+    "materiali": "filtro dell'olio o bottiglia di plastica",
+    "effetto": "toglie Rumoroso per 5 colpi, poi è da rifare; l'arma è Imprecisa finché è montato",
+    "limiti": "pistole e carabine, non armi a pallettoni",
+    "officina": false,
+    "add": [
+     "Imprecisa"
+    ],
+    "toglie": [
+     "Rumoroso"
+    ],
+    "danni": 0,
+    "lim": "pistCarab",
+    "nonConta": false
+   },
+   {
+    "nome": "Attacco per baionetta",
+    "sezione": "Armi da fuoco (Meccanica)",
+    "abilita": "Meccanica",
+    "cc": 2.0,
+    "materiali": "anello o fascette (officina portatile)",
+    "effetto": "l'arma diventa Adatta alla baionetta",
+    "limiti": "fucili",
+    "officina": true,
+    "add": [
+     "Adatta alla baionetta"
+    ],
+    "toglie": [],
+    "danni": 0,
+    "lim": "fucile",
+    "nonConta": false
+   },
+   {
+    "nome": "Torcia montata",
+    "sezione": "Armi da fuoco (Meccanica)",
+    "abilita": "Meccanica",
+    "cc": 1.0,
+    "materiali": "torcia elettrica e fascette",
+    "effetto": "nessun malus per il buio entro 15 m davanti a te, ma ti vedono da lontano",
+    "limiti": "",
+    "officina": false,
+    "add": [],
+    "toglie": [],
+    "danni": 0,
+    "lim": "fuoco",
+    "nonConta": false
+   },
+   {
+    "nome": "Mirino a spilli",
+    "sezione": "Armi a distanza e da lancio (Fabbricare)",
+    "abilita": "Fabbricare",
+    "cc": 1.0,
+    "materiali": "spilli e plastica",
+    "effetto": "Calibrata",
+    "limiti": "archi",
+    "officina": false,
+    "add": [
+     "Calibrata"
+    ],
+    "toglie": [],
+    "danni": 0,
+    "lim": "arco",
+    "nonConta": false
+   },
+   {
+    "nome": "Frecce incendiarie (5)",
+    "sezione": "Armi a distanza e da lancio (Fabbricare)",
+    "abilita": "Fabbricare",
+    "cc": 1.0,
+    "materiali": "stoffa e alcool o benzina",
+    "effetto": "Infiammante 1 e Imprecisa; perdono Silenziosa quando bruciano",
+    "limiti": "frecce e dardi",
+    "officina": false,
+    "add": [],
+    "toglie": [],
+    "danni": 0,
+    "lim": "frecce",
+    "nonConta": true
+   },
+   {
+    "nome": "Punte da caccia (5)",
+    "sezione": "Armi a distanza e da lancio (Fabbricare)",
+    "abilita": "Fabbricare",
+    "cc": 1.0,
+    "materiali": "punte da caccia",
+    "effetto": "Affilata (vedi §14.2)",
+    "limiti": "frecce e dardi",
+    "officina": false,
+    "add": [],
+    "toglie": [],
+    "danni": 0,
+    "lim": "frecce",
+    "nonConta": true
+   },
+   {
+    "nome": "Stoppino migliorato",
+    "sezione": "Armi a distanza e da lancio (Fabbricare)",
+    "abilita": "Fabbricare",
+    "cc": 1.0,
+    "materiali": "stoffa trattata",
+    "effetto": "Ordigno difettoso solo con 99-100",
+    "limiti": "molotov e ordigni artigianali",
+    "officina": false,
+    "add": [],
+    "toglie": [],
+    "danni": 0,
+    "lim": "ordigno",
+    "nonConta": false
+   }
+  ],
+  "modArmature": [
+   {
+    "nome": "Rivestimento in copertoni",
+    "abilita": "Fabbricare",
+    "cc": 1.0,
+    "effetto": "copertoni su protezioni da moto o lamiera: +2 AD contro taglio",
+    "ad": 0,
+    "res": 0,
+    "peso": 0,
+    "add": [],
+    "lim": "motoLamiera"
+   },
+   {
+    "nome": "Armatura chiodata",
+    "abilita": "Fabbricare",
+    "cc": 1.0,
+    "effetto": "punte sull'armatura: 2 danni diretti dopo ogni colluttazione o divincolamento riusciti",
+    "ad": 0,
+    "res": 0,
+    "peso": 0,
+    "add": [],
+    "lim": ""
+   },
+   {
+    "nome": "Rinforzo: riviste e nastro adesivo",
+    "abilita": "Fabbricare",
+    "cc": 1.0,
+    "effetto": "+1 AD (massimo AD 3); dopo il primo colpo che supera la RES si toglie; +0,5 kg",
+    "ad": 1,
+    "res": 0,
+    "peso": 0.5,
+    "add": [],
+    "lim": "adMax3"
+   },
+   {
+    "nome": "Rinforzo: piastre d'acciaio cucite",
+    "abilita": "Fabbricare",
+    "cc": 2.0,
+    "effetto": "+1 AD e +1 RES; l'armatura diventa Rigida e Rumorosa; +1,5 kg",
+    "ad": 1,
+    "res": 1,
+    "peso": 1.5,
+    "add": [
+     "Rigida",
+     "Rumorosa"
+    ],
+    "lim": ""
+   },
+   {
+    "nome": "Rinforzo: maglia sotto",
+    "abilita": "Fabbricare",
+    "cc": 2.0,
+    "effetto": "+2 AD contro taglio e affondo; serve un pezzo di maglia d'acciaio; Rumorosa; +1,5 kg",
+    "ad": 0,
+    "res": 0,
+    "peso": 1.5,
+    "add": [
+     "Rumorosa"
+    ],
+    "lim": ""
+   },
+   {
+    "nome": "Rinforzo: piastra balistica",
+    "abilita": "Fabbricare",
+    "cc": 2.0,
+    "effetto": "vedi Piastra balistica (§7.2); solo su Antiproiettile",
+    "ad": 1,
+    "res": 1,
+    "peso": 3,
+    "add": [
+     "Rigida"
+    ],
+    "lim": "antiproiettile"
+   }
+  ],
+  "qualita": [
+   {
+    "nome": "Accurata",
+    "x": false
+   },
+   {
+    "nome": "Adatta (cosa)",
+    "x": false
+   },
+   {
+    "nome": "Affilata",
+    "x": false
+   },
+   {
+    "nome": "Aggancio",
+    "x": false
+   },
+   {
+    "nome": "Agile",
+    "x": false
+   },
+   {
+    "nome": "Assordante",
+    "x": false
+   },
+   {
+    "nome": "Asta",
+    "x": false
+   },
+   {
+    "nome": "Bilanciata",
+    "x": true
+   },
+   {
+    "nome": "Brutale",
+    "x": false
+   },
+   {
+    "nome": "Calibrata",
+    "x": false
+   },
+   {
+    "nome": "Concussiva",
+    "x": true
+   },
+   {
+    "nome": "Corrosivo",
+    "x": true
+   },
+   {
+    "nome": "Corto raggio",
+    "x": false
+   },
+   {
+    "nome": "Deflagrazione",
+    "x": true
+   },
+   {
+    "nome": "Deviazione",
+    "x": true
+   },
+   {
+    "nome": "Difensiva",
+    "x": false
+   },
+   {
+    "nome": "Flessibile",
+    "x": false
+   },
+   {
+    "nome": "Folgorante",
+    "x": true
+   },
+   {
+    "nome": "Fragile",
+    "x": false
+   },
+   {
+    "nome": "Fumogena",
+    "x": true
+   },
+   {
+    "nome": "Getto",
+    "x": false
+   },
+   {
+    "nome": "Immobilizzante",
+    "x": true
+   },
+   {
+    "nome": "Imprecisa",
+    "x": false
+   },
+   {
+    "nome": "Indiretta",
+    "x": false
+   },
+   {
+    "nome": "Infiammante",
+    "x": true
+   },
+   {
+    "nome": "Ingombrante",
+    "x": true
+   },
+   {
+    "nome": "Instabile",
+    "x": false
+   },
+   {
+    "nome": "Lacerante",
+    "x": false
+   },
+   {
+    "nome": "Lenta",
+    "x": true
+   },
+   {
+    "nome": "Maneggevole",
+    "x": false
+   },
+   {
+    "nome": "Micidiale",
+    "x": false
+   },
+   {
+    "nome": "Mortale",
+    "x": true
+   },
+   {
+    "nome": "Occultabile",
+    "x": false
+   },
+   {
+    "nome": "Ordigno difettoso",
+    "x": false
+   },
+   {
+    "nome": "Pericolosa",
+    "x": false
+   },
+   {
+    "nome": "Pesante",
+    "x": true
+   },
+   {
+    "nome": "Portata 2",
+    "x": false
+   },
+   {
+    "nome": "Preciso",
+    "x": true
+   },
+   {
+    "nome": "Raffica",
+    "x": true
+   },
+   {
+    "nome": "Rosata",
+    "x": false
+   },
+   {
+    "nome": "Rottura",
+    "x": false
+   },
+   {
+    "nome": "Rumoroso",
+    "x": false
+   },
+   {
+    "nome": "Sbilanciata",
+    "x": true
+   },
+   {
+    "nome": "Schiacciante",
+    "x": false
+   },
+   {
+    "nome": "Scudo da braccio",
+    "x": false
+   },
+   {
+    "nome": "Silenziosa",
+    "x": false
+   },
+   {
+    "nome": "Stancante",
+    "x": false
+   },
+   {
+    "nome": "Straziante",
+    "x": true
+   },
+   {
+    "nome": "Tossica",
+    "x": true
+   },
+   {
+    "nome": "Uncino",
+    "x": false
+   },
+   {
+    "nome": "Ustionante",
+    "x": true
+   },
+   {
+    "nome": "Veloce",
+    "x": true
+   }
+  ],
+  "qualitaArmature": [
+   "Morbida",
+   "Rigida",
+   "Rumorosa",
+   "Calda",
+   "Fragile"
   ],
   "elementi": [
    {

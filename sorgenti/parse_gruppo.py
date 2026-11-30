@@ -20,6 +20,64 @@ EFFETTI = {
     'Gancio di traino': {'gancio': True},
 }
 SENZA_SPAZIO = ('Luci schermate', 'Feritoie nelle portiere', 'Interruttore nascosto')
+# dove si può montare una modifica (cap. 11 §5): lettura del testo e del buon senso, spiegata nella scheda
+SENZA_MOTORE = 'Bicicletta'
+DOVE_MEZZO = {
+    'Rostro spartizombi': ('nomoto', 'serve un muso: non su bici e moto'),
+    'Paraurti rinforzato': ('nomoto', 'serve un paraurti: non su bici e moto'),
+    'Grate ai finestrini': ('chiuso', 'servono i finestrini: auto, furgoni, trattore'),
+    'Lamiere sulla carrozzeria': ('chiuso', 'serve una carrozzeria: auto, furgoni, trattore'),
+    'Feritoie nelle portiere': ('chiuso', 'servono le portiere: auto, furgoni, trattore'),
+    'Postazione di tiro sul tetto': ('cassone', 'torretta su pick-up o camion (furgoni)'),
+    'Lame laterali': ('motore', 'non sulla bicicletta'),
+    'Serbatoio supplementare': ('motore', 'serve un serbatoio'),
+    'Portapacchi o box sul tetto': ('chiuso', 'serve un tetto'),
+    'Gancio di traino': ('motore', 'la bici ha il suo carrellino'),
+    'Verricello': ('nomoto', 'serve un mezzo pesante: non su bici e moto'),
+    'Assetto fuoristrada': ('motore', 'non sulla bicicletta'),
+    'Cuccette nel vano': ('vano', 'serve un vano chiuso: furgoni'),
+    'Motore insonorizzato': ('motore', 'serve un motore'),
+    'Luci schermate': ('motore', 'servono i fari'),
+    'Interruttore nascosto': ('motore', 'serve un avviamento'),
+    'Batteria supplementare e pannello solare': ('motore', 'serve un impianto elettrico'),
+}
+# modifiche alle armi (cap. 7 §20.4 e §20.3): qualità che aggiungono o tolgono, danni, dove si montano
+EFF_ARMI = {
+    'Impugnatura in nastro o cuoio': {'add': ['Bilanciata 1'], 'lim': 'mischia'},
+    'Contrappeso': {'add': ['Bilanciata 1'], 'lim': 'contrappeso'},
+    'Affilatura da professionista': {'add': ['Affilata'], 'lim': 'lama'},
+    'Filo spinato': {'add': ['Brutale'], 'lim': 'impatto'},
+    'Testa appesantita': {'add': ['Pesante 2', 'Lenta 1'], 'lim': 'impatto'},
+    'Manico allungato': {'add': ['Asta', 'Portata 2', 'Sbilanciata 1'], 'lim': 'nonP'},
+    'Manico accorciato': {'add': ['Agile', 'Veloce 1'], 'toglie': ['Portata 2', 'Asta'], 'danni': -1, 'lim': 'mischia'},
+    'Gancio': {'add': ['Uncino'], 'lim': 'mischia'},
+    'Laccio da polso': {'lim': 'mischia'},
+    'Mirino telescopico montato': {'add': ['Accurata'], 'lim': 'fucCarab'},
+    'Mirino semplice montato': {'add': ['Calibrata'], 'lim': 'pistFucBal'},
+    'Revisione completa': {'toglie': ['Deviazione 1'], 'lim': 'fuoco'},
+    'Calcio accorciato o pieghevole': {'add': ['Agile'], 'lim': 'fucPM'},
+    'Canne mozze': {'add': ['Corto raggio', 'Agile', 'Molto imprecisa'], 'lim': 'pallettoni'},
+    'Bipede o appoggio': {'lim': 'fucMitra'},
+    'Silenziatore artigianale': {'add': ['Imprecisa'], 'toglie': ['Rumoroso'], 'lim': 'pistCarab'},
+    'Attacco per baionetta': {'add': ['Adatta alla baionetta'], 'lim': 'fucile'},
+    'Torcia montata': {'lim': 'fuoco'},
+    'Mirino a spilli': {'add': ['Calibrata'], 'lim': 'arco'},
+    'Frecce incendiarie (5)': {'lim': 'frecce', 'nonConta': True},
+    'Punte da caccia (5)': {'lim': 'frecce', 'nonConta': True},
+    'Stoppino migliorato': {'lim': 'ordigno'},
+    'Mazza chiodata': {'add': ['Lacerante'], 'danni': 1, 'lim': 'impatto'},
+    'Ascia rinforzata': {'add': ['Straziante 1'], 'danni': 1, 'lim': 'ascia'},
+    'Testa tranciatrice': {'add': ['Lacerante'], 'danni': 3, 'lim': 'mischia'},
+}
+EFF_ARMATURE = {
+    'Rinforzo: riviste e nastro adesivo': {'ad': 1, 'peso': 0.5, 'lim': 'adMax3'},
+    "Rinforzo: piastre d'acciaio cucite": {'ad': 1, 'res': 1, 'peso': 1.5, 'add': ['Rigida', 'Rumorosa']},
+    'Rinforzo: maglia sotto': {'peso': 1.5, 'add': ['Rumorosa']},
+    'Rinforzo: piastra balistica': {'ad': 1, 'res': 1, 'peso': 3, 'add': ['Rigida'], 'lim': 'antiproiettile'},
+    'Rivestimento in copertoni': {'lim': 'motoLamiera'},
+    'Armatura chiodata': {},
+    'Doppiofondo': None,
+}
 
 def gruppo(MD, avvisi):
     leggi = lambda f: open(os.path.join(MD, 'manuale', f), encoding='utf8').read()
@@ -68,7 +126,7 @@ def gruppo(MD, avvisi):
                 if '+1 Instabilità' in c['Consumo']: e['instab'] = e.get('instab', 0) or 1
                 if 'velocità massima -¼' in c['Consumo']: e['vel'] = 0.75
                 mod.append({'nome': nome, 'breve': breve, 'sezione': re.sub(r'^[\d.]+\s*', '', sez), 'abilita': c['Abilità'], 'cc': _num(c['CC']), 'materiali': c['Materiali'],
-                            'peso': _num(c['Peso']), 'effetto': c['Effetto'], 'consumo': c['Consumo'], 'spazi': 0 if breve in SENZA_SPAZIO else 1, 'e': e})
+                            'peso': _num(c['Peso']), 'effetto': _pulisci(c['Effetto']), 'consumo': c['Consumo'], 'spazi': 0 if breve in SENZA_SPAZIO else 1, 'e': e})
     if len(mod) != 19: avvisi.append('Modifiche ai veicoli: trovate %d' % len(mod))
     d['modifiche'] = mod
     rim = []
@@ -79,6 +137,34 @@ def gruppo(MD, avvisi):
                 rim.append({'nome': r[0], 'carico': _num(r[1]), 'casse': _num(r[2]), 'peso': _num(r[3]), 'effetto': ef, 'instab': int(ins.group(1)) if ins else 0, 'kml': -int(kml.group(1)) if kml else 0,
                             'vel': int(vel.group(1)) if vel else 0, 'letti': int(letti.group(1)) if letti else 0, 'valore': r[5]})
     d['rimorchi'] = rim
+    for x in mod:
+        dv = DOVE_MEZZO.get(x['breve'])
+        x['dove'], x['doveNota'] = dv if dv else ('', '')
+        x['officina'] = 'officina' in x['materiali']
+    # modifiche alle armi e alle armature (cap. 7 §20.3-20.4)
+    ma, mar = [], []
+    for sez, ints, righe in _tabelle(c7):
+        if ints[:2] == ['Modifica', 'CC']:
+            abil = 'Meccanica' if 'Meccanica' in sez else 'Fabbricare'
+            for r in righe:
+                c = dict(zip(ints, r)); e = EFF_ARMI.get(r[0], {})
+                ma.append({'nome': r[0], 'sezione': re.sub(r'^[\d.]+\s*', '', sez), 'abilita': abil, 'cc': _num(c['CC']), 'materiali': c['Materiale'], 'effetto': _pulisci(c['Effetto']), 'limiti': c.get('Limiti', ''),
+                           'officina': 'officina' in c['Materiale'], 'add': e.get('add', []), 'toglie': e.get('toglie', []), 'danni': e.get('danni', 0), 'lim': e.get('lim', ''), 'nonConta': e.get('nonConta', False)})
+        if ints[:2] == ['Lavoro', 'CC']:
+            for r in righe:
+                if r[0] in EFF_ARMI:
+                    e = EFF_ARMI[r[0]]
+                    ma.append({'nome': r[0], 'sezione': 'Esempi di crafting', 'abilita': 'Fabbricare', 'cc': _num(r[1]), 'materiali': '', 'effetto': _pulisci(r[2]), 'limiti': '', 'officina': False,
+                               'add': e.get('add', []), 'toglie': e.get('toglie', []), 'danni': e.get('danni', 0), 'lim': e.get('lim', ''), 'nonConta': False})
+                elif EFF_ARMATURE.get(r[0]) is not None:
+                    e = EFF_ARMATURE[r[0]]
+                    mar.append({'nome': r[0], 'abilita': 'Fabbricare', 'cc': _num(r[1]), 'effetto': _pulisci(r[2]), 'ad': e.get('ad', 0), 'res': e.get('res', 0), 'peso': e.get('peso', 0), 'add': e.get('add', []), 'lim': e.get('lim', '')})
+    if len(ma) != 25: avvisi.append('Modifiche alle armi: trovate %d' % len(ma))
+    if len(mar) != 6: avvisi.append('Modifiche alle armature: trovate %d' % len(mar))
+    d['modArmi'], d['modArmature'] = ma, mar
+    sez8 = c7.split('# 8. Proprietà delle armi')[1].split('\n# 9.')[0]
+    d['qualita'] = [{'nome': re.sub(r'\s*X$', '', q.split(' / ')[0]).strip(), 'x': q.endswith(' X')} for q in re.findall(r'^\*\*([^*]+?)\*\*:', sez8, re.M)]
+    d['qualitaArmature'] = ['Morbida', 'Rigida', 'Rumorosa', 'Calda', 'Fragile']
     # rifugio: elementi, edifici, opere, trappole, pressione, Attenzione (cap. 12)
     for sez, ints, righe in _tabelle(c12):
         if ints[:2] == ['Elemento', 'RES']:

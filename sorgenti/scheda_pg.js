@@ -259,18 +259,22 @@ function tabComb(box) {
       var max = k.zone[i].pr;
       return '<tr' + (z.pr <= 0 ? ' class="ko"' : '') + '><td class="mono">' + CIFRE_PG[i] + '</td><td>' + ZONE_PG[i] + (z.pr <= 0 ? '<div class="nota ko" style="font-size:.72rem">' + MALUS_ZONA[i] + '</div>' : '') + '</td>' +
         '<td><span class="pf"><button class="tondo" data-pr="' + i + ':-1" aria-label="Togli 1 PR">−</button><b class="val">' + z.pr + '/' + max + '</b><button class="tondo" data-pr="' + i + ':1" aria-label="Aggiungi 1 PR">+</button></span></td>' +
-        '<td style="min-width:150px"><select data-arm="' + i + '" aria-label="Armatura ' + ZONE_PG[i] + '"><option value="">nessuna</option>' + arm.map(function (n) { return '<option' + (n === z.arm ? ' selected' : '') + '>' + esc(n) + '</option>'; }).join('') + '</select>' + (z.arm ? '<div class="nota" style="font-size:.72rem">' + (z.prop ? esc(z.prop) + ' · ' : '') + fmt(num((trovaCat(z.arm) || { campi: {} }).campi.Peso) * M.UNITA_ZONA[i]) + ' kg</div>' : '') + '</td>' +
+        '<td style="min-width:150px"><select data-arm="' + i + '" aria-label="Armatura ' + ZONE_PG[i] + '"><option value="">nessuna</option>' + arm.map(function (n) { return '<option' + (n === z.arm ? ' selected' : '') + '>' + esc(n) + '</option>'; }).join('') + '</select>' + (z.arm ? '<div class="nota" style="font-size:.72rem">' + (z.prop ? esc(z.prop) + ' · ' : '') + fmt((num((trovaCat(z.arm) || { campi: {} }).campi.Peso) + modFatte(z).reduce(function (s, x) { return s + num(x.peso); }, 0)) * M.UNITA_ZONA[i]) + ' kg' + (modFatte(z).length ? ' · ' + modFatte(z).length + ' mod.' : '') + '</div>' : '') + '</td>' +
         '<td class="mono">' + (z.ad || '—') + '</td><td>' + (z.resMax ? '<span class="pf"><button class="tondo" data-res="' + i + ':-1" aria-label="Togli 1 RES">−</button><b class="val">' + z.res + '/' + z.resMax + '</b><button class="tondo" data-res="' + i + ':1" aria-label="Aggiungi 1 RES">+</button></span>' : '—') + '</td></tr>';
     }).join('') + '</tbody></table></div><div class="nota">Bonus ai danni per zona: arti +1, torso +2, ventre +3, testa +4. Le armature scelte qui compaiono nell\'equipaggiamento con il loro peso.</div></div>' +
+    (p.zone.some(function (z) { return z.arm; }) ? '<details class="pann" id="arm-mod"' + (SCH.armMod ? ' open' : '') + '><summary style="cursor:pointer"><b>Modifiche alle armature</b> <span class="nota">rinforzi, rivestimenti, personalizzate</span></summary><div class="stack" style="margin-top:8px">' +
+      p.zone.map(function (z, i) { return z.arm ? '<div class="ogg">' + htmlModifiche(cfgZona(p, z, i, ZONE_PG[i], function () { tabComb(box); }), 'z' + i) + '</div>' : ''; }).join('') + '</div></details>' : '') +
     '<div class="pann stack"><div class="riga" style="justify-content:space-between"><h3 class="sez">Armi pronte</h3><div class="riga" style="gap:6px"><button class="btn picc" id="arma-cat">+ Dall\'equipaggiamento</button><button class="btn picc" id="arma-nuova">+ Arma</button></div></div><div id="armi" class="stack" style="gap:10px"></div>' +
     '<div class="nota">Rottura: quando la RES del bersaglio supera le lesioni dell\'arma, 1d10 ≤ differenza → -1 RES. Ogni RES persa dà -10% a colpire.</div></div>';
   $$('[data-pr]', box).forEach(function (b) { b.onclick = function () { var x = b.dataset.pr.split(':'); p.zone[+x[0]].pr += +x[1]; salva(); tabComb(box); }; });
+  var cfgZ = {}; p.zone.forEach(function (z, i) { if (z.arm) cfgZ['z' + i] = cfgZona(p, z, i, ZONE_PG[i], function () { tabComb(box); }); }); legaModifiche(box, cfgZ);
+  if ($('#arm-mod')) $('#arm-mod').ontoggle = function () { SCH.armMod = this.open; };
   $$('[data-tacca]', box).forEach(function (b) { b.onclick = function () { var x = b.dataset.tacca.split(':'), n = +x[1], max = R0[x[0]]; rd[x[0]] = rd[x[0]] === max - n + 1 ? max - n : max - n + 1; salva(); tabComb(box); }; });
   $('#nuovo-round').onclick = function () { p.round = { sa: 0, sr: 0 }; salva(); tabComb(box); };
   $$('[data-res]', box).forEach(function (b) { b.onclick = function () { var x = b.dataset.res.split(':'), z = p.zone[+x[0]]; z.res = Math.max(0, Math.min(z.resMax, z.res + +x[1])); salva(); tabComb(box); }; });
   $$('[data-arm]', box).forEach(function (s) { s.onchange = function () {
     var z = p.zone[+s.dataset.arm], a = SD.armature.filter(function (x) { return x.nome === s.value; })[0];
-    z.arm = s.value; z.ad = a ? +a.campi.AD : 0; z.resMax = a ? +a.campi.RES : 0; z.res = z.resMax;
+    z.arm = s.value; z.ad = a ? +a.campi.AD : 0; z.resMax = a ? +a.campi.RES : 0; z.res = z.resMax; z.mods = []; z.resPersa = 0;
     z.prop = a ? ['Morbida', 'Rigida', 'Rumorosa', 'Calda', 'Fragile'].filter(function (q) { return (a.campi.Note || '').indexOf(q) >= 0; }).join(', ') : '';
     salva(); tabComb(box);
   }; });
@@ -304,14 +308,19 @@ function disegnaArmi() {
     return '<div class="arma"><div class="riga" style="align-items:center;justify-content:space-between"><b style="font-size:1.05rem">' + esc(a.nome || 'Arma') + '</b><span class="mono" style="font-size:1.2rem"><b>' + M.percArma(p, k, a) + '%</b> · ' + esc(danni) + ' · ' + a.lesioni + ' les.</span></div>' +
       '<div class="riga" style="align-items:end;gap:6px"><label class="campo" style="flex:1 1 220px"><span>Dove · ' + (/^P:/.test(a.dove) ? 'prenderla costa 1 SA' : /^zaino:/.test(a.dove) ? 'prenderla costa 2 SA' : (a.dove === 'altrove' || /^mezzo:/.test(a.dove || '')) ? 'non ce l\'hai con te' : 'in mano o addosso') + '</span>' + selDove(p, a, true, 'data-adove="' + i + '"') + '</label>' + (a.caricatore ? '<button class="btn picc" data-ricarica="' + i + '">Ricarica</button>' : '') + '</div>' +
       '<div class="riga">' + campo('Nome', base + 'nome', { flex: '2 1 160px' }) + campo('Abilità', base + 'abilita', { select: ['Armi da Fuoco', 'Armi a Distanza', 'Armi da Mischia', 'Armi da Lotta'], flex: '1 1 140px' }) + campo('Mod %', base + 'mod', { num: true, flex: '0 1 70px' }) + '</div>' +
-      '<div class="riga">' + campo('Danni', base + 'danni', { flex: '1 1 80px' }) + campo('Bonus FOR', base + 'bonus', { select: [['no', 'nessuno'], ['meta', 'metà'], ['pieno', 'pieno']], flex: '1 1 90px' }) + campo('Lesioni', base + 'lesioni', { num: true, flex: '0 1 70px' }) + campo('Tipo', base + 'tipo', { flex: '1 1 90px' }) + campo('Gittata/Portata', base + 'gittata', { flex: '1 1 90px' }) + '</div>' +
+      '<div class="riga">' + campo(a.base ? 'Danni del profilo' : 'Danni', (a.base ? base + 'base.' : base) + 'danni', { flex: '1 1 80px' }) + campo('Bonus FOR', base + 'bonus', { select: [['no', 'nessuno'], ['meta', 'metà'], ['pieno', 'pieno']], flex: '1 1 90px' }) + campo('Lesioni', (a.base ? base + 'base.' : base) + 'lesioni', { num: true, flex: '0 1 70px' }) + campo('Tipo', base + 'tipo', { flex: '1 1 90px' }) + campo('Gittata/Portata', base + 'gittata', { flex: '1 1 90px' }) + '</div>' +
       '<div class="riga" style="align-items:end">' + campo('Caricatore', base + 'caricatore', { flex: '1 1 120px' }) +
       '<div class="campo"><span>Colpi</span><span class="pf"><button class="tondo" data-colpi="' + i + ':-1" aria-label="Spara un colpo">−</button><b class="val">' + (a.colpi || 0) + '</b><button class="tondo" data-colpi="' + i + ':1" aria-label="Aggiungi un colpo">+</button></span></div>' +
       '<div class="campo"><span>RES</span><span class="pf"><button class="tondo" data-ares="' + i + ':-1" aria-label="Togli 1 RES">−</button><b class="val">' + a.res + '/' + a.resMax + '</b><button class="tondo" data-ares="' + i + ':1" aria-label="Aggiungi 1 RES">+</button></span></div>' +
-      campo('RES max', base + 'resMax', { num: true, flex: '0 1 70px' }) + campo('Utilizzo', base + 'utilizzo', { select: ['Semplice', 'Complesso', 'Ostico', ''], flex: '0 1 110px' }) + '</div>' +
-      '<div class="riga">' + campo('Qualità e proprietà', base + 'qualita', { flex: '2 1 200px' }) + campo('Modifiche (max 2)', base + 'modifiche', { flex: '1 1 160px' }) + '<div class="campo" style="justify-content:end"><button class="btn picc rischio" data-togli-arma="' + i + '">Togli</button></div></div></div>';
+      campo('RES max', (a.base ? base + 'base.' : base) + 'resMax', { num: true, flex: '0 1 70px' }) + campo('Utilizzo', base + 'utilizzo', { select: ['Semplice', 'Complesso', 'Ostico', ''], flex: '0 1 110px' }) + '</div>' +
+      '<div class="riga">' + campo(a.base ? 'Qualità del profilo' : 'Qualità e proprietà', (a.base ? base + 'base.' : base) + 'qualita', { flex: '2 1 200px' }) + '<div class="campo" style="justify-content:end"><button class="btn picc rischio" data-togli-arma="' + i + '">Togli</button></div></div>' +
+      (a.base ? '<div class="nota">Con le modifiche: <b>' + esc(a.danni) + '</b> · ' + a.lesioni + ' lesioni · RES ' + a.resMax + ' · ' + esc(a.qualita || 'nessuna qualità') + '</div>' : '') +
+      '<div class="pann" style="padding:8px">' + htmlModifiche(cfgArma(p, a, disegnaArmi), 'a' + i) + '</div></div>';
   }).join('') : '<p class="vuoto">Nessuna arma pronta.</p>';
-  legaCampi(box, function (el) { if (!/nome$|qualita$|modifiche$|tipo$|gittata$|caricatore$/.test(el.dataset.k)) disegnaArmi(); });
+  legaCampi(box, function (el) { var x = /^armi\.(\d+)\.base\./.exec(el.dataset.k); if (x) { ricalcolaArma(p.armi[+x[1]]); salva(); } if (!/nome$|qualita$|modifiche$|tipo$|gittata$|caricatore$/.test(el.dataset.k)) disegnaArmi(); });
+  var cfgs = {}; p.armi.forEach(function (a, i) { cfgs['a' + i] = cfgArma(p, a, disegnaArmi); }); legaModifiche(box, cfgs);
+  $$('[data-aoff]', box).forEach(function (c) { c.onchange = function () { p.armi[+c.dataset.aoff].officina = c.checked; salva(); disegnaArmi(); }; });
+  $$('[data-aprof]', box).forEach(function (s) { s.onchange = function () { p.armi[+s.dataset.aprof].modProfilo = +s.value; salva(); disegnaArmi(); }; });
   $$('[data-colpi]', box).forEach(function (b) { b.onclick = function () { var x = b.dataset.colpi.split(':'), a = p.armi[+x[0]]; a.colpi = Math.max(0, (a.colpi || 0) + +x[1]); salva(); disegnaArmi(); }; });
   $$('[data-ares]', box).forEach(function (b) { b.onclick = function () { var x = b.dataset.ares.split(':'), a = p.armi[+x[0]]; a.res = Math.max(0, Math.min(a.resMax, a.res + +x[1])); salva(); disegnaArmi(); }; });
   $$('[data-togli-arma]', box).forEach(function (b) { b.onclick = function () { p.armi.splice(+b.dataset.togliArma, 1); salva(); disegnaArmi(); }; });
@@ -351,7 +360,7 @@ function armaDaCatalogo(it) {
   var abil = c['Abilità'] ? (/lotta/i.test(c['Abilità']) ? 'Armi da Lotta' : 'Armi da Mischia') : /fuoco/.test(sez) ? 'Armi da Fuoco' : 'Armi a Distanza';
   var grande = c.Taglia === 'G' || c.Taglia === 'MG', car = String(c.Caricatore || '').replace(/\*/g, '');
   return { nome: it.nome, abilita: abil, mod: 0, danni: c.Danni || '', bonus: abil === 'Armi da Mischia' || abil === 'Armi da Lotta' ? (grande ? 'pieno' : 'meta') : 'no', lesioni: num(c.Les), tipo: c.Tipo || '',
-    gittata: c['Gittata (m)'] || '', caricatore: car, colpi: parseInt(car, 10) || 0, res: num(c.Res), resMax: num(c.Res), utilizzo: c.Utilizzo || '', qualita: c.Speciale || '', modifiche: '',
+    gittata: c['Gittata (m)'] || '', caricatore: car, colpi: parseInt(car, 10) || 0, res: num(c.Res), resMax: num(c.Res), cc: num(c.CC) || 1, utilizzo: c.Utilizzo || '', qualita: c.Speciale || '', modifiche: '',
     taglia: c.Taglia || 'M', peso: num(c.Peso), dove: 'mano' };
 }
 // porta le schede vecchie (elenchi a testo libero) al nuovo inventario

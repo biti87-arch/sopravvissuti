@@ -346,15 +346,16 @@
   }
   // armatura indossata: unità per zona (braccia 1, gambe 2, torso 3, ventre 1, testa 1)
   var UNITA_ZONA = [1, 1, 2, 2, 3, 1, 1];
+  function modFatte(o) { return (o.mods || []).filter(function (x) { return x.stato === 'fatta'; }); }
   function pesoArmatura(zone, trova) {
     var tot = 0, righe = [];
-    (zone || []).forEach(function (z, i) { var a = z.arm && trova(z.arm); if (!a) return; var w = numero(a.campi.Peso) * UNITA_ZONA[i]; tot += w; righe.push({ zona: i, nome: a.nome, unita: UNITA_ZONA[i], peso: w }); });
+    (zone || []).forEach(function (z, i) { var a = z.arm && trova(z.arm); if (!a) return; var w = (numero(a.campi.Peso) + modFatte(z).reduce(function (s, x) { return s + numero(x.peso); }, 0)) * UNITA_ZONA[i]; tot += w; righe.push({ zona: i, nome: a.nome, unita: UNITA_ZONA[i], peso: w }); });
     return { tot: Math.round(tot * 10) / 10, righe: righe };
   }
   // malus delle armature: Rigida -5% Atletica e Furtività per zona coperta oltre la seconda (max -15%); Rumorosa -10% Furtività per muoversi
   function malusArmatura(zone, trova) {
     var rig = 0, rum = false;
-    (zone || []).forEach(function (z) { var a = z.arm && trova(z.arm); if (!a) return; var n = a.campi.Note || ''; if (/Rigida/.test(n)) rig++; if (/Rumorosa/.test(n)) rum = true; });
+    (zone || []).forEach(function (z) { var a = z.arm && trova(z.arm); if (!a) return; var n = (a.campi.Note || '') + ' ' + modFatte(z).map(function (x) { return (x.add || []).join(' '); }).join(' '); if (/Rigida/.test(n)) rig++; if (/Rumorosa/.test(n)) rum = true; });
     return { rigida: -Math.min(15, Math.max(0, rig - 2) * 5), rumorosa: rum ? -10 : 0 };
   }
   // SA, SR e Movimento del round con i malus di peso, fatica, Morbo e armature
@@ -374,17 +375,22 @@
   function calcolaMezzo(m, G, opz) {
     opz = opz || {};
     var v = (G.veicoli || []).filter(function (x) { return x.nome === m.tipo; })[0]; if (!v) return null;
-    var mods = (m.modifiche || []).map(function (n) { return G.modifiche.filter(function (x) { return x.nome === n || x.breve === n; })[0]; }).filter(Boolean);
+    var tutte = (m.modifiche || []).map(function (n) {
+      if (typeof n === 'string') { var c = G.modifiche.filter(function (x) { return x.nome === n || x.breve === n; })[0]; return c && { def: c, fatta: true }; }
+      var d = n.custom ? n : G.modifiche.filter(function (x) { return x.nome === n.nome || x.breve === n.nome; })[0]; return d && { def: d, fatta: n.stato === 'fatta' };
+    }).filter(Boolean);
+    var mods = tutte.filter(function (x) { return x.fatta; }).map(function (x) { return x.def; });
     var r = { base: v, str: v.str, res: v.res, instab: v.instab, kml: v.kml, vel: v.vel, serbatoio: v.serbatoio, posti: v.posti, fortuna: v.fortuna, casse: v.casse,
       carico: v.carico, spazi: v.spazi, spaziUsati: 0, pesoMod: 0, rumore: v.rumore, grate: false, gancio: false, letti: 0, copertura: 0, note: [], avvisi: [] };
     if (m.sediliAbbattuti && v.nome === 'Utilitaria') { r.posti = 2; r.fortuna = 0; r.casse = 8; }
     mods.forEach(function (x) {
-      var e = x.e || {}; r.spaziUsati += x.spazi; r.pesoMod += x.peso;
+      var e = x.e || {}; r.pesoMod += numero(x.peso);
       if (e.str) r.str += e.str; if (e.res) r.res += e.res; if (e.instab) r.instab += e.instab; if (e.kml) r.kml += e.kml;
       if (e.vel) r.vel = Math.round(r.vel * e.vel); if (e.serbatoio) r.serbatoio = Math.round(r.serbatoio * e.serbatoio);
       if (e.casse) r.casse += e.casse; if (e.occupaCasse) r.casse -= e.occupaCasse; if (e.rumore) r.rumore = e.rumore;
       if (e.grate) r.grate = true; if (e.gancio) r.gancio = true; if (e.letti) r.letti += e.letti; if (e.copertura) r.copertura = e.copertura;
     });
+    tutte.forEach(function (x) { r.spaziUsati += numero(x.def.spazi); });
     if (r.spaziUsati > r.spazi) r.avvisi.push('Spazi di modifica superati: ' + r.spaziUsati + ' su ' + r.spazi);
     r.carico = Math.max(0, r.carico - r.pesoMod);
     var rim = m.rimorchio && m.agganciato ? (G.rimorchi || []).filter(function (x) { return x.nome === m.rimorchio; })[0] : null;
@@ -451,6 +457,89 @@
     return { pressione: p, zombi: z, righe: righe, tot: tot, regge: null };
   }
   function attenzione(base, mods) { return Math.max(0, Math.min(6, base + (mods || []).reduce(function (s, x) { return s + x; }, 0))); }
+
+  // ---------------------------------------------------------------- modifiche e crafting (cap. 7 §20, cap. 11 §4)
+  // CC massimo = doppio del grado: Inesperto 2, Addestrato 4, Esperto 6, Specialista 8, Leggendario 10
+  function ccMaxGrado(g) { return 2 * ((g == null ? 0 : g) + 1); }
+  // CC finale di una modifica: il maggiore fra quello della modifica e metà di quello dell'oggetto; ore = CC (metà in fretta); kit = metà del CC
+  function lavoroMod(cc, ccOggetto, fretta) {
+    var c = Math.max(numero(cc), Math.ceil(numero(ccOggetto) / 2));
+    return { cc: c, ore: fretta ? Math.ceil(c / 2) : c, usi: Math.ceil(c / 2) };
+  }
+  function esitoLavoro(es, fretta) { return { fatta: !!es.riuscito, perdeRes: !!es.fallCritico || (!!fretta && !es.riuscito) }; }
+  var OPPOSTE = { Bilanciata: 'Sbilanciata', Sbilanciata: 'Bilanciata', Calibrata: 'Imprecisa', Imprecisa: 'Calibrata', Preciso: 'Deviazione', Deviazione: 'Preciso', Silenziosa: 'Rumoroso', Rumoroso: 'Silenziosa' };
+  var CUMULABILI = { Bilanciata: 2 };
+  function leggiQualita(testo) {
+    return String(testo || '').split(/\s*[,;]\s*/).filter(Boolean).map(function (t) {
+      var m = /^([A-ZÀ-Ý][A-Za-zÀ-ÿ' ]*?)(?:\s+(\d+))?$/.exec(t.trim());
+      return m ? { nome: m[1], x: m[2] ? +m[2] : null } : { nome: null, testo: t.trim() };
+    });
+  }
+  function scriviQualita(l) { return l.map(function (q) { return q.nome ? q.nome + (q.x != null ? ' ' + q.x : '') : q.testo; }).join(', '); }
+  // qualità dopo le modifiche: le opposte si annullano, la stessa non si somma (Bilanciata fino a 2)
+  function applicaQualita(base, mods) {
+    var l = leggiQualita(base), trova = function (n) { for (var i = 0; i < l.length; i++) if (l[i].nome === n) return i; return -1; };
+    (mods || []).forEach(function (md) {
+      (md.toglie || []).forEach(function (q) { var Q = leggiQualita(q)[0], i = Q && trova(Q.nome); if (!Q || i < 0) return; if (l[i].x != null && Q.x != null && l[i].x > Q.x) l[i].x -= Q.x; else l.splice(i, 1); });
+      (md.add || []).forEach(function (q) {
+        var Q = leggiQualita(q)[0]; if (!Q || !Q.nome) return;
+        var j = OPPOSTE[Q.nome] ? trova(OPPOSTE[Q.nome]) : -1;
+        if (j >= 0) {
+          if (l[j].x != null && Q.x != null) { var r = Math.min(l[j].x, Q.x); l[j].x -= r; Q.x -= r; if (l[j].x <= 0) l.splice(j, 1); if (Q.x <= 0) return; }
+          else { l.splice(j, 1); return; }
+        }
+        var i = trova(Q.nome);
+        if (i >= 0) { if (CUMULABILI[Q.nome] && Q.x != null) l[i].x = Math.min(CUMULABILI[Q.nome], (l[i].x || 0) + Q.x); return; }
+        l.push(Q);
+      });
+    });
+    return scriviQualita(l);
+  }
+  function danniPiu(d, n) {
+    n = numero(n); if (!n) return d;
+    var m = /^(\d*d\d+)([+-]\d+)?$/.exec(String(d || '').replace(/\s/g, ''));
+    if (!m) return d + (n > 0 ? ' +' : ' ') + n;
+    var k = (m[2] ? +m[2] : 0) + n; return m[1] + (k > 0 ? '+' + k : k < 0 ? String(k) : '');
+  }
+  // dove si monta una modifica d'arma: '' = va bene, altrimenti il motivo
+  function limiteModArma(lim, a, mods) {
+    var ab = a.abilita || '', tipo = a.tipo || '', nome = a.nome || '', mis = /Mischia|Lotta/.test(ab), fuoco = ab === 'Armi da Fuoco';
+    var pallet = /pompa|cal\. ?1[02]|pallettoni/i.test(nome) && !/Doppietta/i.test(nome);
+    var ok = {
+      mischia: [mis, 'solo armi da mischia o improprie'],
+      lama: [mis && /taglio|affondo/i.test(tipo), 'solo lame (taglio o affondo)'],
+      impatto: [mis && /impatto/i.test(tipo), 'solo armi da impatto'],
+      nonP: [mis && a.taglia !== 'P', 'non su armi di taglia P'],
+      contrappeso: [mis && (/Bilanciata/.test(a.qualita || '') || (mods || []).some(function (x) { return /^Impugnatura/.test(x.nome); })), 'serve prima l\'impugnatura o Bilanciata 1'],
+      fuoco: [fuoco, 'solo armi da fuoco'],
+      fucCarab: [fuoco && /Fucile/.test(tipo), 'fucili e carabine'],
+      pistFucBal: [(fuoco && /Pistola|Fucile/.test(tipo)) || /Balestra/i.test(nome), 'pistole, fucili, balestre'],
+      fucPM: [fuoco && (/Fucile/.test(tipo) || /Pistola mitragliatrice|Mitraglietta/i.test(nome)), 'fucili e pistole mitragliatrici'],
+      pallettoni: [fuoco && pallet, 'fucili a pallettoni (la doppietta ha la sua regola)'],
+      fucMitra: [fuoco && (/Fucile/.test(tipo) || /^Mitragliatrice/i.test(nome)), 'fucili e mitragliatrice'],
+      pistCarab: [fuoco && (/Pistola/.test(tipo) || /Carabina/i.test(nome)) && !pallet, 'pistole e carabine, non armi a pallettoni'],
+      fucile: [fuoco && /Fucile/.test(tipo), 'solo fucili'],
+      arco: [/Arco/i.test(nome), 'solo archi'],
+      frecce: [/Arco|Balestra/i.test(nome), 'frecce e dardi: archi e balestre'],
+      ordigno: [/Molotov|Ordigno/i.test(nome), 'molotov e ordigni artigianali'],
+      ascia: [mis && /ascia|accetta/i.test(nome), 'solo asce']
+    }[lim];
+    return !ok || ok[0] ? '' : ok[1];
+  }
+  function limiteModArmatura(lim, z) {
+    if (lim === 'adMax3' && numero(z.ad) + 1 > 3) return 'massimo AD 3';
+    if (lim === 'antiproiettile' && !/Antiproiettile/.test(z.arm || '')) return 'solo su Antiproiettile';
+    if (lim === 'motoLamiera' && !/moto|Lamiera/i.test(z.arm || '')) return 'su protezioni da moto o lamiera';
+    return '';
+  }
+  function limiteModMezzo(dove, veicolo) {
+    var v = veicolo || '';
+    var ok = { motore: v !== 'Bicicletta', nomoto: !/^(Bicicletta|Moto)$/.test(v), chiuso: !/^(Bicicletta|Moto|Quad)$/.test(v), cassone: /pick-up|Furgone/.test(v), vano: /Furgone/.test(v) }[dove];
+    return ok === false ? 'non su questo mezzo' : '';
+  }
+  function maxModArma(officina) { return officina ? 3 : 2; }
+  function modContano(a) { return (a.mods || []).filter(function (x) { return !x.nonConta; }).length + numero(a.modProfilo); }
+
   function autonomia(scorte, persone) { var c = persone * 0.5; return { consumo: c, giorni: c ? Math.floor(scorte / c) : null }; }
 
   var M = {
@@ -465,7 +554,8 @@
     calcolaPG: calcolaPG, testAbilita: testAbilita, testCaratteristica: testCaratteristica, percArma: percArma, ingombro: ingombro, morbo: morbo, fineGiornata: fineGiornata,
     ARMI: ARMI, vociAbilita: vociAbilita, passiLiberiTotali: passiLiberiTotali, gradoFisso: gradoFisso, ricalcolaGradi: ricalcolaGradi, passiAbilita: passiAbilita,
     ORDINE_TAGLIE: ORDINE_TAGLIE, caselleOgg: caselleOgg, tipoContenitore: tipoContenitore, NOMI_SLOT: NOMI_SLOT, slotP: slotP, accettaP: accettaP, UNITA_ZONA: UNITA_ZONA, pesoArmatura: pesoArmatura, malusArmatura: malusArmatura, azioniRound: azioniRound,
-    CASELLE_CASSA: CASELLE_CASSA, calcolaMezzo: calcolaMezzo, FASCE_CARICO: FASCE_CARICO, riempiCasse: riempiCasse, pressioneDa: pressioneDa, minutiStrato: minutiStrato, assedio: assedio, attenzione: attenzione, autonomia: autonomia
+    CASELLE_CASSA: CASELLE_CASSA, calcolaMezzo: calcolaMezzo, FASCE_CARICO: FASCE_CARICO, riempiCasse: riempiCasse, pressioneDa: pressioneDa, minutiStrato: minutiStrato, assedio: assedio, attenzione: attenzione, autonomia: autonomia,
+    ccMaxGrado: ccMaxGrado, lavoroMod: lavoroMod, esitoLavoro: esitoLavoro, leggiQualita: leggiQualita, applicaQualita: applicaQualita, danniPiu: danniPiu, limiteModArma: limiteModArma, limiteModArmatura: limiteModArmatura, limiteModMezzo: limiteModMezzo, maxModArma: maxModArma, modContano: modContano
   };
   if (typeof module !== 'undefined' && module.exports) module.exports = M; else root.Motore = M;
 })(this);

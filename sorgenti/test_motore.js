@@ -106,6 +106,14 @@ var as = M.assedio(25, 1, [{ nome: 'Barricata', res: 2, str: 4 }, { nome: 'Porta
 eq([as.zombi, as.pressione, as.tot], [20, 2, 46], 'assedio: 20 al massimo sull\'accesso, uno spinge');
 eq(M.attenzione(5, [2, 2]), 6, 'Attenzione al massimo 6');
 eq(M.autonomia(10, 4).giorni, 5, 'scorte per 4 persone');
+// modifiche
+eq(M.applicaQualita('Lenta 1', [{ add: ['Bilanciata 1'] }, { add: ['Bilanciata 1'] }, { add: ['Bilanciata 1'] }]), 'Lenta 1, Bilanciata 2', 'Bilanciata fino a 2');
+eq(M.applicaQualita('Sbilanciata 1, Rumoroso', [{ add: ['Bilanciata 1'] }, { add: ['Imprecisa'], toglie: ['Rumoroso'] }]), 'Imprecisa', 'opposte si annullano');
+eq(M.danniPiu('1d6+1', 1), '1d6+2', 'danni +1'); eq(M.lavoroMod(1, 6).cc, 3, 'CC: metà di quello dell oggetto');
+eq(M.ccMaxGrado(1), 4, 'Addestrato CC 4'); eq(M.esitoLavoro({ riuscito: false }, true).perdeRes, true, 'in fretta: fallimento toglie RES');
+eq(M.limiteModArma('lama', { abilita: 'Armi da Mischia', tipo: 'impatto' }) !== '', true, 'affilatura solo sulle lame');
+eq(M.limiteModMezzo('vano', 'Utilitaria') !== '', true, 'cuccette solo nel furgone');
+eq(M.calcolaMezzo({ tipo: 'Furgone', modifiche: [{ nome: 'Rostro spartizombi', stato: 'lavoro' }, { custom: true, nome: 'X', spazi: 1, peso: 50, e: { str: 2 }, stato: 'fatta' }] }, G).str, M.calcolaMezzo({ tipo: 'Furgone' }, G).str + 2, 'solo le modifiche montate contano');
 // ricerca
 var ris = M.cercaRegole(D.regole, 'azione scatenante');
 eq(ris.length > 0 && ris[0].capitolo, 'c8', 'ricerca azione scatenante');

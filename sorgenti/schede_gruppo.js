@@ -34,7 +34,7 @@ function rifaiG(f) { var y = window.scrollY; salva(); f(); window.scrollTo(0, y)
 // ---------------------------------------------------------------- MEZZO
 function nuovoMezzo() {
   return { id: 'mz-' + uid(), nome: 'Nuovo mezzo', tipo: 'Utilitaria', modello: '', carburante: 'benzina', posizione: '', rifugio: '', chiavi: true, chiaviChi: '', str: null, res: null, litri: null, benzinaEta: '',
-    instabExtra: 0, guasti: [], finestrini: 'integri', modifiche: [], modStato: {}, rimorchio: '', agganciato: false, sediliAbbattuti: false, passeggeri: [], carico: [], casseDove: {}, note: '' };
+    instabExtra: 0, guasti: [], finestrini: 'integri', mods: [], rimorchio: '', agganciato: false, sediliAbbattuti: false, passeggeri: [], carico: [], casseDove: {}, note: '' };
 }
 // oggetti sul mezzo: quelli del mezzo e quelli che i personaggi ci hanno lasciato
 function oggMezzo(m) {
@@ -48,8 +48,9 @@ function calcM(m) {
   var ha = function (n) { return !!pg && JSON.stringify((pg.capacita || []).concat(pg.doti || [])).indexOf(n) >= 0; };
   var merci = oggMezzo(m).reduce(function (s, x) { return s + num(x.o.peso) * (x.o.qta == null || x.o.qta === '' ? 1 : num(x.o.qta)); }, 0);
   var persone = m.passeggeri.reduce(function (s, x) { return s + pesoPersona(x); }, 0);
-  var r = M.calcolaMezzo(Object.assign({}, m, { caricoBordo: Math.round(merci + persone) }), GD, { asfalto: ha('Asfalto Bruciato'), pilota: ha('Pilota Furioso') });
-  if (r) { r.merci = Math.round(merci * 10) / 10; r.persone = Math.round(persone); r.guida = guida; r.casseR = M.riempiCasse(oggMezzo(m).map(function (x) { return x.o; }), Math.max(0, r.casse)); }
+  migraModMezzo(m);
+  var r = M.calcolaMezzo(Object.assign({}, m, { modifiche: m.mods, caricoBordo: Math.round(merci + persone) }), GD, { asfalto: ha('Asfalto Bruciato'), pilota: ha('Pilota Furioso') });
+  if (r) { r.res = Math.max(0, r.res - num(m.resPersa)); r.merci = Math.round(merci * 10) / 10; r.persone = Math.round(persone); r.guida = guida; r.casseR = M.riempiCasse(oggMezzo(m).map(function (x) { return x.o; }), Math.max(0, r.casse)); }
   return r;
 }
 function spazioLiberoMezzo(m, escluso) {
@@ -91,7 +92,7 @@ function tabMezzo(box) {
       '<div class="nota">Dopo circa un anno la benzina invecchia: test di Meccanica per partire o -5 km/l.</div>' +
       '<div class="campo"><span>Guasti</span></div>' + elenco('guasti', [{ k: 'nome', label: 'Guasto' }, { k: 'note', label: 'Note' }]) + '</div>' +
     '<details class="pann"><summary style="cursor:pointer;font-weight:600">Promemoria guida</summary><ul class="nota" style="margin:6px 0;padding-left:18px"><li>A ogni turno la velocità cambia di ⅓ del massimo; 40 m a round ogni 30 km/h.</li><li>-5% alle azioni fisiche di tutti a bordo per ogni punto di Instabilità (adesso -' + r.instabCorsa * 5 + '%).</li><li>+1 Instabilità per ogni punto di Struttura perso (già contato). A 10 il mezzo si spegne.</li><li>Investire: +2 Instabilità per 1 round, danni pieni da metà velocità, doppi alla massima.</li><li>Posti di fortuna: -10% alle azioni fisiche; se il mezzo sbanda o investe, Riflessi [PRO] o si cade.</li></ul></details>';
-  legaCampi(box, function (el) { if (/^(tipo|sediliAbbattuti|rifugio)$/.test(el.dataset.k)) { if (el.dataset.k === 'tipo') { m.str = null; m.litri = null; m.instabExtra = 0; m.modifiche = []; } schedaMezzo(); } else if (el.dataset.k === 'nome') $('.pg-nome').textContent = m.nome; });
+  legaCampi(box, function (el) { if (/^(tipo|sediliAbbattuti|rifugio)$/.test(el.dataset.k)) { if (el.dataset.k === 'tipo') { m.str = null; m.litri = null; m.instabExtra = 0; m.mods = []; m.resPersa = 0; } schedaMezzo(); } else if (el.dataset.k === 'nome') $('.pg-nome').textContent = m.nome; });
   legaElenchi(box, function () { rifaiG(function () { tabMezzo(box); }); });
 }
 function tabCarico(box) {
@@ -143,7 +144,7 @@ var DOVE_CASSA = ['bagagliaio', 'cassone', 'vano', 'tetto', 'rimorchio'];
 function tabCasse(box) {
   var m = mezzoAttivo(), r = calcM(m), C = r.casseR, base = r.base;
   var doveDefault = function (i) {
-    var propri = base.casse + (m.sediliAbbattuti && base.nome === 'Utilitaria' ? 4 : 0), tetto = m.modifiche.some(function (n) { return /Portapacchi/.test(n); }) ? 2 : 0;
+    var propri = base.casse + (m.sediliAbbattuti && base.nome === 'Utilitaria' ? 4 : 0), tetto = m.mods.some(function (n) { return /Portapacchi/.test(n.nome) && n.stato === 'fatta'; }) ? 2 : 0;
     if (i >= propri + tetto) return 'rimorchio'; if (i >= propri) return 'tetto';
     return /Furgone/.test(base.nome) ? 'vano' : /pick-up|Trattore|Quad/.test(base.nome) ? 'cassone' : 'bagagliaio';
   };
@@ -165,20 +166,12 @@ function tabCasse(box) {
   $$('[data-cdove]', box).forEach(function (s) { s.onchange = function () { m.casseDove = m.casseDove || {}; m.casseDove[s.dataset.cdove] = s.value; salva(); }; });
 }
 function tabMod(box) {
-  var m = mezzoAttivo(), r = calcM(m), sez = {};
-  GD.modifiche.forEach(function (x) { (sez[x.sezione] = sez[x.sezione] || []).push(x); });
-  box.innerHTML = '<div class="pann"><div class="striscia"><div><small>Spazi</small><b class="' + (r.spaziUsati > r.spazi ? 'ko' : '') + '">' + r.spaziUsati + '/' + r.spazi + '</b></div><div><small>Peso modifiche</small><b>' + r.pesoMod + ' kg</b></div><div><small>Carico utile</small><b>' + r.carico + ' kg</b></div></div>' +
-      '<div class="nota">Crafting: tante ore quanto il CC, poi il test; CC massimo = doppio del grado in Meccanica (Fabbricare, Elettronica dove indicato); il kit consuma metà del CC in utilizzi. Saldature con l\'officina portatile. Il peso delle modifiche si toglie dal carico utile. Luci schermate, feritoie e interruttore nascosto non occupano spazio.</div></div>' +
-    Object.keys(sez).map(function (s) {
-      return '<div class="pann stack"><h3 class="sez">' + esc(s) + '</h3>' + sez[s].map(function (x) {
-        var on = m.modifiche.indexOf(x.nome) >= 0, pieno = !on && x.spazi && r.spaziUsati + x.spazi > r.spazi;
-        return '<div class="ogg' + (on ? ' on' : '') + '"><label class="riga" style="gap:8px;align-items:start"><input type="checkbox" data-mod="' + esc(x.nome) + '"' + (on ? ' checked' : '') + (pieno ? ' disabled' : '') + '><span><b>' + esc(x.nome) + '</b> <span class="nota">' + esc(x.abilita) + ' CC ' + x.cc + ' · ' + (x.peso ? x.peso + ' kg' : 'peso trascurabile') + (x.spazi ? '' : ' · nessuno spazio') + (pieno ? ' · spazi finiti' : '') + '</span><br><span class="nota">' + esc(x.effetto) + (x.consumo && x.consumo !== '—' ? ' · ' + esc(x.consumo) : '') + ' · materiali: ' + esc(x.materiali) + '</span></span></label>' +
-          (on ? '<label class="campo"><span>RES o stato</span><input type="text" data-k="modStato.' + esc(x.nome) + '" value="' + esc((m.modStato || {})[x.nome] || '') + '" placeholder="integra"></label>' : '') + '</div>';
-      }).join('') + '</div>';
-    }).join('');
-  if (!m.modStato) m.modStato = {};
-  legaCampi(box);
-  $$('[data-mod]', box).forEach(function (c) { c.onchange = function () { var n = c.dataset.mod; m.modifiche = m.modifiche.filter(function (x) { return x !== n; }); if (c.checked) m.modifiche.push(n); var str0 = r.str, r2 = calcM(m); if (m.str != null) m.str = m.str === str0 ? r2.str : Math.min(m.str, r2.str); if (m.litri != null) m.litri = Math.min(m.litri, r2.serbatoio); rifaiG(function () { tabMod(box); vitaliMezzo(); }); }; });
+  var m = mezzoAttivo(), r = calcM(m), cfg = cfgMezzo(m, function () { tabMod(box); vitaliMezzo(); });
+  box.innerHTML = '<div class="pann"><div class="striscia"><div><small>Spazi</small><b class="' + (r.spaziUsati > r.spazi ? 'ko' : '') + '">' + r.spaziUsati + '/' + r.spazi + '</b></div><div><small>Peso modifiche</small><b>' + r.pesoMod + ' kg</b></div><div><small>Carico utile</small><b>' + r.carico + ' kg</b></div><div><small>CC del mezzo</small><b>' + cfg.ccOgg + '</b></div></div>' +
+      '<div class="nota">Si sceglie la modifica, poi chi ci lavora: CC finale = il maggiore fra quello della modifica e metà di quello del mezzo; tante ore quanto il CC, poi il test (CC massimo = doppio del grado); il kit consuma metà del CC in utilizzi. Gli spazi contano anche per le modifiche da fare; peso ed effetti solo per quelle montate. Smontare costa metà del tempo e rende metà dei materiali.</div>' +
+      (r.avvisi.length ? '<div class="avviso">' + r.avvisi.map(esc).join('. ') + '</div>' : '') + '</div>' +
+    '<div class="pann">' + htmlModifiche(cfg, 'mz') + '</div>';
+  legaModifiche(box, { mz: cfg });
 }
 function tabNoteMz(box) { box.innerHTML = '<div class="pann stack">' + campo('Note: dove si è fatto il pieno, strade bloccate, posti dove è stato nascosto', 'note', { area: true }) + '</div>'; legaCampi(box); }
 
