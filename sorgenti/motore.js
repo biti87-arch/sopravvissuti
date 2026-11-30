@@ -368,6 +368,91 @@
     return { sa: Math.max(0, sa), sr: Math.max(0, sr), mov: Math.max(0, mov), note: note };
   }
 
+  // ---------------------------------------------------------------- mezzi (cap. 7 §17, cap. 11)
+  // m = { tipo, modifiche[nomi], rimorchio, agganciato, str, instab, carico (kg a bordo), sediliAbbattuti }; G = DATI.gruppo
+  var CASELLE_CASSA = 24;
+  function calcolaMezzo(m, G, opz) {
+    opz = opz || {};
+    var v = (G.veicoli || []).filter(function (x) { return x.nome === m.tipo; })[0]; if (!v) return null;
+    var mods = (m.modifiche || []).map(function (n) { return G.modifiche.filter(function (x) { return x.nome === n || x.breve === n; })[0]; }).filter(Boolean);
+    var r = { base: v, str: v.str, res: v.res, instab: v.instab, kml: v.kml, vel: v.vel, serbatoio: v.serbatoio, posti: v.posti, fortuna: v.fortuna, casse: v.casse,
+      carico: v.carico, spazi: v.spazi, spaziUsati: 0, pesoMod: 0, rumore: v.rumore, grate: false, gancio: false, letti: 0, copertura: 0, note: [], avvisi: [] };
+    if (m.sediliAbbattuti && v.nome === 'Utilitaria') { r.posti = 2; r.fortuna = 0; r.casse = 8; }
+    mods.forEach(function (x) {
+      var e = x.e || {}; r.spaziUsati += x.spazi; r.pesoMod += x.peso;
+      if (e.str) r.str += e.str; if (e.res) r.res += e.res; if (e.instab) r.instab += e.instab; if (e.kml) r.kml += e.kml;
+      if (e.vel) r.vel = Math.round(r.vel * e.vel); if (e.serbatoio) r.serbatoio = Math.round(r.serbatoio * e.serbatoio);
+      if (e.casse) r.casse += e.casse; if (e.occupaCasse) r.casse -= e.occupaCasse; if (e.rumore) r.rumore = e.rumore;
+      if (e.grate) r.grate = true; if (e.gancio) r.gancio = true; if (e.letti) r.letti += e.letti; if (e.copertura) r.copertura = e.copertura;
+    });
+    if (r.spaziUsati > r.spazi) r.avvisi.push('Spazi di modifica superati: ' + r.spaziUsati + ' su ' + r.spazi);
+    r.carico = Math.max(0, r.carico - r.pesoMod);
+    var rim = m.rimorchio && m.agganciato ? (G.rimorchi || []).filter(function (x) { return x.nome === m.rimorchio; })[0] : null;
+    if (rim) {
+      var bici = /bici/i.test(rim.nome);
+      if (!bici && !r.gancio) r.avvisi.push('Per il rimorchio serve il gancio di traino');
+      if (/solo trattore o fuoristrada/.test(rim.nome) && !/Trattore|Fuoristrada/.test(v.nome)) r.avvisi.push('Questo rimorchio lo tirano solo trattore o fuoristrada');
+      r.carico += rim.carico; r.casse += rim.casse; r.instab += rim.instab; r.kml += rim.kml; if (rim.vel) r.vel = Math.min(r.vel, rim.vel); r.letti += rim.letti;
+    }
+    r.rimorchio = rim;
+    // chi guida: Asfalto Bruciato -2 Instabilità, Pilota Furioso -1
+    if (opz.asfalto) { r.instab -= 2; r.note.push('Asfalto Bruciato -2'); }
+    if (opz.pilota) { r.instab -= 1; r.note.push('Pilota Furioso -1'); }
+    // sovraccarico (cap. 11 §3)
+    var c = m.caricoBordo || 0, f = c <= r.carico ? 0 : c <= r.carico * 1.5 ? 1 : c <= r.carico * 2 ? 2 : 3;
+    r.fascia = f; r.caricoBordo = c;
+    if (f === 1) { r.instab += 1; r.kml -= 1; r.vel = Math.round(r.vel * 0.75); }
+    if (f === 2) { r.instab += 2; r.kml -= 2; r.vel = Math.round(r.vel / 2); }
+    r.instab = Math.max(0, r.instab); r.kml = v.kml ? Math.max(1, r.kml) : 0;
+    r.strAtt = m.str == null ? r.str : m.str;
+    r.instabCorsa = Math.min(10, r.instab + Math.max(0, r.str - r.strAtt) + (m.instabExtra || 0));
+    r.km = Math.round((m.litri == null ? r.serbatoio : m.litri) * r.kml);
+    r.metriRound = Math.round(r.vel / 30 * 40);
+    return r;
+  }
+  var FASCE_CARICO = ['normale', 'fino a +50%: +1 Instabilità, -1 km/l, velocità -¼', 'fino al doppio: +2 Instabilità, -2 km/l, velocità dimezzata, guasti ai test di Guida falliti', 'oltre il doppio: non parte'];
+  // riempie le casse da 24 caselle nell'ordine (primo che entra)
+  function riempiCasse(ogg, nCasse) {
+    var casse = []; for (var i = 0; i < Math.ceil(nCasse); i++) casse.push({ n: i + 1, cap: Math.min(CASELLE_CASSA, (nCasse - i) * CASELLE_CASSA), usate: 0, peso: 0, ogg: [] });
+    var fuori = [];
+    ogg.forEach(function (o) {
+      var c = caselleOgg(o), w = numero(o.peso) * qtaDi(o), k = casse.filter(function (x) { return x.cap - x.usate >= c - 1e-9; })[0];
+      if (!k && c > CASELLE_CASSA) { // oggetti grandi o in quantità: si dividono fra le casse
+        var resto = c; casse.forEach(function (x) { if (resto <= 0) return; var q = Math.min(resto, x.cap - x.usate); if (q > 0) { x.usate += q; x.peso += w * q / c; x.ogg.push(o); resto -= q; } });
+        if (resto > 1e-9) fuori.push(o); return;
+      }
+      if (!k) { fuori.push(o); return; }
+      k.usate += c; k.peso += w; k.ogg.push(o);
+    });
+    return { casse: casse, fuori: fuori, usate: casse.reduce(function (s, x) { return s + x.usate; }, 0) };
+  }
+
+  // ---------------------------------------------------------------- rifugio (cap. 12)
+  function pressioneDa(zombi, tabella) {
+    var p = 0; (tabella || []).forEach(function (r) { if (zombi >= r[0]) p = r[1]; }); return zombi > 0 ? p : 0;
+  }
+  // minuti per sfondare uno strato: null = regge
+  function minutiStrato(pressione, res, str, noPressione) {
+    if (noPressione || str <= 0) return str <= 0 ? 0 : null;
+    if (pressione === 0) return res === 0 ? str : null;
+    if (pressione > res) return Math.ceil(str / (pressione - res));
+    if (pressione === res) return str * 10;
+    return null;
+  }
+  // strati dall'esterno all'interno: [{nome, res, str, noPressione}] -> minuti totali e cedimento per strato
+  function assedio(zombi, persone, strati, tabella, maxAccesso) {
+    var z = Math.min(zombi, maxAccesso || zombi), p = Math.max(0, pressioneDa(z, tabella) - (persone || 0)), tot = 0, righe = [];
+    for (var i = 0; i < strati.length; i++) {
+      var s = strati[i], min = minutiStrato(p, s.res, s.str, s.noPressione);
+      righe.push({ nome: s.nome, minuti: min });
+      if (min == null) return { pressione: p, zombi: z, righe: righe, tot: null, regge: s.nome };
+      tot += min;
+    }
+    return { pressione: p, zombi: z, righe: righe, tot: tot, regge: null };
+  }
+  function attenzione(base, mods) { return Math.max(0, Math.min(6, base + (mods || []).reduce(function (s, x) { return s + x; }, 0))); }
+  function autonomia(scorte, persone) { var c = persone * 0.5; return { consumo: c, giorni: c ? Math.floor(scorte / c) : null }; }
+
   var M = {
     d: d, tiraEspressione: tiraEspressione, esitoTest: esitoTest,
     ritrovamentiDaTest: ritrovamentiDaTest, voceDa: voceDa, quantita: quantita, tiraSpazzatura: tiraSpazzatura,
@@ -379,7 +464,8 @@
     GRADI: GRADI, NOMI_GRADI: NOMI_GRADI, TS: TS, TETTO_TS: TETTO_TS, CASELLE_TAGLIA: CASELLE_TAGLIA, gradoMassimo: gradoMassimo, pfTabella: pfTabella,
     calcolaPG: calcolaPG, testAbilita: testAbilita, testCaratteristica: testCaratteristica, percArma: percArma, ingombro: ingombro, morbo: morbo, fineGiornata: fineGiornata,
     ARMI: ARMI, vociAbilita: vociAbilita, passiLiberiTotali: passiLiberiTotali, gradoFisso: gradoFisso, ricalcolaGradi: ricalcolaGradi, passiAbilita: passiAbilita,
-    ORDINE_TAGLIE: ORDINE_TAGLIE, caselleOgg: caselleOgg, tipoContenitore: tipoContenitore, NOMI_SLOT: NOMI_SLOT, slotP: slotP, accettaP: accettaP, UNITA_ZONA: UNITA_ZONA, pesoArmatura: pesoArmatura, malusArmatura: malusArmatura, azioniRound: azioniRound
+    ORDINE_TAGLIE: ORDINE_TAGLIE, caselleOgg: caselleOgg, tipoContenitore: tipoContenitore, NOMI_SLOT: NOMI_SLOT, slotP: slotP, accettaP: accettaP, UNITA_ZONA: UNITA_ZONA, pesoArmatura: pesoArmatura, malusArmatura: malusArmatura, azioniRound: azioniRound,
+    CASELLE_CASSA: CASELLE_CASSA, calcolaMezzo: calcolaMezzo, FASCE_CARICO: FASCE_CARICO, riempiCasse: riempiCasse, pressioneDa: pressioneDa, minutiStrato: minutiStrato, assedio: assedio, attenzione: attenzione, autonomia: autonomia
   };
   if (typeof module !== 'undefined' && module.exports) module.exports = M; else root.Motore = M;
 })(this);

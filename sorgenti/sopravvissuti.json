@@ -6160,6 +6160,1196 @@
    }
   ]
  },
+ "gruppo": {
+  "veicoli": [
+   {
+    "nome": "Bicicletta",
+    "cc": 2.0,
+    "cilindrata": "— (max 30 km/h)",
+    "vel": 30,
+    "instab": 3.0,
+    "serbatoio": 0,
+    "kml": 0,
+    "str": 2.0,
+    "res": 1.0,
+    "danni": "1d6",
+    "les": 1.0,
+    "valore": "Modico",
+    "carburante": "nessuno",
+    "rumore": "Silenziosa",
+    "posti": 1,
+    "fortuna": 0,
+    "carico": 120.0,
+    "casse": 0.5,
+    "noteCarico": "con un carrellino: +40 kg, +1 cassa",
+    "spazi": 1
+   },
+   {
+    "nome": "Moto",
+    "cc": 2.0,
+    "cilindrata": "Alta",
+    "vel": 270,
+    "instab": 3.0,
+    "serbatoio": 15.0,
+    "kml": 20.0,
+    "str": 4.0,
+    "res": 2.0,
+    "danni": "2d4",
+    "les": 1.0,
+    "valore": "Prezioso",
+    "carburante": "benzina o gasolio",
+    "rumore": "Forte",
+    "posti": 2,
+    "fortuna": 0,
+    "carico": 180.0,
+    "casse": 1.0,
+    "noteCarico": "",
+    "spazi": 2
+   },
+   {
+    "nome": "Quad",
+    "cc": 2.0,
+    "cilindrata": "Media",
+    "vel": 180,
+    "instab": 3.0,
+    "serbatoio": 15.0,
+    "kml": 15.0,
+    "str": 5.0,
+    "res": 2.0,
+    "danni": "2d8",
+    "les": 2.0,
+    "valore": "Prezioso",
+    "carburante": "benzina o gasolio",
+    "rumore": "Forte",
+    "posti": 1,
+    "fortuna": 2,
+    "carico": 220.0,
+    "casse": 2.0,
+    "noteCarico": "",
+    "spazi": 2
+   },
+   {
+    "nome": "Utilitaria",
+    "cc": 4.0,
+    "cilindrata": "Bassa",
+    "vel": 90,
+    "instab": 3.0,
+    "serbatoio": 40.0,
+    "kml": 15.0,
+    "str": 7.0,
+    "res": 2.0,
+    "danni": "3d6",
+    "les": 2.0,
+    "valore": "Prezioso",
+    "carburante": "benzina o gasolio",
+    "rumore": "Forte",
+    "posti": 4,
+    "fortuna": 5,
+    "carico": 450.0,
+    "casse": 4.0,
+    "noteCarico": "sedili posteriori abbattuti: 2 posti, 8 casse",
+    "spazi": 3
+   },
+   {
+    "nome": "Auto sportiva",
+    "cc": 4.0,
+    "cilindrata": "Alta",
+    "vel": 270,
+    "instab": 2.0,
+    "serbatoio": 60.0,
+    "kml": 8.0,
+    "str": 7.0,
+    "res": 2.0,
+    "danni": "3d8",
+    "les": 2.0,
+    "valore": "Raro",
+    "carburante": "benzina o gasolio",
+    "rumore": "Forte",
+    "posti": 2,
+    "fortuna": 0,
+    "carico": 300.0,
+    "casse": 2.0,
+    "noteCarico": "",
+    "spazi": 2
+   },
+   {
+    "nome": "Furgone",
+    "cc": 4.0,
+    "cilindrata": "Bassa",
+    "vel": 90,
+    "instab": 2.0,
+    "serbatoio": 70.0,
+    "kml": 9.0,
+    "str": 8.0,
+    "res": 2.0,
+    "danni": "2d10",
+    "les": 3.0,
+    "valore": "Raro",
+    "carburante": "benzina o gasolio",
+    "rumore": "Forte",
+    "posti": 3,
+    "fortuna": 6,
+    "carico": 1200.0,
+    "casse": 40.0,
+    "noteCarico": "il vano chiuso si può usare per dormire",
+    "spazi": 4
+   },
+   {
+    "nome": "Fuoristrada o pick-up",
+    "cc": 6.0,
+    "cilindrata": "Media",
+    "vel": 180,
+    "instab": 2.0,
+    "serbatoio": 70.0,
+    "kml": 8.0,
+    "str": 8.0,
+    "res": 3.0,
+    "danni": "2d10",
+    "les": 3.0,
+    "valore": "Raro",
+    "carburante": "benzina o gasolio",
+    "rumore": "Forte",
+    "posti": 5,
+    "fortuna": 4,
+    "carico": 1000.0,
+    "casse": 15.0,
+    "noteCarico": "",
+    "spazi": 4
+   },
+   {
+    "nome": "Trattore",
+    "cc": 6.0,
+    "cilindrata": "Bassa",
+    "vel": 90,
+    "instab": 1.0,
+    "serbatoio": 100.0,
+    "kml": 4.0,
+    "str": 8.0,
+    "res": 3.0,
+    "danni": "2d10",
+    "les": 3.0,
+    "valore": "Raro",
+    "carburante": "benzina o gasolio",
+    "rumore": "Forte",
+    "posti": 1,
+    "fortuna": 2,
+    "carico": 300.0,
+    "casse": 1.0,
+    "noteCarico": "da solo porta poco: serve il rimorchio agricolo (§6)",
+    "spazi": 3
+   },
+   {
+    "nome": "Furgone portavalori blindato",
+    "cc": 6.0,
+    "cilindrata": "Bassa",
+    "vel": 90,
+    "instab": 1.0,
+    "serbatoio": 80.0,
+    "kml": 4.0,
+    "str": 9.0,
+    "res": 4.0,
+    "danni": "3d10",
+    "les": 4.0,
+    "valore": "Inestimabile",
+    "carburante": "benzina o gasolio",
+    "rumore": "Forte",
+    "posti": 3,
+    "fortuna": 4,
+    "carico": 1500.0,
+    "casse": 20.0,
+    "noteCarico": "vano blindato con serratura",
+    "spazi": 4
+   }
+  ],
+  "modifiche": [
+   {
+    "nome": "Rostro spartizombi",
+    "breve": "Rostro spartizombi",
+    "sezione": "Difesa",
+    "abilita": "Meccanica",
+    "cc": 4.0,
+    "materiali": "3 metallo, officina",
+    "peso": 60.0,
+    "effetto": "+1 Struttura",
+    "consumo": "-1 km/l",
+    "spazi": 1,
+    "e": {
+     "str": 1,
+     "kml": -1
+    }
+   },
+   {
+    "nome": "Paraurti rinforzato (bull bar)",
+    "breve": "Paraurti rinforzato",
+    "sezione": "Difesa",
+    "abilita": "Meccanica",
+    "cc": 2.0,
+    "materiali": "2 metallo",
+    "peso": 30.0,
+    "effetto": "investire un ostacolo dà +1 Instabilità invece di +2",
+    "consumo": "—",
+    "spazi": 1,
+    "e": {
+     "kml": 0
+    }
+   },
+   {
+    "nome": "Grate ai finestrini",
+    "breve": "Grate ai finestrini",
+    "sezione": "Difesa",
+    "abilita": "Fabbricare",
+    "cc": 2.0,
+    "materiali": "2 metallo (rete, grate), viti",
+    "peso": 20.0,
+    "effetto": "i finestrini hanno RES 3 e Str 3: gli zombi non entrano e non afferrano chi è dentro finché la grata regge; si spara attraverso",
+    "consumo": "—",
+    "spazi": 1,
+    "e": {
+     "grate": true,
+     "kml": 0
+    }
+   },
+   {
+    "nome": "Lamiere sulla carrozzeria (blindatura leggera)",
+    "breve": "Lamiere sulla carrozzeria",
+    "sezione": "Difesa",
+    "abilita": "Meccanica",
+    "cc": 4.0,
+    "materiali": "6 metallo, officina",
+    "peso": 150.0,
+    "effetto": "+1 RES; chi è dentro ha copertura -50%",
+    "consumo": "-2 km/l, +1 Instabilità",
+    "spazi": 1,
+    "e": {
+     "res": 1,
+     "instab": 1,
+     "copertura": -50,
+     "kml": -2
+    }
+   },
+   {
+    "nome": "Spuntoni sulla carrozzeria",
+    "breve": "Spuntoni sulla carrozzeria",
+    "sezione": "Difesa",
+    "abilita": "Fabbricare",
+    "cc": 2.0,
+    "materiali": "2 metallo, chiodi",
+    "peso": 15.0,
+    "effetto": "chi si aggrappa al mezzo o lo colpisce in mischia subisce 1d6 affondo, 1 lesione",
+    "consumo": "—",
+    "spazi": 1,
+    "e": {
+     "kml": 0
+    }
+   },
+   {
+    "nome": "Gomme piene o antiforatura",
+    "breve": "Gomme piene o antiforatura",
+    "sezione": "Difesa",
+    "abilita": "Meccanica",
+    "cc": 3.0,
+    "materiali": "4 gomme adatte (rare)",
+    "peso": 40.0,
+    "effetto": "vetri, chiodi, filo spinato e colpi alle gomme non le forano",
+    "consumo": "velocità massima -¼",
+    "spazi": 1,
+    "e": {
+     "vel": 0.75,
+     "kml": 0
+    }
+   },
+   {
+    "nome": "Feritoie nelle portiere",
+    "breve": "Feritoie nelle portiere",
+    "sezione": "Difesa",
+    "abilita": "Fabbricare",
+    "cc": 1.0,
+    "materiali": "attrezzi",
+    "peso": 0,
+    "effetto": "chi spara da dentro ha copertura -70% (come le feritoie dei rifugi)",
+    "consumo": "—",
+    "spazi": 0,
+    "e": {
+     "kml": 0
+    }
+   },
+   {
+    "nome": "Postazione di tiro sul tetto",
+    "breve": "Postazione di tiro sul tetto",
+    "sezione": "Attacco",
+    "abilita": "Meccanica",
+    "cc": 3.0,
+    "materiali": "3 metallo, officina",
+    "peso": 50.0,
+    "effetto": "torretta rotante su pick-up o camion",
+    "consumo": "-1 km/l",
+    "spazi": 1,
+    "e": {
+     "kml": -1
+    }
+   },
+   {
+    "nome": "Lame laterali",
+    "breve": "Lame laterali",
+    "sezione": "Attacco",
+    "abilita": "Meccanica",
+    "cc": 3.0,
+    "materiali": "3 metallo, officina",
+    "peso": 40.0,
+    "effetto": "passando accanto a un bersaglio a meno di metà velocità: danni del veicolo dimezzati, senza +2 Instabilità; Lacerante",
+    "consumo": "—",
+    "spazi": 1,
+    "e": {
+     "kml": 0
+    }
+   },
+   {
+    "nome": "Serbatoio supplementare",
+    "breve": "Serbatoio supplementare",
+    "sezione": "Viaggio e carico",
+    "abilita": "Meccanica",
+    "cc": 2.0,
+    "materiali": "1 serbatoio o tanica grande, tubi",
+    "peso": 15.0,
+    "effetto": "+50% di serbatoio; se un colpo lo centra (zona a scelta del master), Infiammante 1 a chi è vicino",
+    "consumo": "—",
+    "spazi": 1,
+    "e": {
+     "serbatoio": 1.5,
+     "kml": 0
+    }
+   },
+   {
+    "nome": "Portapacchi o box sul tetto",
+    "breve": "Portapacchi o box sul tetto",
+    "sezione": "Viaggio e carico",
+    "abilita": "Fabbricare",
+    "cc": 1.0,
+    "materiali": "2 metallo o legno, cinghie",
+    "peso": 15.0,
+    "effetto": "+2 casse di spazio; con più di 50 kg sul tetto, +1 Instabilità",
+    "consumo": "-1 km/l",
+    "spazi": 1,
+    "e": {
+     "casse": 2,
+     "kml": -1
+    }
+   },
+   {
+    "nome": "Gancio di traino",
+    "breve": "Gancio di traino",
+    "sezione": "Viaggio e carico",
+    "abilita": "Meccanica",
+    "cc": 2.0,
+    "materiali": "1 metallo, bulloni",
+    "peso": 15.0,
+    "effetto": "permette di trainare un rimorchio (§6) o un altro veicolo",
+    "consumo": "—",
+    "spazi": 1,
+    "e": {
+     "gancio": true,
+     "kml": 0
+    }
+   },
+   {
+    "nome": "Verricello",
+    "breve": "Verricello",
+    "sezione": "Viaggio e carico",
+    "abilita": "Meccanica",
+    "cc": 3.0,
+    "materiali": "verricello, cavo d'acciaio",
+    "peso": 30.0,
+    "effetto": "tira fuori il mezzo da fango e fossi, sposta auto e ostacoli dalla strada (come FOR 30)",
+    "consumo": "—",
+    "spazi": 1,
+    "e": {
+     "kml": 0
+    }
+   },
+   {
+    "nome": "Assetto fuoristrada (sospensioni rialzate, gomme tassellate)",
+    "breve": "Assetto fuoristrada",
+    "sezione": "Viaggio e carico",
+    "abilita": "Meccanica",
+    "cc": 4.0,
+    "materiali": "4 gomme, 2 metallo, officina",
+    "peso": 40.0,
+    "effetto": "ignora il primo malus di terreno accidentato (fango, sterrato, neve leggera)",
+    "consumo": "-1 km/l",
+    "spazi": 1,
+    "e": {
+     "kml": -1
+    }
+   },
+   {
+    "nome": "Cuccette nel vano",
+    "breve": "Cuccette nel vano",
+    "sezione": "Viaggio e carico",
+    "abilita": "Fabbricare",
+    "cc": 2.0,
+    "materiali": "2 legno, materassi",
+    "peso": 40.0,
+    "effetto": "2 posti letto; con le grate (o un vano chiuso) e qualcuno di guardia, il riposo è **sicuro** invece che precario (cap. 12, §8.3)",
+    "consumo": "—",
+    "spazi": 1,
+    "e": {
+     "occupaCasse": 6,
+     "letti": 2,
+     "kml": 0
+    }
+   },
+   {
+    "nome": "Motore insonorizzato (marmitta silenziata, pannelli fonoassorbenti)",
+    "breve": "Motore insonorizzato",
+    "sezione": "Discrezione e impianti",
+    "abilita": "Meccanica",
+    "cc": 4.0,
+    "materiali": "marmitta, 2 materiale fonoassorbente",
+    "peso": 20.0,
+    "effetto": "il motore fa rumore **Normale** invece di **Forte** (cap. 12, §7)",
+    "consumo": "—",
+    "spazi": 1,
+    "e": {
+     "rumore": "Normale",
+     "kml": 0
+    }
+   },
+   {
+    "nome": "Luci schermate",
+    "breve": "Luci schermate",
+    "sezione": "Discrezione e impianti",
+    "abilita": "Fabbricare",
+    "cc": 1.0,
+    "materiali": "nastro, filtri rossi",
+    "peso": 0,
+    "effetto": "di notte il mezzo non si vede da lontano; guidare di notte -10% a Guida",
+    "consumo": "—",
+    "spazi": 0,
+    "e": {
+     "kml": 0
+    }
+   },
+   {
+    "nome": "Interruttore nascosto (antifurto)",
+    "breve": "Interruttore nascosto",
+    "sezione": "Discrezione e impianti",
+    "abilita": "Elettronica",
+    "cc": 2.0,
+    "materiali": "cavi, interruttore",
+    "peso": 0,
+    "effetto": "chi non lo conosce non avvia il mezzo senza trovarlo (Elettronica o Meccanica -20%)",
+    "consumo": "—",
+    "spazi": 0,
+    "e": {
+     "kml": 0
+    }
+   },
+   {
+    "nome": "Batteria supplementare e pannello solare",
+    "breve": "Batteria supplementare e pannello solare",
+    "sezione": "Discrezione e impianti",
+    "abilita": "Elettronica",
+    "cc": 3.0,
+    "materiali": "batteria, pannello solare",
+    "peso": 25.0,
+    "effetto": "ricarica radio, torce e apparecchi; il mezzo riparte anche con la batteria principale scarica",
+    "consumo": "—",
+    "spazi": 1,
+    "e": {
+     "kml": 0
+    }
+   }
+  ],
+  "rimorchi": [
+   {
+    "nome": "Carrellino da bici",
+    "carico": 40.0,
+    "casse": 1.0,
+    "peso": 10.0,
+    "effetto": "—",
+    "instab": 0,
+    "kml": 0,
+    "vel": 0,
+    "letti": 0,
+    "valore": "Modico"
+   },
+   {
+    "nome": "Carrello per auto",
+    "carico": 600.0,
+    "casse": 8.0,
+    "peso": 150.0,
+    "effetto": "+1 Instabilità, -2 km/l",
+    "instab": 1,
+    "kml": -2,
+    "vel": 0,
+    "letti": 0,
+    "valore": "Costoso"
+   },
+   {
+    "nome": "Rimorchio agricolo (solo trattore o fuoristrada)",
+    "carico": 4000.0,
+    "casse": 60.0,
+    "peso": 1000.0,
+    "effetto": "+1 Instabilità, velocità massima 40 km/h",
+    "instab": 1,
+    "kml": 0,
+    "vel": 40,
+    "letti": 0,
+    "valore": "Prezioso"
+   },
+   {
+    "nome": "Roulotte",
+    "carico": 400.0,
+    "casse": 10.0,
+    "peso": 900.0,
+    "effetto": "+2 Instabilità, -3 km/l; 4 posti letto, riposo come in un rifugio di fortuna",
+    "instab": 2,
+    "kml": -3,
+    "vel": 0,
+    "letti": 4,
+    "valore": "Prezioso"
+   }
+  ],
+  "elementi": [
+   {
+    "nome": "Finestra con vetro normale",
+    "res": 0.0,
+    "str": 1.0,
+    "ad": "0",
+    "note": "rompere il vetro: Rumore Normale (§7); un solo zombi la sfonda (§4.4)",
+    "noPressione": false
+   },
+   {
+    "nome": "Vetrina di negozio",
+    "res": 1.0,
+    "str": 2.0,
+    "ad": "1",
+    "note": "",
+    "noPressione": false
+   },
+   {
+    "nome": "Vetro antisfondamento (banca, gioielleria)",
+    "res": 3.0,
+    "str": 2.0,
+    "ad": "3",
+    "note": "",
+    "noPressione": false
+   },
+   {
+    "nome": "Porta interna (tamburata)",
+    "res": 1.0,
+    "str": 2.0,
+    "ad": "1",
+    "note": "",
+    "noPressione": false
+   },
+   {
+    "nome": "Porta di casa in legno",
+    "res": 2.0,
+    "str": 3.0,
+    "ad": "2",
+    "note": "",
+    "noPressione": false
+   },
+   {
+    "nome": "Portone in legno massello",
+    "res": 2.0,
+    "str": 5.0,
+    "ad": "2",
+    "note": "",
+    "noPressione": false
+   },
+   {
+    "nome": "Porta metallica di sicurezza o tagliafuoco",
+    "res": 3.0,
+    "str": 4.0,
+    "ad": "3",
+    "note": "",
+    "noPressione": false
+   },
+   {
+    "nome": "Porta blindata",
+    "res": 4.0,
+    "str": 4.0,
+    "ad": "4",
+    "note": "",
+    "noPressione": false
+   },
+   {
+    "nome": "Serranda o saracinesca metallica",
+    "res": 3.0,
+    "str": 4.0,
+    "ad": "3",
+    "note": "si alza solo da dentro o con un attrezzo",
+    "noPressione": false
+   },
+   {
+    "nome": "Inferriata o grata",
+    "res": 4.0,
+    "str": 3.0,
+    "ad": "—",
+    "note": "non copre: ci si spara e ci si colpisce attraverso",
+    "noPressione": false
+   },
+   {
+    "nome": "Recinzione in rete (tratto 3 m)",
+    "res": 2.0,
+    "str": 3.0,
+    "ad": "—",
+    "note": "si scavalca con Atletica (Inesperto)",
+    "noPressione": false
+   },
+   {
+    "nome": "Cancello metallico",
+    "res": 3.0,
+    "str": 4.0,
+    "ad": "—",
+    "note": "",
+    "noPressione": false
+   },
+   {
+    "nome": "Tramezzo in cartongesso (tratto 3 m)",
+    "res": 1.0,
+    "str": 3.0,
+    "ad": "1",
+    "note": "",
+    "noPressione": false
+   },
+   {
+    "nome": "Muro in mattoni forati (tratto 3 m)",
+    "res": 2.0,
+    "str": 6.0,
+    "ad": "3",
+    "note": "",
+    "noPressione": false
+   },
+   {
+    "nome": "Muro portante in mattoni o pietra (tratto 3 m)",
+    "res": 3.0,
+    "str": 10.0,
+    "ad": "4",
+    "note": "non subisce la pressione (§4.4)",
+    "noPressione": true
+   },
+   {
+    "nome": "Muro in cemento armato (tratto 3 m)",
+    "res": 4.0,
+    "str": 12.0,
+    "ad": "4",
+    "note": "non subisce la pressione",
+    "noPressione": true
+   },
+   {
+    "nome": "Botola o tombino in ghisa",
+    "res": 4.0,
+    "str": 2.0,
+    "ad": "5",
+    "note": "",
+    "noPressione": false
+   },
+   {
+    "nome": "Utilitaria messa di traverso",
+    "res": 2.0,
+    "str": 7.0,
+    "ad": "3",
+    "note": "valori da cap. 7, §17; cofano 3",
+    "noPressione": false
+   },
+   {
+    "nome": "Furgone, pick-up o camion di traverso",
+    "res": 2.0,
+    "str": 8.0,
+    "ad": "3",
+    "note": "idem",
+    "noPressione": false
+   }
+  ],
+  "edifici": [
+   {
+    "nome": "Capanna o baracca in legno",
+    "str": 5.0
+   },
+   {
+    "nome": "Roulotte o casetta prefabbricata",
+    "str": 6.0
+   },
+   {
+    "nome": "Capannone in lamiera",
+    "str": 12.0
+   },
+   {
+    "nome": "Casa in muratura",
+    "str": 15.0
+   },
+   {
+    "nome": "Bunker o torretta in cemento",
+    "str": 20.0
+   },
+   {
+    "nome": "Palazzina di più piani",
+    "str": 25.0
+   }
+  ],
+  "pressione": [
+   [
+    1,
+    0
+   ],
+   [
+    3,
+    1
+   ],
+   [
+    6,
+    2
+   ],
+   [
+    11,
+    3
+   ],
+   [
+    21,
+    4
+   ],
+   [
+    36,
+    5
+   ],
+   [
+    61,
+    6
+   ]
+  ],
+  "affollamento": [
+   {
+    "accesso": "Porta singola o finestra",
+    "max": 20
+   },
+   {
+    "accesso": "Porta doppia, vetrina, cancello, tratto di recinzione",
+    "max": 35
+   },
+   {
+    "accesso": "Serranda grande, vetrata, tratto di palizzata lungo una strada",
+    "max": 60
+   }
+  ],
+  "opere": [
+   {
+    "nome": "Assi inchiodate su una finestra",
+    "abilita": "Fabbricare",
+    "cc": 1.0,
+    "tempo": "1 ora",
+    "ore": 1.0,
+    "materiali": "2 legno, chiodi, martello",
+    "res": 2.0,
+    "str": 2.0,
+    "strPiu": false,
+    "rumore": "Forte",
+    "note": "lascia feritoie (§5.6)",
+    "tratto": false
+   },
+   {
+    "nome": "Assi inchiodate su una porta",
+    "abilita": "Fabbricare",
+    "cc": 1.0,
+    "tempo": "1 ora",
+    "ore": 1.0,
+    "materiali": "3 legno, chiodi, martello",
+    "res": 2.0,
+    "str": 3.0,
+    "strPiu": false,
+    "rumore": "Forte",
+    "note": "",
+    "tratto": false
+   },
+   {
+    "nome": "Puntelli e traverse",
+    "abilita": "Fabbricare",
+    "cc": 2.0,
+    "tempo": "2 ore",
+    "ore": 2.0,
+    "materiali": "2 legno (travi)",
+    "res": null,
+    "str": 2.0,
+    "strPiu": true,
+    "rumore": "Forte",
+    "note": "non è uno strato: +2 Str all'accesso o allo strato su cui si monta",
+    "tratto": false
+   },
+   {
+    "nome": "Lamiera avvitata",
+    "abilita": "Fabbricare",
+    "cc": 2.0,
+    "tempo": "2 ore",
+    "ore": 2.0,
+    "materiali": "2 metallo, viti, trapano o cacciavite",
+    "res": 3.0,
+    "str": 3.0,
+    "strPiu": false,
+    "rumore": "Normale (a mano, +1 ora) o Forte (trapano)",
+    "note": "",
+    "tratto": false
+   },
+   {
+    "nome": "Pannello d'acciaio saldato",
+    "abilita": "Fabbricare",
+    "cc": 4.0,
+    "tempo": "4 ore",
+    "ore": 4.0,
+    "materiali": "2 metallo, saldatore, generatore",
+    "res": 4.0,
+    "str": 4.0,
+    "strPiu": false,
+    "rumore": "Molto forte",
+    "note": "serve l'officina portatile",
+    "tratto": false
+   },
+   {
+    "nome": "Murare un accesso",
+    "abilita": "Fabbricare",
+    "cc": 4.0,
+    "tempo": "4 ore (+1 giorno di presa)",
+    "ore": 4.0,
+    "materiali": "4 materiale complesso, cemento",
+    "res": 3.0,
+    "str": 6.0,
+    "strPiu": false,
+    "rumore": "Normale",
+    "note": "definitivo; finché non fa presa vale RES 2",
+    "tratto": false
+   },
+   {
+    "nome": "Muretto di sacchi di sabbia (tratto 3 m, alto 1 m)",
+    "abilita": "Fabbricare",
+    "cc": 1.0,
+    "tempo": "2 ore",
+    "ore": 2.0,
+    "materiali": "30 sacchi, pala, terra",
+    "res": 3.0,
+    "str": 4.0,
+    "strPiu": false,
+    "rumore": "Basso",
+    "note": "copertura: AD 4, da -25% (in piedi) a -50% (accucciati)",
+    "tratto": true
+   },
+   {
+    "nome": "Filo spinato (tratto 3 m)",
+    "abilita": "Fabbricare",
+    "cc": 1.0,
+    "tempo": "30 minuti",
+    "ore": 30.0,
+    "materiali": "10 m di filo spinato, guanti",
+    "res": null,
+    "str": 1.0,
+    "strPiu": false,
+    "rumore": "Basso",
+    "note": "vedi sotto",
+    "tratto": true
+   },
+   {
+    "nome": "Recinzione in rete (tratto 3 m)",
+    "abilita": "Fabbricare",
+    "cc": 2.0,
+    "tempo": "2 ore",
+    "ore": 2.0,
+    "materiali": "2 materiale complesso (pali e rete)",
+    "res": 2.0,
+    "str": 3.0,
+    "strPiu": false,
+    "rumore": "Normale",
+    "note": "",
+    "tratto": true
+   },
+   {
+    "nome": "Palizzata in legno (tratto 3 m, alta 2,5 m)",
+    "abilita": "Fabbricare",
+    "cc": 4.0,
+    "tempo": "4 ore",
+    "ore": 4.0,
+    "materiali": "6 legno (tronchi o pali)",
+    "res": 2.0,
+    "str": 5.0,
+    "strPiu": false,
+    "rumore": "Forte",
+    "note": "",
+    "tratto": true
+   },
+   {
+    "nome": "Cancello in legno rinforzato",
+    "abilita": "Fabbricare",
+    "cc": 4.0,
+    "tempo": "6 ore",
+    "ore": 6.0,
+    "materiali": "4 legno, 2 metallo",
+    "res": 3.0,
+    "str": 5.0,
+    "strPiu": false,
+    "rumore": "Forte",
+    "note": "",
+    "tratto": false
+   },
+   {
+    "nome": "Installare una porta blindata trovata",
+    "abilita": "Fabbricare",
+    "cc": 4.0,
+    "tempo": "4 ore",
+    "ore": 4.0,
+    "materiali": "la porta, attrezzi",
+    "res": 4.0,
+    "str": 4.0,
+    "strPiu": false,
+    "rumore": "Forte",
+    "note": "",
+    "tratto": false
+   },
+   {
+    "nome": "Muro in blocchi (tratto 3 m, alto 2 m)",
+    "abilita": "Fabbricare",
+    "cc": 6.0,
+    "tempo": "8 ore",
+    "ore": 8.0,
+    "materiali": "8 materiale complesso, cemento",
+    "res": 3.0,
+    "str": 8.0,
+    "strPiu": false,
+    "rumore": "Normale",
+    "note": "richiede Esperto; non subisce la pressione dopo la presa",
+    "tratto": true
+   },
+   {
+    "nome": "Fossato con pali (tratto 3 m, profondo 1,5 m)",
+    "abilita": "Fabbricare o Survivalismo",
+    "cc": 2.0,
+    "tempo": "6 ore",
+    "ore": 6.0,
+    "materiali": "pala, 2 legno",
+    "res": null,
+    "str": null,
+    "strPiu": false,
+    "rumore": "Basso",
+    "note": "chi cade: 1d6+2 affondo, 2 lesioni a una gamba; uscire: Atletica",
+    "tratto": true
+   },
+   {
+    "nome": "Piattaforma di guardia (legno, 3 m)",
+    "abilita": "Fabbricare",
+    "cc": 4.0,
+    "tempo": "8 ore",
+    "ore": 8.0,
+    "materiali": "8 legno",
+    "res": 2.0,
+    "str": 5.0,
+    "strPiu": false,
+    "rumore": "Forte",
+    "note": "vista lontana; chi sta sopra ha copertura -25%",
+    "tratto": false
+   },
+   {
+    "nome": "Togliere le scale (accesso al piano di sopra solo con scala a pioli o corda)",
+    "abilita": "Fabbricare",
+    "cc": 2.0,
+    "tempo": "4 ore",
+    "ore": 4.0,
+    "materiali": "attrezzi",
+    "res": null,
+    "str": null,
+    "strPiu": false,
+    "rumore": "Forte",
+    "note": "la scala si ritira dall'alto",
+    "tratto": false
+   },
+   {
+    "nome": "Costruire una casa o un edificio",
+    "abilita": "Fabbricare",
+    "cc": 10.0,
+    "tempo": "a discrezione",
+    "ore": 0,
+    "materiali": "molto",
+    "res": null,
+    "str": null,
+    "strPiu": false,
+    "rumore": "—",
+    "note": "solo Leggendario",
+    "tratto": false
+   }
+  ],
+  "trappole": [
+   {
+    "nome": "Allarme a lattine (filo con lattine, 10 m)",
+    "abilita": "Fabbricare (Inesperto)",
+    "cc": "1",
+    "tempo": "15 minuti",
+    "effetto": "avvisa chi è dentro",
+    "rumore": "Normale"
+   },
+   {
+    "nome": "Filo d'inciampo",
+    "abilita": "Fabbricare (Inesperto)",
+    "cc": "1",
+    "tempo": "10 minuti",
+    "effetto": "test di Riflessi o a terra",
+    "rumore": "Basso"
+   },
+   {
+    "nome": "Tavola chiodata",
+    "abilita": "Fabbricare (Inesperto)",
+    "cc": "1",
+    "tempo": "30 minuti",
+    "effetto": "1d6 affondo, 1 lesione al piede (gamba)",
+    "rumore": "Silenzioso"
+   },
+   {
+    "nome": "Tagliola (oggetto, cap. 7, §5.1)",
+    "abilita": "Survivalismo (Inesperto) per piazzarla",
+    "cc": "—",
+    "tempo": "10 minuti",
+    "effetto": "2d4 affondo, 2 lesioni a una gamba, Immobilizzante 1 (la gamba)",
+    "rumore": "Basso"
+   },
+   {
+    "nome": "Costruire una tagliola o un cappio",
+    "abilita": "Fabbricare (Specialista)",
+    "cc": "4",
+    "tempo": "4 ore",
+    "effetto": "come sopra",
+    "rumore": "—"
+   },
+   {
+    "nome": "Fossa coperta con pali",
+    "abilita": "Survivalismo o Fabbricare (Addestrato)",
+    "cc": "2",
+    "tempo": "4 ore",
+    "effetto": "caduta + 1d6+2 affondo, 2 lesioni a una gamba",
+    "rumore": "Basso"
+   },
+   {
+    "nome": "Pozza di benzina con innesco",
+    "abilita": "Fabbricare (Addestrato)",
+    "cc": "2",
+    "tempo": "30 minuti",
+    "effetto": "fuoco come una molotov (cap. 7, §13) su 3 esagoni",
+    "rumore": "Normale"
+   },
+   {
+    "nome": "Allarme elettrico (sensore, campanello, luce)",
+    "abilita": "Elettronica (Addestrato)",
+    "cc": "3",
+    "tempo": "1 ora",
+    "effetto": "avvisa senza rumore fuori; batterie 1 settimana",
+    "rumore": "Silenzioso (fuori)"
+   },
+   {
+    "nome": "Ordigno a filo (bomba a chiodi)",
+    "abilita": "Meccanica (Esperto)",
+    "cc": "4",
+    "tempo": "1 ora",
+    "effetto": "come l'ordigno artigianale (cap. 7, §13)",
+    "rumore": "Assordante"
+   }
+  ],
+  "rumori": [
+   {
+    "livello": "0 Silenzioso",
+    "esempi": "muoversi con Furtività, sussurrare, armi Silenziose, scassinare",
+    "distanza": "la stessa stanza"
+   },
+   {
+    "livello": "1 Basso",
+    "esempi": "parlare, scavare, avvitare a mano, tagliabulloni, galline",
+    "distanza": "10 m"
+   },
+   {
+    "livello": "2 Normale",
+    "esempi": "gridare, rompere un vetro, trascinare mobili, segare a mano, piede di porco, carrello della spesa",
+    "distanza": "50 m"
+   },
+   {
+    "livello": "3 Forte",
+    "esempi": "martellare, spallate a una porta, trapano, motore d'auto, generatore, cane che abbaia",
+    "distanza": "200 m"
+   },
+   {
+    "livello": "4 Molto forte",
+    "esempi": "spari, motosega, smerigliatrice, saldatrice col generatore, allarme d'auto, megafono",
+    "distanza": "1 km"
+   },
+   {
+    "livello": "5 Assordante",
+    "esempi": "esplosioni, sirena, sparatoria lunga",
+    "distanza": "3 km"
+   }
+  ],
+  "zone": [
+   {
+    "nome": "Isolato in campagna o in montagna",
+    "base": 0
+   },
+   {
+    "nome": "Paese o periferia",
+    "base": 1
+   },
+   {
+    "nome": "Città",
+    "base": 2
+   },
+   {
+    "nome": "Centro città, vicino a un ospedale o al passaggio di un'orda",
+    "base": 3
+   }
+  ],
+  "attenzione": [
+   {
+    "nome": "Luce visibile da fuori di notte",
+    "mod": 1
+   },
+   {
+    "nome": "Fumo di giorno (camino, fuoco all'aperto)",
+    "mod": 1
+   },
+   {
+    "nome": "Rumore continuo (generatore non insonorizzato, lavori ogni giorno)",
+    "mod": 1
+   },
+   {
+    "nome": "Rifiuti o cadaveri lasciati vicino",
+    "mod": 1
+   },
+   {
+    "nome": "Più di 10 persone, o veicoli che vanno e vengono ogni giorno",
+    "mod": 1
+   },
+   {
+    "nome": "Finestre oscurate",
+    "mod": -1
+   },
+   {
+    "nome": "Accesso nascosto o mimetizzato (Survivalismo Specialista)",
+    "mod": -1
+   },
+   {
+    "nome": "Generatore insonorizzato, cadaveri bruciati o sepolti lontano",
+    "mod": -1
+   }
+  ],
+  "riposi": [
+   {
+    "nome": "Precario",
+    "condizioni": "all'aperto senza riparo, in un'auto, senza nessuno di guardia, o con l'orda vicina",
+    "effetto": "-2 PS"
+   },
+   {
+    "nome": "Sicuro",
+    "condizioni": "al chiuso, ogni accesso chiuso (RES 2+ o barricato), qualcuno di guardia o un allarme",
+    "effetto": "normale"
+   },
+   {
+    "nome": "Comodo",
+    "condizioni": "come sicuro, più letti, caldo e un pasto caldo",
+    "effetto": "+1 PS e +2 PF"
+   }
+  ]
+ },
  "regole": [
   {
    "id": "c1",

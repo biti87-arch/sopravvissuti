@@ -86,6 +86,26 @@ eq(M.accettaP(tipo('band'), { cat: 'Kit', taglia: 'M' }, false, []), '', 'un kit
 eq(M.caselleOgg({ cat: 'Munizioni', qta: 25, conf: 10 }), 1.5, 'munizioni a confezioni');
 eq(M.pesoArmatura([{}, {}, {}, {}, { arm: 'Antiproiettile' }], trova).tot, 6, 'antiproiettile sul torso 6 kg');
 eq(M.azioniRound({ movimento: 5 }, { peso: 1, fatica: 3, morbo: 0, ingombroArm: 1 }), { sa: 0, sr: 2, mov: 4, note: ['peso', 'fatica'] }, 'SA e SR del round');
+// mezzi e rifugio
+var G = D.gruppo;
+eq(G.veicoli.length, 9, 'nove veicoli'); eq(G.modifiche.length, 19, 'diciannove modifiche');
+var mz = M.calcolaMezzo({ tipo: 'Fuoristrada o pick-up', modifiche: ['Rostro spartizombi', 'Lamiere sulla carrozzeria', 'Gancio di traino'], rimorchio: G.rimorchi[1].nome, agganciato: true, str: 7, caricoBordo: 1100 }, G, { asfalto: true });
+eq([mz.str, mz.res, mz.fascia, mz.avvisi.length], [9, 4, 0, 0], 'pick-up con rostro, lamiere e rimorchio');
+var sov = M.calcolaMezzo({ tipo: 'Utilitaria', caricoBordo: 2000 }, G);
+eq(sov.fascia, 3, 'oltre il doppio non parte');
+var mezza = M.calcolaMezzo({ tipo: 'Utilitaria', caricoBordo: Math.round(M.calcolaMezzo({ tipo: 'Utilitaria' }, G).carico * 1.8) }, G);
+eq(mezza.fascia, 2, 'quasi il doppio: seconda fascia');
+eq(M.calcolaMezzo({ tipo: 'Utilitaria', rimorchio: G.rimorchi[1].nome, agganciato: true }, G).avvisi.length > 0, true, 'rimorchio senza gancio');
+var rc = M.riempiCasse([{ taglia: 'MG', qta: 3 }, { taglia: 'P', qta: 1 }, { cat: 'Munizioni', qta: 40, conf: 20 }], 2);
+eq(rc.fuori.length, 0, 'casse: tutto dentro');
+eq(M.pressioneDa(25, G.pressione), 4, 'pressione di 25 zombi');
+eq(M.minutiStrato(4, 2, 6), 3, '4 contro RES 2: 2 Str al minuto');
+eq(M.minutiStrato(2, 2, 6), 60, 'pressione pari: 1 Str ogni 10 minuti');
+eq(M.minutiStrato(1, 2, 6), null, 'regge');
+var as = M.assedio(25, 1, [{ nome: 'Barricata', res: 2, str: 4 }, { nome: 'Porta', res: 1, str: 6 }], G.pressione, 20);
+eq([as.zombi, as.pressione, as.tot], [20, 2, 46], 'assedio: 20 al massimo sull\'accesso, uno spinge');
+eq(M.attenzione(5, [2, 2]), 6, 'Attenzione al massimo 6');
+eq(M.autonomia(10, 4).giorni, 5, 'scorte per 4 persone');
 // ricerca
 var ris = M.cercaRegole(D.regole, 'azione scatenante');
 eq(ris.length > 0 && ris[0].capitolo, 'c8', 'ricerca azione scatenante');

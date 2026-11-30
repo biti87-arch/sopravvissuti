@@ -230,7 +230,8 @@ for h1, tit, corpo in blocchi3(zb):
 
 # ---------------------------------------------------------------- uscita
 from parse_scheda import scheda
-dati = {'scheda': scheda(MD, avvisi), 'regole': regole, 'saccheggio': {'zone': zone, 'spazzatura': spazzatura, 'tipica': tipica}, 'bestiario': bestiario}
+from parse_gruppo import gruppo
+dati = {'scheda': scheda(MD, avvisi), 'gruppo': gruppo(MD, avvisi), 'regole': regole, 'saccheggio': {'zone': zone, 'spazzatura': spazzatura, 'tipica': tipica}, 'bestiario': bestiario}
 json.dump(dati, open(os.path.join(R, 'sopravvissuti.json'), 'w', encoding='utf8'), ensure_ascii=False, indent=1)
 print('capitoli', len(regole), 'sezioni', sum(len(c['sezioni']) for c in regole),
       '| zone saccheggio', len(zone), '| creature', len(bestiario))

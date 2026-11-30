@@ -25,20 +25,21 @@ function sg(n) { return n > 0 ? '+' + n : String(n); }
 function num(v) { var n = parseFloat(String(v).replace(',', '.')); return isNaN(n) ? 0 : n; }
 
 function vistaSchede() {
-  if (SCH.pg && pgAttivo()) return schedaPG();
-  SCH.pg = null;
+  if (SCH.pg && pgAttivo()) { SCH.mezzo = null; SCH.rif = null; return schedaPG(); }
+  if (SCH.mezzo && mezzoAttivo()) return schedaMezzo();
+  if (SCH.rif && rifAttivo()) return schedaRifugio();
+  SCH.pg = null; SCH.mezzo = null; SCH.rif = null; SCH.ctx = null;
   $('#main').innerHTML = '<div class="intest"><h1>Schede</h1><button class="btn prim" id="nuovo-pg">+ Nuovo personaggio</button><p>I personaggi restano su questo dispositivo. I numeri calcolati si aggiornano da soli.</p></div>' +
     '<div class="stack"><div class="griglia">' + (S.pg.length ? S.pg.map(function (p) {
       var k = kPG(p);
       return '<button class="cliccabile cr-card" data-pg="' + p.id + '"><div class="gr">' + esc((p.mestiere || 'Mestiere da scegliere') + ' · ' + p.livello + '° livello') + '</div><h3>' + esc(p.nome) + '</h3>' +
         '<div class="stat"><span>PF ' + (p.pf == null ? k.pfMax : p.pf) + '/' + k.pfMax + '</span><span>PS ' + (p.ps == null ? k.psMax : p.ps) + '/' + k.psMax + '</span><span>Str ' + k.strategia + '</span>' + (p.morbo.on ? '<span style="color:var(--bad)">Morbo</span>' : '') + '</div></button>';
     }).join('') : '<p class="vuoto">Nessun personaggio. Premi «Nuovo personaggio».</p>') + '</div>' +
-    '<div class="griglia">' + [['Mezzo', 'Posti, carico utile, casse da 24 caselle, modifiche.'], ['Rifugio', 'Accessi con RES e Struttura, barricate, Attenzione, scorte.']].map(function (x) {
-      return '<div class="pann"><h3 style="font-size:1.2rem">' + x[0] + '</h3><p class="nota">' + x[1] + '</p><span class="chip" style="color:var(--warn)">In arrivo</span></div>';
-    }).join('') + '</div>' +
+    elencoGruppo() +
     '<details class="pann"><summary style="cursor:pointer;font-weight:600">Importa un personaggio</summary><div class="stack" style="margin-top:10px"><textarea id="imp-pg" placeholder="Incolla qui il testo copiato con «Esporta»"></textarea><div><button class="btn" id="imp-pg-ok">Importa</button></div></div></details></div>';
   $('#nuovo-pg').onclick = function () { var p = nuovoPG(); S.pg.push(p); salva(); SCH.pg = p.id; SCH.tab = 'pers'; vistaSchede(); };
   $$('[data-pg]').forEach(function (b) { b.onclick = function () { SCH.pg = b.dataset.pg; vistaSchede(); }; });
+  legaElencoGruppo();
   $('#imp-pg-ok').onclick = function () {
     try { var p = JSON.parse($('#imp-pg').value); if (!p || !p.car || !p.abil) throw 0; p.id = 'pg-' + uid(); S.pg.push(Object.assign(nuovoPG(), p)); salva(); vistaSchede(); toast('Personaggio importato'); }
     catch (e) { toast('Il testo non è un personaggio di Sopravvissuti'); }
@@ -47,6 +48,7 @@ function vistaSchede() {
 
 var TABS_PG = [['pers', 'Personaggio'], ['abil', 'Abilità'], ['comb', 'Combattimento'], ['equip', 'Equipaggiamento'], ['zaino', 'Zaino'], ['cond', 'Condizione'], ['capa', 'Capacità e Doti'], ['storia', 'Storia']];
 function schedaPG() {
+  SCH.ctx = null; SCH.mezzo = null; SCH.rif = null;
   var p = pgAttivo(), k = kPG(p);
   if (p.pf == null) p.pf = k.pfMax; if (p.ps == null) p.ps = k.psMax;
   p.zone.forEach(function (z, i) { if (z.pr == null) z.pr = k.zone[i].pr; });
@@ -84,7 +86,7 @@ function vitali() {
 
 // ---------- campi generici legati al personaggio
 function campo(label, path, opz) {
-  opz = opz || {}; var p = pgAttivo(), v = getP(p, path);
+  opz = opz || {}; var p = ogAttivo(), v = getP(p, path);
   var attr = ' data-k="' + path + '"' + (opz.num ? ' data-num="1"' : '');
   var inp = opz.select ? '<select' + attr + '>' + opz.select.map(function (o) { var val = Array.isArray(o) ? o[0] : o, lab = Array.isArray(o) ? o[1] : o; return '<option value="' + esc(val) + '"' + (String(val) === String(v) ? ' selected' : '') + '>' + esc(lab) + '</option>'; }).join('') + '</select>'
     : opz.area ? '<textarea' + attr + '>' + esc(v) + '</textarea>'
@@ -92,18 +94,18 @@ function campo(label, path, opz) {
   return '<label class="campo"' + (opz.flex ? ' style="flex:' + opz.flex + '"' : '') + '><span>' + label + '</span>' + inp + '</label>';
 }
 function legaCampi(box, dopo) {
-  var p = pgAttivo();
+  var p = ogAttivo();
   $$('[data-k]', box).forEach(function (el) {
     var ev = el.tagName === 'SELECT' || el.type === 'checkbox' ? 'change' : 'input';
     el.addEventListener(ev, function () {
-      var v = el.type === 'checkbox' ? el.checked : el.dataset.num ? num(el.value) : el.value;
+      var v = el.type === 'checkbox' ? el.checked : el.dataset.vuoto && el.value === '' ? null : el.dataset.num ? num(el.value) : el.value;
       setP(p, el.dataset.k, v); salva(); if (dopo) dopo(el);
     });
   });
 }
 // elenco con righe modificabili: colonne [{k, label, num, w}]
 function elenco(path, colonne, opz) {
-  opz = opz || {}; var p = pgAttivo(), l = getP(p, path) || [];
+  opz = opz || {}; var p = ogAttivo(), l = getP(p, path) || [];
   return '<div class="tbl elenco"><table><thead><tr>' + colonne.map(function (c) { return '<th' + (c.w ? ' style="width:' + c.w + '"' : '') + '>' + c.label + '</th>'; }).join('') + '<th style="width:36px"></th></tr></thead><tbody>' +
     l.map(function (r, i) {
       return '<tr>' + colonne.map(function (c) { return '<td><input ' + (c.num ? 'type="number" step="any" data-num="1"' : 'type="text"') + ' data-k="' + path + '.' + i + '.' + c.k + '" value="' + esc(r[c.k] == null ? '' : r[c.k]) + '" aria-label="' + c.label + '"></td>'; }).join('') +
@@ -112,7 +114,7 @@ function elenco(path, colonne, opz) {
     '<div class="riga" style="gap:6px"><button class="btn picc" data-agg="' + path + '">+ Riga</button>' + (opz.catalogo ? '<button class="btn picc" data-cat="' + path + '" data-tipi="' + esc(opz.catalogo) + '">+ Dall\'equipaggiamento</button>' : '') + '</div>';
 }
 function legaElenchi(box, ridisegna) {
-  var p = pgAttivo();
+  var p = ogAttivo();
   $$('[data-agg]', box).forEach(function (b) { b.onclick = function () { getP(p, b.dataset.agg).push({}); salva(); ridisegna(); }; });
   $$('[data-via]', box).forEach(function (b) { b.onclick = function () { var x = b.dataset.via.split(':'); getP(p, x[0]).splice(+x[1], 1); salva(); ridisegna(); }; });
   $$('[data-cat]', box).forEach(function (b) { b.onclick = function () { sceltaCatalogo(b.dataset.tipi, function (it) { getP(p, b.dataset.cat).push(rigaDaCatalogo(it, b.dataset.cat)); salva(); ridisegna(); }); }; });
@@ -280,7 +282,7 @@ function tabComb(box) {
 function ricarica(p, a, fatto) {
   var cap = parseInt(a.caricatore, 10) || 0, manca = cap - (a.colpi || 0), m = /\[(\w+)\]\s*(.*)$/.exec(a.caricatore || ''), chiave = M.normalizza(m ? m[2] : '').replace(/[^a-z0-9]/g, '');
   if (manca <= 0) { toast('Caricatore già pieno'); return; }
-  var l = p.inv.filter(function (o) { return o.cat === 'Munizioni' && num(o.qta) > 0 && o.dove !== 'altrove'; });
+  var l = p.inv.filter(function (o) { return o.cat === 'Munizioni' && num(o.qta) > 0 && o.dove !== 'altrove' && !/^mezzo:/.test(o.dove || ''); });
   var adatta = function (o) { var n = M.normalizza(o.nome + ' ' + (o.note || '')).replace(/[^a-z0-9]/g, ''); return chiave && (n.indexOf(chiave) >= 0 || chiave.indexOf(M.normalizza(o.nome).replace(/[^a-z0-9]/g, '').slice(0, 5)) >= 0); };
   l.sort(function (x, y) { return (adatta(y) ? 1 : 0) - (adatta(x) ? 1 : 0); });
   if (!l.length) { toast('Nessuna munizione nell\'equipaggiamento'); return; }
@@ -300,7 +302,7 @@ function disegnaArmi() {
     var b = a.bonus === 'pieno' ? k.bonusCac : a.bonus === 'meta' ? k.bonusCacMeta : 0, danni = a.danni + (b ? (b > 0 ? '+' : '') + b : '');
     var base = 'armi.' + i + '.';
     return '<div class="arma"><div class="riga" style="align-items:center;justify-content:space-between"><b style="font-size:1.05rem">' + esc(a.nome || 'Arma') + '</b><span class="mono" style="font-size:1.2rem"><b>' + M.percArma(p, k, a) + '%</b> · ' + esc(danni) + ' · ' + a.lesioni + ' les.</span></div>' +
-      '<div class="riga" style="align-items:end;gap:6px"><label class="campo" style="flex:1 1 220px"><span>Dove · ' + (/^P:/.test(a.dove) ? 'prenderla costa 1 SA' : /^zaino:/.test(a.dove) ? 'prenderla costa 2 SA' : a.dove === 'altrove' ? 'non ce l\'hai con te' : 'in mano o addosso') + '</span>' + selDove(p, a, true, 'data-adove="' + i + '"') + '</label>' + (a.caricatore ? '<button class="btn picc" data-ricarica="' + i + '">Ricarica</button>' : '') + '</div>' +
+      '<div class="riga" style="align-items:end;gap:6px"><label class="campo" style="flex:1 1 220px"><span>Dove · ' + (/^P:/.test(a.dove) ? 'prenderla costa 1 SA' : /^zaino:/.test(a.dove) ? 'prenderla costa 2 SA' : (a.dove === 'altrove' || /^mezzo:/.test(a.dove || '')) ? 'non ce l\'hai con te' : 'in mano o addosso') + '</span>' + selDove(p, a, true, 'data-adove="' + i + '"') + '</label>' + (a.caricatore ? '<button class="btn picc" data-ricarica="' + i + '">Ricarica</button>' : '') + '</div>' +
       '<div class="riga">' + campo('Nome', base + 'nome', { flex: '2 1 160px' }) + campo('Abilità', base + 'abilita', { select: ['Armi da Fuoco', 'Armi a Distanza', 'Armi da Mischia', 'Armi da Lotta'], flex: '1 1 140px' }) + campo('Mod %', base + 'mod', { num: true, flex: '0 1 70px' }) + '</div>' +
       '<div class="riga">' + campo('Danni', base + 'danni', { flex: '1 1 80px' }) + campo('Bonus FOR', base + 'bonus', { select: [['no', 'nessuno'], ['meta', 'metà'], ['pieno', 'pieno']], flex: '1 1 90px' }) + campo('Lesioni', base + 'lesioni', { num: true, flex: '0 1 70px' }) + campo('Tipo', base + 'tipo', { flex: '1 1 90px' }) + campo('Gittata/Portata', base + 'gittata', { flex: '1 1 90px' }) + '</div>' +
       '<div class="riga" style="align-items:end">' + campo('Caricatore', base + 'caricatore', { flex: '1 1 120px' }) +
@@ -382,7 +384,7 @@ function tuttiOgg(p) { return p.armi.map(function (a) { return { o: a, arma: tru
 function contenuto(p, dove, escluso) { return tuttiOgg(p).filter(function (x) { return x.o.dove === dove && x.o !== escluso; }).map(function (x) { return x.o; }); }
 function normalizzaDove(p) {
   var chiavi = slotsPG(p).map(function (s) { return 'P:' + s.key; }), zaini = p.vest.zaini.map(function (z) { return 'zaino:' + z.id; });
-  tuttiOgg(p).forEach(function (x) { var d = x.o.dove || 'mano'; if ((/^P:/.test(d) && chiavi.indexOf(d) < 0) || (/^zaino:/.test(d) && zaini.indexOf(d) < 0)) x.o.dove = 'mano'; });
+  tuttiOgg(p).forEach(function (x) { var d = x.o.dove || 'mano'; if ((/^P:/.test(d) && chiavi.indexOf(d) < 0) || (/^zaino:/.test(d) && zaini.indexOf(d) < 0) || (/^mezzo:/.test(d) && !mezzoDa(d))) x.o.dove = 'mano'; });
 }
 function capZaino(z) { var v = trovaCat(z.nome); return v ? num(v.campi.Caselle) : 0; }
 function usoZaino(p, z, escluso) { var l = contenuto(p, 'zaino:' + z.id, escluso); return { caselle: l.reduce(function (s, o) { return s + M.caselleOgg(o); }, 0), peso: l.reduce(function (s, o) { return s + num(o.peso) * (o.qta == null || o.qta === '' ? 1 : num(o.qta)); }, 0), n: l.length }; }
@@ -390,6 +392,7 @@ function nomeZaino(z, i) { return 'Zaino ' + (i + 1) + ' · ' + (z.nome || '').s
 // motivo per cui l'oggetto non può andare lì ('' = può)
 function motivoDove(p, o, arma, dove) {
   if (dove === 'mano' || dove === 'altrove' || dove === o.dove) return '';
+  if (/^mezzo:/.test(dove)) { var mz = mezzoDa(dove); if (!mz) return 'non c\'è'; var lm = spazioLiberoMezzo(mz, o); return M.caselleOgg(o) > lm + 1e-9 ? 'casse piene (liberi ' + fmt(lm) + ')' : ''; }
   if (/^zaino:/.test(dove)) {
     var z = p.vest.zaini.filter(function (x) { return 'zaino:' + x.id === dove; })[0]; if (!z) return 'non c\'è';
     var lib = capZaino(z) - usoZaino(p, z, o).caselle; return M.caselleOgg(o) > lib + 1e-9 ? 'liberi ' + fmt(lib) + ', ne servono ' + fmt(M.caselleOgg(o)) : '';
@@ -401,6 +404,7 @@ function fmt(n) { return String(Math.round(n * 100) / 100).replace('.', ','); }
 function testoDove(p, d) {
   if (!d || d === 'mano') return 'addosso';
   if (d === 'altrove') return 'altrove';
+  if (/^mezzo:/.test(d)) { var mz = mezzoDa(d); return mz ? 'sul mezzo «' + mz.nome + '»' : 'addosso'; }
   if (/^zaino:/.test(d)) { var i = p.vest.zaini.map(function (z) { return 'zaino:' + z.id; }).indexOf(d); return i < 0 ? 'addosso' : nomeZaino(p.vest.zaini[i], i); }
   var sl = slotsPG(p), j = sl.map(function (s) { return 'P:' + s.key; }).indexOf(d); return j < 0 ? 'addosso' : '[P] ' + (j + 1) + ' · ' + contBreve(sl[j]);
 }
@@ -408,7 +412,8 @@ function selDove(p, o, arma, attr) {
   var sl = slotsPG(p), opz = [['mano', 'Addosso o in mano', '']];
   p.vest.zaini.forEach(function (z, i) { var u = usoZaino(p, z, o); opz.push(['zaino:' + z.id, nomeZaino(z, i) + ' (' + fmt(capZaino(z) - u.caselle) + ' libere) · 2 SA', motivoDove(p, o, arma, 'zaino:' + z.id)]); });
   sl.forEach(function (s, j) { opz.push(['P:' + s.key, '[P] ' + (j + 1) + ' · ' + contBreve(s) + ' · 1 SA', motivoDove(p, o, arma, 'P:' + s.key)]); });
-  opz.push(['altrove', 'Lasciato altrove (rifugio, mezzo): non pesa', '']);
+  (S.mezzi || []).forEach(function (m) { opz.push(['mezzo:' + m.id, 'Sul mezzo «' + m.nome + '»: non pesa', motivoDove(p, o, arma, 'mezzo:' + m.id)]); });
+  opz.push(['altrove', 'Lasciato altrove (rifugio): non pesa', '']);
   return '<select ' + attr + ' aria-label="Dove">' + opz.map(function (x) { var sel = (o.dove || 'mano') === x[0]; return '<option value="' + esc(x[0]) + '"' + (sel ? ' selected' : '') + (x[2] && !sel ? ' disabled' : '') + '>' + esc(x[1] + (x[2] && !sel ? ' — ' + x[2] : '')) + '</option>'; }).join('') + '</select>';
 }
 // mette l'oggetto nel primo posto dove entra: lo zaino indicato, poi gli altri zaini, poi addosso
@@ -422,8 +427,9 @@ function pesoEquip(p) {
   var v = p.vest, w = { vest: 0, armature: 0, armi: 0, inv: 0, altrove: 0 };
   [v.completo].concat(v.accessori, v.contenitori, v.zaini.map(function (z) { return z.nome; })).forEach(function (n) { var c = trovaCat(n); if (c) w.vest += num(c.campi.Peso); });
   w.armature = M.pesoArmatura(p.zone, trovaCat).tot;
-  p.armi.forEach(function (a) { if (a.dove === 'altrove') w.altrove += num(a.peso); else w.armi += num(a.peso); });
-  p.inv.forEach(function (o) { var x = num(o.peso) * (o.qta == null || o.qta === '' ? 1 : num(o.qta)); if (o.dove === 'altrove') w.altrove += x; else w.inv += x; });
+  var via = function (d) { return d === 'altrove' || /^mezzo:/.test(d || ''); };
+  p.armi.forEach(function (a) { if (via(a.dove)) w.altrove += num(a.peso); else w.armi += num(a.peso); });
+  p.inv.forEach(function (o) { var x = num(o.peso) * (o.qta == null || o.qta === '' ? 1 : num(o.qta)); if (via(o.dove)) w.altrove += x; else w.inv += x; });
   w.tot = Math.round((w.vest + w.armature + w.armi + w.inv) * 10) / 10;
   return w;
 }
@@ -456,7 +462,7 @@ function tabEquip(box) {
       (k.ing.armatura ? '<div class="avviso">Ingombro delle armature: -' + k.ing.armatura + ' esagoni di Movimento e -' + k.ing.armatura * 10 + '% ai test fisici.</div>' : '') +
       (k.malusArm.rigida ? '<div class="nota">Armature rigide: ' + k.malusArm.rigida + '% ad Atletica e Furtività (già nei totali).</div>' : '') +
       (k.malusArm.rumorosa ? '<div class="nota">Armatura rumorosa: -10% a Furtività per muoversi.</div>' : '') +
-      '<div class="nota">Vestiti ' + fmt(w.vest) + ' · armature ' + fmt(w.armature) + ' · armi ' + fmt(w.armi) + ' · oggetti ' + fmt(w.inv) + ' kg' + (w.altrove ? ' · lasciati altrove ' + fmt(w.altrove) + ' kg (non contano)' : '') + '</div></div>' +
+      '<div class="nota">Vestiti ' + fmt(w.vest) + ' · armature ' + fmt(w.armature) + ' · armi ' + fmt(w.armi) + ' · oggetti ' + fmt(w.inv) + ' kg' + (w.altrove ? ' · sul mezzo o altrove ' + fmt(w.altrove) + ' kg (non contano)' : '') + '</div></div>' +
     (pac || !v.zaini.length ? '<details class="pann"' + (!p.inv.length && !p.armi.length ? ' open' : '') + '><summary style="cursor:pointer;font-weight:600">Equipaggiamento iniziale</summary><div class="stack" style="margin-top:8px">' +
       '<div class="nota">Dotazione base: un completo, zaino medio, 1 razione d\'acqua e 1 di cibo. Poi il pacchetto del Mestiere (12 modici) + 12 modici liberi, oppure 24 modici liberi. 1 modico = 2 irrisori; 2 modici = 1 ricercato; 4 modici = 1 costoso. Niente preziosi o rari al 1° livello.</div>' +
       (pac ? '<div><b>Pacchetto · ' + esc(p.mestiere) + '</b><div class="nota">' + esc(pac) + '</div></div>' : '') +
@@ -532,7 +538,7 @@ function legaInv(box, p, zaino, rifai) {
   $$('[data-inv]', box).forEach(function (el) { el.addEventListener('change', function () {
     var x = el.dataset.inv.split(':'), o = trova(x[0]); if (!o) return;
     o[x[1]] = el.type === 'checkbox' ? el.checked : /^(qta|peso|usi|conf)$/.test(x[1]) ? num(el.value) : el.value;
-    if (/^(qta|taglia|conf)$/.test(x[1]) && o.dove !== 'mano' && o.dove !== 'altrove') { var d = o.dove; o.dove = 'mano'; var mot = motivoDove(p, o, false, d); if (mot) toast('Non entra più: ' + mot + '. Spostato addosso.'); else o.dove = d; }
+    if (/^(qta|taglia|conf)$/.test(x[1]) && o.dove !== 'mano' && o.dove !== 'altrove' && !/^mezzo:/.test(o.dove || '')) { var d = o.dove; o.dove = 'mano'; var mot = motivoDove(p, o, false, d); if (mot) toast('Non entra più: ' + mot + '. Spostato addosso.'); else o.dove = d; }
     rifai();
   }); });
   $$('[data-inv-dove]', box).forEach(function (s) { s.onchange = function () { var o = trova(s.dataset.invDove); if (o) o.dove = s.value; rifai(); }; });
