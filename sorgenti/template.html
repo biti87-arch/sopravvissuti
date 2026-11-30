@@ -210,6 +210,17 @@ h3.sez{font-size:1.15rem}
 .gradi{display:inline-flex;align-items:center;gap:3px;flex-wrap:wrap}
 .pallino{width:18px;height:18px;border-radius:50%;border:2px solid var(--olive);background:transparent;cursor:pointer;padding:0}
 .pallino.pieno{background:var(--olive)}
+.ritratto{width:96px;height:96px;border-radius:8px;border:1px solid var(--line);background:var(--bg);display:flex;align-items:center;justify-content:center;overflow:hidden;flex:0 0 auto}
+.ritratto img{width:100%;height:100%;object-fit:cover}
+.pg-foto{width:64px;height:64px;border-radius:8px;object-fit:cover;border:1px solid var(--line)}
+.ogg{border:1px solid var(--line);border-radius:8px;padding:8px;background:var(--bg);display:flex;flex-direction:column;gap:6px}
+.ogg .campo span{font-size:.65rem}
+.liv-striscia{display:grid;grid-template-columns:repeat(auto-fill,minmax(52px,1fr));gap:4px}
+.liv{display:flex;flex-direction:column;align-items:center;gap:2px;border:1px solid var(--line);border-radius:6px;padding:4px 2px;background:var(--bg);cursor:pointer}
+.liv small{font-size:.65rem;color:var(--muted)}
+.liv b{font-family:var(--f-mono);font-size:.8rem}
+.liv.ora{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.liv.poi{opacity:.55}
 .pallino.fisso.pieno{background:var(--accent);border-color:var(--accent)}
 .pallino.fisso{cursor:default}
 .legenda{display:flex;align-items:center;gap:6px;flex-wrap:wrap}

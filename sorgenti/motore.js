@@ -294,6 +294,80 @@
     return { liberi: tot, usati: usati, restano: tot - usati, mestiere: (pg.sceltaM || []).length, attitudine: Object.keys(pg.sceltaA || {}).length };
   }
 
+  // ---------------------------------------------------------------- equipaggiamento (cap. 7 §2-3)
+  // Caselle [P]: tasche del completo, accessori (tasca nascosta), contenitori a portata di mano, tasche esterne degli zaini.
+  // Ogni casella [P] vale 1 casella (1 medio, 2 piccoli o 4 molto piccoli); niente oggetti grandi, salvo il fodero.
+  var ORDINE_TAGLIE = ['MP', 'P', 'M', 'G', 'MG'];
+  function tagliaN(t) { var i = ORDINE_TAGLIE.indexOf(t); return i < 0 ? 2 : i; }
+  function numero(v) { var n = parseFloat(String(v == null ? '' : v).replace(',', '.')); return isNaN(n) ? 0 : n; }
+  function qtaDi(o) { return o.qta == null || o.qta === '' ? 1 : numero(o.qta); }
+  // caselle occupate da una riga: le munizioni contano a confezioni (ogni confezione è un oggetto piccolo)
+  function caselleOgg(o) {
+    if (o.cat === 'Munizioni') return Math.ceil(qtaDi(o) / Math.max(1, numero(o.conf) || 10)) * CASELLE_TAGLIA.P;
+    return (CASELLE_TAGLIA[o.taglia] || 1) * Math.max(0, qtaDi(o));
+  }
+  function tipoContenitore(nome, note) {
+    var s = (nome + ' ' + (note || '')).toLowerCase();
+    if (/fondina/.test(s)) return 'fondina';
+    if (/fodero|aggancio da schiena/.test(s)) return 'fodero';
+    if (/bandoliera|cartucciera/.test(s)) return 'band';
+    if (/tasca nascosta/.test(s)) return 'nasc';
+    return 'gen';
+  }
+  var NOMI_SLOT = { gen: 'tasca', fondina: 'fondina', fodero: 'fodero', band: 'bandoliera', nasc: 'tasca nascosta' };
+  // v = { completo, accessori[], contenitori[], zaini[{id, nome}] }, trova(nome) -> voce del catalogo
+  function slotP(v, trova, extra) {
+    var out = [], agg = function (chiave, cont, tipo, n) { for (var j = 0; j < n; j++) out.push({ key: chiave + ':' + j, cont: cont, tipo: tipo }); };
+    var c = v.completo && trova(v.completo);
+    if (c) {
+      agg('completo', c.nome, 'gen', numero(c.campi['Caselle [P]']));
+      if (/fondina/i.test(c.campi.Note || '')) agg('completo-fondina', c.nome, 'fondina', 1);
+    }
+    (v.accessori || []).forEach(function (n, i) { var a = trova(n); if (a && /\[P\]/.test(a.campi.Effetto || '')) agg('acc' + i, a.nome, tipoContenitore(a.nome), 1); });
+    (v.contenitori || []).forEach(function (n, i) { var a = trova(n); if (a) agg('cont' + i, a.nome, tipoContenitore(a.nome, a.campi.Note), numero(a.campi['Caselle [P]'])); });
+    (v.zaini || []).forEach(function (z) { var a = trova(z.nome); var m = a && /(\d+)\s*\[P\]/.exec(a.campi.Note || ''); if (m) agg('zest-' + z.id, 'Zaino ' + a.nome.split(' (')[0].toLowerCase() + ' (tasca esterna)', 'gen', +m[1]); });
+    if (extra && extra.trasportatore && (c || (v.accessori || []).length)) agg('te', 'Trasportatore Eccelso', 'gen', 1);
+    return out;
+  }
+  // '' se l'oggetto entra nella casella [P], altrimenti il motivo. dentro = oggetti già nella casella (escluso questo)
+  function accettaP(slot, o, arma, dentro) {
+    var t = tagliaN(o.taglia), occ = (dentro || []).reduce(function (s, x) { return s + caselleOgg(x); }, 0);
+    if (slot.tipo === 'fondina') { if (!arma) return 'solo armi'; if (t > 2) return 'arma troppo grande'; return dentro.length ? 'già occupata' : ''; }
+    if (slot.tipo === 'fodero') { if (!arma) return 'solo armi'; if (t > 3) return 'arma troppo grande'; return dentro.length ? 'già occupato' : ''; }
+    if (slot.tipo === 'band') {
+      if (o.cat === 'Kit') return dentro.length ? 'già occupata' : '';
+      if (o.cat !== 'Munizioni' && t > 1) return 'solo munizioni, oggetti piccoli o 1 kit';
+      if (dentro.some(function (x) { return x.cat === 'Kit'; })) return 'c\'è già un kit';
+    }
+    if (slot.tipo === 'nasc' && t > 1) return 'solo oggetti piccoli';
+    if (t > 2) return 'troppo grande per una tasca';
+    if (occ + caselleOgg(o) > 1) return occ ? 'non c\'è abbastanza posto' : 'occupa più di una casella';
+    return '';
+  }
+  // armatura indossata: unità per zona (braccia 1, gambe 2, torso 3, ventre 1, testa 1)
+  var UNITA_ZONA = [1, 1, 2, 2, 3, 1, 1];
+  function pesoArmatura(zone, trova) {
+    var tot = 0, righe = [];
+    (zone || []).forEach(function (z, i) { var a = z.arm && trova(z.arm); if (!a) return; var w = numero(a.campi.Peso) * UNITA_ZONA[i]; tot += w; righe.push({ zona: i, nome: a.nome, unita: UNITA_ZONA[i], peso: w }); });
+    return { tot: Math.round(tot * 10) / 10, righe: righe };
+  }
+  // malus delle armature: Rigida -5% Atletica e Furtività per zona coperta oltre la seconda (max -15%); Rumorosa -10% Furtività per muoversi
+  function malusArmatura(zone, trova) {
+    var rig = 0, rum = false;
+    (zone || []).forEach(function (z) { var a = z.arm && trova(z.arm); if (!a) return; var n = a.campi.Note || ''; if (/Rigida/.test(n)) rig++; if (/Rumorosa/.test(n)) rum = true; });
+    return { rigida: -Math.min(15, Math.max(0, rig - 2) * 5), rumorosa: rum ? -10 : 0 };
+  }
+  // SA, SR e Movimento del round con i malus di peso, fatica, Morbo e armature
+  function azioniRound(k, opz) {
+    var sa = 3, sr = 3, note = [];
+    var pes = [[0, 0], [2, 0], [3, 1], [3, 1]][opz.peso || 0]; sa -= pes[0]; sr -= pes[1]; if (opz.peso) note.push('peso');
+    var fat = [[0, 0], [0, 0], [0, 1], [1, 1], [2, 1], [3, 3]][opz.fatica || 0]; sa -= fat[0]; sr -= fat[1]; if (fat[0] || fat[1]) note.push('fatica');
+    if (opz.morbo === 2) { sr -= 1; note.push('Morbo'); } if (opz.morbo === 3) { sa -= 1; note.push('Morbo'); }
+    var mov = k.movimento - (opz.ingombroArm || 0);
+    if (opz.gambaKO || opz.peso === 3) mov = opz.peso === 3 ? 0 : Math.floor(mov / 2);
+    return { sa: Math.max(0, sa), sr: Math.max(0, sr), mov: Math.max(0, mov), note: note };
+  }
+
   var M = {
     d: d, tiraEspressione: tiraEspressione, esitoTest: esitoTest,
     ritrovamentiDaTest: ritrovamentiDaTest, voceDa: voceDa, quantita: quantita, tiraSpazzatura: tiraSpazzatura,
@@ -304,7 +378,8 @@
     normalizza: normalizza, cercaRegole: cercaRegole,
     GRADI: GRADI, NOMI_GRADI: NOMI_GRADI, TS: TS, TETTO_TS: TETTO_TS, CASELLE_TAGLIA: CASELLE_TAGLIA, gradoMassimo: gradoMassimo, pfTabella: pfTabella,
     calcolaPG: calcolaPG, testAbilita: testAbilita, testCaratteristica: testCaratteristica, percArma: percArma, ingombro: ingombro, morbo: morbo, fineGiornata: fineGiornata,
-    ARMI: ARMI, vociAbilita: vociAbilita, passiLiberiTotali: passiLiberiTotali, gradoFisso: gradoFisso, ricalcolaGradi: ricalcolaGradi, passiAbilita: passiAbilita
+    ARMI: ARMI, vociAbilita: vociAbilita, passiLiberiTotali: passiLiberiTotali, gradoFisso: gradoFisso, ricalcolaGradi: ricalcolaGradi, passiAbilita: passiAbilita,
+    ORDINE_TAGLIE: ORDINE_TAGLIE, caselleOgg: caselleOgg, tipoContenitore: tipoContenitore, NOMI_SLOT: NOMI_SLOT, slotP: slotP, accettaP: accettaP, UNITA_ZONA: UNITA_ZONA, pesoArmatura: pesoArmatura, malusArmatura: malusArmatura, azioniRound: azioniRound
   };
   if (typeof module !== 'undefined' && module.exports) module.exports = M; else root.Motore = M;
 })(this);

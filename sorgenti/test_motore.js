@@ -70,6 +70,22 @@ M.ricalcolaGradi(pp);
 eq(pp.abil.Guida.g, 3, 'mestiere + attitudine + libero'); eq(pp.abil.Vigore.g, 2, 'predisposizione'); eq(pp.abil.Atletica.sp, 3, 'scheda vecchia: gradi come passi liberi');
 eq(M.passiAbilita(pp), { liberi: 10, usati: 4, restano: 6, mestiere: 1, attitudine: 1 }, 'conteggio passi');
 pp.livello = 4; eq(M.passiAbilita(pp).liberi, 13, 'un passo per livello dal 2°');
+// equipaggiamento
+var CAT = D.scheda.catalogo, trova = function (n) { return CAT.filter(function (x) { return x.nome === n; })[0]; };
+var sl = M.slotP({ completo: 'Divisa', accessori: ['Tasca nascosta'], contenitori: ['Fodero o aggancio da schiena', 'Bandoliera o cartucciera'], zaini: [{ id: 'a', nome: 'Grande (da trekking)' }] }, trova, {});
+eq(sl.length, 4 + 1 + 1 + 1 + 2 + 2, 'caselle [P] da completo, accessori, contenitori, zaino');
+var tipo = function (t) { return sl.filter(function (s) { return s.tipo === t; })[0]; };
+eq(M.accettaP(tipo('fondina'), { taglia: 'M' }, true, []), '', 'pistola in fondina');
+eq(M.accettaP(tipo('fondina'), { taglia: 'P', cat: 'Oggetti vari' }, false, []) !== '', true, 'niente oggetti in fondina');
+eq(M.accettaP(tipo('fodero'), { taglia: 'G' }, true, []), '', 'arma grande nel fodero');
+eq(M.accettaP(tipo('gen'), { taglia: 'G' }, true, []) !== '', true, 'niente oggetti grandi in tasca');
+eq(M.accettaP(tipo('gen'), { taglia: 'P' }, false, [{ taglia: 'P' }]), '', 'due piccoli in una casella');
+eq(M.accettaP(tipo('gen'), { taglia: 'P' }, false, [{ taglia: 'M' }]) !== '', true, 'casella piena');
+eq(M.accettaP(tipo('nasc'), { taglia: 'M' }, false, []) !== '', true, 'tasca nascosta solo piccoli');
+eq(M.accettaP(tipo('band'), { cat: 'Kit', taglia: 'M' }, false, []), '', 'un kit nella bandoliera');
+eq(M.caselleOgg({ cat: 'Munizioni', qta: 25, conf: 10 }), 1.5, 'munizioni a confezioni');
+eq(M.pesoArmatura([{}, {}, {}, {}, { arm: 'Antiproiettile' }], trova).tot, 6, 'antiproiettile sul torso 6 kg');
+eq(M.azioniRound({ movimento: 5 }, { peso: 1, fatica: 3, morbo: 0, ingombroArm: 1 }), { sa: 0, sr: 2, mov: 4, note: ['peso', 'fatica'] }, 'SA e SR del round');
 // ricerca
 var ris = M.cercaRegole(D.regole, 'azione scatenante');
 eq(ris.length > 0 && ris[0].capitolo, 'c8', 'ricerca azione scatenante');

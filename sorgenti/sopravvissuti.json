@@ -1787,8 +1787,10 @@
      "Caselle [P]": "0",
      "Peso": "1",
      "Valore": "Irrisorio",
-     "Note": ""
-    }
+     "Note": "",
+     "Taglia": "M"
+    },
+    "tagliaStimata": true
    },
    {
     "nome": "Abiti comuni",
@@ -1799,8 +1801,10 @@
      "Caselle [P]": "2",
      "Peso": "1,5",
      "Valore": "Modico",
-     "Note": "jeans, felpa, scarpe da ginnastica"
-    }
+     "Note": "jeans, felpa, scarpe da ginnastica",
+     "Taglia": "M"
+    },
+    "tagliaStimata": true
    },
    {
     "nome": "Abiti eleganti",
@@ -1811,8 +1815,10 @@
      "Caselle [P]": "1",
      "Peso": "1,5",
      "Valore": "Costoso",
-     "Note": ""
-    }
+     "Note": "",
+     "Taglia": "M"
+    },
+    "tagliaStimata": true
    },
    {
     "nome": "Abiti da lavoro",
@@ -1823,8 +1829,10 @@
      "Caselle [P]": "4",
      "Peso": "2,5",
      "Valore": "Ricercato",
-     "Note": "tuta o pantaloni cargo, scarpe antinfortunistiche"
-    }
+     "Note": "tuta o pantaloni cargo, scarpe antinfortunistiche",
+     "Taglia": "M"
+    },
+    "tagliaStimata": true
    },
    {
     "nome": "Abiti da escursione",
@@ -1835,8 +1843,10 @@
      "Caselle [P]": "3",
      "Peso": "2,5",
      "Valore": "Ricercato",
-     "Note": "include 1 cappello; scarponi"
-    }
+     "Note": "include 1 cappello; scarponi",
+     "Taglia": "M"
+    },
+    "tagliaStimata": true
    },
    {
     "nome": "Divisa",
@@ -1847,8 +1857,10 @@
      "Caselle [P]": "4",
      "Peso": "3",
      "Valore": "Costoso",
-     "Note": "militare, di polizia o da vigile del fuoco; include 1 fondina"
-    }
+     "Note": "militare, di polizia o da vigile del fuoco; include 1 fondina",
+     "Taglia": "G"
+    },
+    "tagliaStimata": true
    },
    {
     "nome": "Cappello",
@@ -1858,8 +1870,10 @@
      "CC": "2",
      "Peso": "0,5",
      "Valore": "Modico",
-     "Effetto": "protegge dall'insolazione"
-    }
+     "Effetto": "protegge dall'insolazione",
+     "Taglia": "P"
+    },
+    "tagliaStimata": true
    },
    {
     "nome": "Cappotto pesante",
@@ -1869,8 +1883,10 @@
      "CC": "3",
      "Peso": "2",
      "Valore": "Ricercato",
-     "Effetto": "protegge dall'assideramento"
-    }
+     "Effetto": "protegge dall'assideramento",
+     "Taglia": "M"
+    },
+    "tagliaStimata": true
    },
    {
     "nome": "Scarpe",
@@ -1880,8 +1896,10 @@
      "CC": "2",
      "Peso": "1",
      "Valore": "Modico",
-     "Effetto": ""
-    }
+     "Effetto": "",
+     "Taglia": "M"
+    },
+    "tagliaStimata": true
    },
    {
     "nome": "Scarponi",
@@ -1891,8 +1909,10 @@
      "CC": "2",
      "Peso": "2",
      "Valore": "Ricercato",
-     "Effetto": ""
-    }
+     "Effetto": "",
+     "Taglia": "M"
+    },
+    "tagliaStimata": true
    },
    {
     "nome": "Tasca nascosta",
@@ -1902,8 +1922,10 @@
      "CC": "2",
      "Peso": "—",
      "Valore": "Ricercato",
-     "Effetto": "1 [P] solo oggetti piccoli; contenuto invisibile, si trova solo con Rovistare [PER] -20%"
-    }
+     "Effetto": "1 [P] solo oggetti piccoli; contenuto invisibile, si trova solo con Rovistare [PER] -20%",
+     "Taglia": "P"
+    },
+    "tagliaStimata": true
    },
    {
     "nome": "Piccolo (zainetto, borsa a tracolla)",
@@ -1914,8 +1936,10 @@
      "CC": "1",
      "Peso": "0,5",
      "Valore": "Modico",
-     "Note": ""
-    }
+     "Note": "",
+     "Taglia": "P"
+    },
+    "tagliaStimata": true
    },
    {
     "nome": "Medio (da scuola o da escursione)",
@@ -1926,8 +1950,10 @@
      "CC": "2",
      "Peso": "1",
      "Valore": "Modico",
-     "Note": "chiusura sicura"
-    }
+     "Note": "chiusura sicura",
+     "Taglia": "M"
+    },
+    "tagliaStimata": true
    },
    {
     "nome": "Grande (da trekking)",
@@ -1938,8 +1964,10 @@
      "CC": "2",
      "Peso": "2",
      "Valore": "Ricercato",
-     "Note": "tasche esterne: 2 [P]"
-    }
+     "Note": "tasche esterne: 2 [P]",
+     "Taglia": "M"
+    },
+    "tagliaStimata": true
    },
    {
     "nome": "Da spedizione (militare con telaio)",
@@ -1950,8 +1978,10 @@
      "CC": "3",
      "Peso": "3",
      "Valore": "Costoso",
-     "Note": "tasche esterne: 2 [P]"
-    }
+     "Note": "tasche esterne: 2 [P]",
+     "Taglia": "G"
+    },
+    "tagliaStimata": true
    },
    {
     "nome": "Fondina",
@@ -1962,8 +1992,10 @@
      "CC": "1",
      "Peso": "—",
      "Valore": "Modico",
-     "Note": "un'arma della sua taglia"
-    }
+     "Note": "un'arma della sua taglia",
+     "Taglia": "P"
+    },
+    "tagliaStimata": true
    },
    {
     "nome": "Fodero o aggancio da schiena",
@@ -1974,8 +2006,10 @@
      "CC": "1",
      "Peso": "0,5",
      "Valore": "Modico",
-     "Note": "un'arma grande"
-    }
+     "Note": "un'arma grande",
+     "Taglia": "P"
+    },
+    "tagliaStimata": true
    },
    {
     "nome": "Marsupio",
@@ -1986,8 +2020,10 @@
      "CC": "1",
      "Peso": "—",
      "Valore": "Modico",
-     "Note": ""
-    }
+     "Note": "",
+     "Taglia": "P"
+    },
+    "tagliaStimata": true
    },
    {
     "nome": "Cintura con portaoggetti",
@@ -1998,8 +2034,10 @@
      "CC": "1",
      "Peso": "0,5",
      "Valore": "Modico",
-     "Note": ""
-    }
+     "Note": "",
+     "Taglia": "P"
+    },
+    "tagliaStimata": true
    },
    {
     "nome": "Bandoliera o cartucciera",
@@ -2010,8 +2048,10 @@
      "CC": "2",
      "Peso": "0,5",
      "Valore": "Ricercato",
-     "Note": "solo munizioni o oggetti piccoli; può contenere interamente 1 kit"
-    }
+     "Note": "solo munizioni o oggetti piccoli; può contenere interamente 1 kit",
+     "Taglia": "P"
+    },
+    "tagliaStimata": true
    },
    {
     "nome": "Gilet da pesca",
@@ -2022,8 +2062,10 @@
      "CC": "2",
      "Peso": "1",
      "Valore": "Modico",
-     "Note": ""
-    }
+     "Note": "",
+     "Taglia": "M"
+    },
+    "tagliaStimata": true
    },
    {
     "nome": "Gilet tattico",
@@ -2034,8 +2076,10 @@
      "CC": "3",
      "Peso": "1,5",
      "Valore": "Ricercato",
-     "Note": ""
-    }
+     "Note": "",
+     "Taglia": "M"
+    },
+    "tagliaStimata": true
    },
    {
     "nome": "Razione d'acqua",
@@ -2044,8 +2088,10 @@
     "campi": {
      "Peso": "1",
      "Valore": "Ricercato",
-     "Note": ""
-    }
+     "Note": "",
+     "Taglia": "M"
+    },
+    "tagliaStimata": true
    },
    {
     "nome": "Razione di cibo",
@@ -2054,8 +2100,10 @@
     "campi": {
      "Peso": "1",
      "Valore": "Modico",
-     "Note": ""
-    }
+     "Note": "",
+     "Taglia": "M"
+    },
+    "tagliaStimata": true
    },
    {
     "nome": "Accendino",
@@ -2064,8 +2112,10 @@
     "campi": {
      "CC": "2",
      "Peso": "—",
-     "Valore": "Modico"
-    }
+     "Valore": "Modico",
+     "Taglia": "MP"
+    },
+    "tagliaStimata": true
    },
    {
     "nome": "Adrenalina (0,5 mg)",
@@ -2074,8 +2124,10 @@
     "campi": {
      "CC": "1",
      "Peso": "—",
-     "Valore": "Modico"
-    }
+     "Valore": "Modico",
+     "Taglia": "P"
+    },
+    "tagliaStimata": true
    },
    {
     "nome": "Alcool (1 litro)",
@@ -2084,8 +2136,10 @@
     "campi": {
      "CC": "1",
      "Peso": "1",
-     "Valore": "Modico"
-    }
+     "Valore": "Modico",
+     "Taglia": "M"
+    },
+    "tagliaStimata": true
    },
    {
     "nome": "Antidolorifici (5 pillole)",
@@ -2094,8 +2148,10 @@
     "campi": {
      "CC": "1",
      "Peso": "—",
-     "Valore": "Modico"
-    }
+     "Valore": "Modico",
+     "Taglia": "P"
+    },
+    "tagliaStimata": true
    },
    {
     "nome": "Badile",
@@ -2104,8 +2160,10 @@
     "campi": {
      "CC": "2",
      "Peso": "2",
-     "Valore": "Modico"
-    }
+     "Valore": "Modico",
+     "Taglia": "G"
+    },
+    "tagliaStimata": true
    },
    {
     "nome": "Barattolo di vernice",
@@ -2114,8 +2172,10 @@
     "campi": {
      "CC": "1",
      "Peso": "1,5",
-     "Valore": "Modico"
-    }
+     "Valore": "Modico",
+     "Taglia": "M"
+    },
+    "tagliaStimata": true
    },
    {
     "nome": "Batteria per auto",
@@ -2124,8 +2184,10 @@
     "campi": {
      "CC": "3",
      "Peso": "15",
-     "Valore": "Costoso"
-    }
+     "Valore": "Costoso",
+     "Taglia": "G"
+    },
+    "tagliaStimata": true
    },
    {
     "nome": "Batteria per camion",
@@ -2134,8 +2196,10 @@
     "campi": {
      "CC": "3",
      "Peso": "35",
-     "Valore": "Costoso"
-    }
+     "Valore": "Costoso",
+     "Taglia": "MG"
+    },
+    "tagliaStimata": true
    },
    {
     "nome": "Batteria per moto",
@@ -2144,8 +2208,10 @@
     "campi": {
      "CC": "2",
      "Peso": "3",
-     "Valore": "Ricercato"
-    }
+     "Valore": "Ricercato",
+     "Taglia": "M"
+    },
+    "tagliaStimata": true
    },
    {
     "nome": "Becco Bunsen",
@@ -2154,8 +2220,10 @@
     "campi": {
      "CC": "1",
      "Peso": "0,5",
-     "Valore": "Ricercato"
-    }
+     "Valore": "Ricercato",
+     "Taglia": "P"
+    },
+    "tagliaStimata": true
    },
    {
     "nome": "Becher, beuta, matraccio",
@@ -2164,8 +2232,10 @@
     "campi": {
      "CC": "1",
      "Peso": "0,5",
-     "Valore": "Modico"
-    }
+     "Valore": "Modico",
+     "Taglia": "M"
+    },
+    "tagliaStimata": true
    },
    {
     "nome": "Binocolo",
@@ -2174,8 +2244,10 @@
     "campi": {
      "CC": "2",
      "Peso": "0,5",
-     "Valore": "Modico"
-    }
+     "Valore": "Modico",
+     "Taglia": "M"
+    },
+    "tagliaStimata": true
    },
    {
     "nome": "Bisturi elettrico",
@@ -2184,8 +2256,10 @@
     "campi": {
      "CC": "2",
      "Peso": "0,5",
-     "Valore": "Ricercato"
-    }
+     "Valore": "Ricercato",
+     "Taglia": "M"
+    },
+    "tagliaStimata": true
    },
    {
     "nome": "Borraccia",
@@ -2194,8 +2268,10 @@
     "campi": {
      "CC": "1",
      "Peso": "1",
-     "Valore": "Modico"
-    }
+     "Valore": "Modico",
+     "Taglia": "M"
+    },
+    "tagliaStimata": true
    },
    {
     "nome": "Bussola",
@@ -2204,8 +2280,10 @@
     "campi": {
      "CC": "2",
      "Peso": "—",
-     "Valore": "Ricercato"
-    }
+     "Valore": "Ricercato",
+     "Taglia": "P"
+    },
+    "tagliaStimata": true
    },
    {
     "nome": "Cacciavite",
@@ -2214,8 +2292,10 @@
     "campi": {
      "CC": "2",
      "Peso": "—",
-     "Valore": "Modico"
-    }
+     "Valore": "Modico",
+     "Taglia": "P"
+    },
+    "tagliaStimata": true
    },
    {
     "nome": "Carbone attivo",
@@ -2224,8 +2304,10 @@
     "campi": {
      "CC": "1",
      "Peso": "0,5",
-     "Valore": "Modico"
-    }
+     "Valore": "Modico",
+     "Taglia": "P"
+    },
+    "tagliaStimata": true
    },
    {
     "nome": "Catena (1 m)",
@@ -2234,8 +2316,10 @@
     "campi": {
      "CC": "2",
      "Peso": "1,5",
-     "Valore": "Modico"
-    }
+     "Valore": "Modico",
+     "Taglia": "M"
+    },
+    "tagliaStimata": true
    },
    {
     "nome": "Centrifuga da laboratorio",
@@ -2244,8 +2328,10 @@
     "campi": {
      "CC": "3",
      "Peso": "4",
-     "Valore": "Ricercato"
-    }
+     "Valore": "Ricercato",
+     "Taglia": "G"
+    },
+    "tagliaStimata": true
    },
    {
     "nome": "Chiave inglese",
@@ -2254,8 +2340,10 @@
     "campi": {
      "CC": "2",
      "Peso": "0,5",
-     "Valore": "Modico"
-    }
+     "Valore": "Modico",
+     "Taglia": "M"
+    },
+    "tagliaStimata": true
    },
    {
     "nome": "Cloroformio (0,5 l)",
@@ -2264,8 +2352,10 @@
     "campi": {
      "CC": "1",
      "Peso": "0,5",
-     "Valore": "Modico"
-    }
+     "Valore": "Modico",
+     "Taglia": "P"
+    },
+    "tagliaStimata": true
    },
    {
     "nome": "Coperta leggera",
@@ -2274,8 +2364,10 @@
     "campi": {
      "CC": "1",
      "Peso": "1",
-     "Valore": "Modico"
-    }
+     "Valore": "Modico",
+     "Taglia": "M"
+    },
+    "tagliaStimata": true
    },
    {
     "nome": "Coperta pesante",
@@ -2284,8 +2376,10 @@
     "campi": {
      "CC": "2",
      "Peso": "2",
-     "Valore": "Ricercato"
-    }
+     "Valore": "Ricercato",
+     "Taglia": "G"
+    },
+    "tagliaStimata": true
    },
    {
     "nome": "Corda di canapa (4 m)",
@@ -2294,8 +2388,10 @@
     "campi": {
      "CC": "2",
      "Peso": "1",
-     "Valore": "Modico"
-    }
+     "Valore": "Modico",
+     "Taglia": "M"
+    },
+    "tagliaStimata": true
    },
    {
     "nome": "Defibrillatore",
@@ -2304,8 +2400,10 @@
     "campi": {
      "CC": "3",
      "Peso": "2",
-     "Valore": "Ricercato"
-    }
+     "Valore": "Ricercato",
+     "Taglia": "M"
+    },
+    "tagliaStimata": true
    },
    {
     "nome": "Fornello da campo",
@@ -2314,8 +2412,10 @@
     "campi": {
      "CC": "2",
      "Peso": "0,5",
-     "Valore": "Modico"
-    }
+     "Valore": "Modico",
+     "Taglia": "M"
+    },
+    "tagliaStimata": true
    },
    {
     "nome": "Imbuto separatore",
@@ -2324,8 +2424,10 @@
     "campi": {
      "CC": "1",
      "Peso": "—",
-     "Valore": "Modico"
-    }
+     "Valore": "Modico",
+     "Taglia": "P"
+    },
+    "tagliaStimata": true
    },
    {
     "nome": "Ingranaggio grande",
@@ -2334,8 +2436,10 @@
     "campi": {
      "CC": "2",
      "Peso": "3",
-     "Valore": "Modico"
-    }
+     "Valore": "Modico",
+     "Taglia": "G"
+    },
+    "tagliaStimata": true
    },
    {
     "nome": "Laccio emostatico",
@@ -2344,8 +2448,10 @@
     "campi": {
      "CC": "1",
      "Peso": "—",
-     "Valore": "Modico"
-    }
+     "Valore": "Modico",
+     "Taglia": "P"
+    },
+    "tagliaStimata": true
    },
    {
     "nome": "Lenza da pesca (20 m)",
@@ -2354,8 +2460,10 @@
     "campi": {
      "CC": "1",
      "Peso": "—",
-     "Valore": "Modico"
-    }
+     "Valore": "Modico",
+     "Taglia": "P"
+    },
+    "tagliaStimata": true
    },
    {
     "nome": "Lente d'ingrandimento",
@@ -2364,8 +2472,10 @@
     "campi": {
      "CC": "2",
      "Peso": "0,5",
-     "Valore": "Modico"
-    }
+     "Valore": "Modico",
+     "Taglia": "P"
+    },
+    "tagliaStimata": true
    },
    {
     "nome": "Libro leggibile",
@@ -2374,8 +2484,10 @@
     "campi": {
      "CC": "2",
      "Peso": "1",
-     "Valore": "Modico (manuale utile: Ricercato)"
-    }
+     "Valore": "Modico (manuale utile: Ricercato)",
+     "Taglia": "M"
+    },
+    "tagliaStimata": true
    },
    {
     "nome": "Lingotto d'oro",
@@ -2384,8 +2496,10 @@
     "campi": {
      "CC": "2",
      "Peso": "1",
-     "Valore": "Ricercato"
-    }
+     "Valore": "Ricercato",
+     "Taglia": "P"
+    },
+    "tagliaStimata": true
    },
    {
     "nome": "Lucchetto",
@@ -2394,8 +2508,10 @@
     "campi": {
      "CC": "2",
      "Peso": "0,5",
-     "Valore": "Modico"
-    }
+     "Valore": "Modico",
+     "Taglia": "P"
+    },
+    "tagliaStimata": true
    },
    {
     "nome": "Luce chimica",
@@ -2404,8 +2520,10 @@
     "campi": {
      "CC": "1",
      "Peso": "—",
-     "Valore": "Modico"
-    }
+     "Valore": "Modico",
+     "Taglia": "P"
+    },
+    "tagliaStimata": true
    },
    {
     "nome": "Manette",
@@ -2414,8 +2532,10 @@
     "campi": {
      "CC": "2",
      "Peso": "0,5",
-     "Valore": "Modico"
-    }
+     "Valore": "Modico",
+     "Taglia": "P"
+    },
+    "tagliaStimata": true
    },
    {
     "nome": "Martello da chiodi",
@@ -2424,8 +2544,10 @@
     "campi": {
      "CC": "1",
      "Peso": "0,5",
-     "Valore": "Modico"
-    }
+     "Valore": "Modico",
+     "Taglia": "M"
+    },
+    "tagliaStimata": true
    },
    {
     "nome": "Mazzo di carte",
@@ -2434,8 +2556,10 @@
     "campi": {
      "CC": "2",
      "Peso": "—",
-     "Valore": "Modico"
-    }
+     "Valore": "Modico",
+     "Taglia": "P"
+    },
+    "tagliaStimata": true
    },
    {
     "nome": "Microscopio",
@@ -2444,8 +2568,10 @@
     "campi": {
      "CC": "3",
      "Peso": "2,5",
-     "Valore": "Ricercato"
-    }
+     "Valore": "Ricercato",
+     "Taglia": "M"
+    },
+    "tagliaStimata": true
    },
    {
     "nome": "Mirino semplice",
@@ -2454,8 +2580,10 @@
     "campi": {
      "CC": "1",
      "Peso": "—",
-     "Valore": "Modico"
-    }
+     "Valore": "Modico",
+     "Taglia": "P"
+    },
+    "tagliaStimata": true
    },
    {
     "nome": "Mirino telescopico",
@@ -2464,8 +2592,10 @@
     "campi": {
      "CC": "2",
      "Peso": "0,5",
-     "Valore": "Ricercato"
-    }
+     "Valore": "Ricercato",
+     "Taglia": "P"
+    },
+    "tagliaStimata": true
    },
    {
     "nome": "Occhiali da sole",
@@ -2474,8 +2604,10 @@
     "campi": {
      "CC": "1",
      "Peso": "—",
-     "Valore": "Modico"
-    }
+     "Valore": "Modico",
+     "Taglia": "P"
+    },
+    "tagliaStimata": true
    },
    {
     "nome": "Olio lubrificante (200 ml)",
@@ -2484,8 +2616,10 @@
     "campi": {
      "CC": "1",
      "Peso": "0,5",
-     "Valore": "Modico"
-    }
+     "Valore": "Modico",
+     "Taglia": "P"
+    },
+    "tagliaStimata": true
    },
    {
     "nome": "Ombrello",
@@ -2494,8 +2628,10 @@
     "campi": {
      "CC": "2",
      "Peso": "0,5",
-     "Valore": "Modico"
-    }
+     "Valore": "Modico",
+     "Taglia": "M"
+    },
+    "tagliaStimata": true
    },
    {
     "nome": "Orologio a sveglia",
@@ -2504,8 +2640,10 @@
     "campi": {
      "CC": "2",
      "Peso": "0,5",
-     "Valore": "Modico"
-    }
+     "Valore": "Modico",
+     "Taglia": "M"
+    },
+    "tagliaStimata": true
    },
    {
     "nome": "Orologio da polso",
@@ -2514,8 +2652,10 @@
     "campi": {
      "CC": "2",
      "Peso": "—",
-     "Valore": "Ricercato"
-    }
+     "Valore": "Ricercato",
+     "Taglia": "P"
+    },
+    "tagliaStimata": true
    },
    {
     "nome": "Piccone in alluminio",
@@ -2524,8 +2664,10 @@
     "campi": {
      "CC": "2",
      "Peso": "2",
-     "Valore": "Modico"
-    }
+     "Valore": "Modico",
+     "Taglia": "G"
+    },
+    "tagliaStimata": true
    },
    {
     "nome": "Piede di porco",
@@ -2534,8 +2676,10 @@
     "campi": {
      "CC": "2",
      "Peso": "1,5",
-     "Valore": "Ricercato"
-    }
+     "Valore": "Ricercato",
+     "Taglia": "G"
+    },
+    "tagliaStimata": true
    },
    {
     "nome": "Pietra focaia",
@@ -2544,8 +2688,10 @@
     "campi": {
      "CC": "2",
      "Peso": "—",
-     "Valore": "Modico"
-    }
+     "Valore": "Modico",
+     "Taglia": "MP"
+    },
+    "tagliaStimata": true
    },
    {
     "nome": "Pinza chirurgica",
@@ -2554,8 +2700,10 @@
     "campi": {
      "CC": "2",
      "Peso": "—",
-     "Valore": "Modico"
-    }
+     "Valore": "Modico",
+     "Taglia": "P"
+    },
+    "tagliaStimata": true
    },
    {
     "nome": "Pinzatrice",
@@ -2564,8 +2712,10 @@
     "campi": {
      "CC": "2",
      "Peso": "0,5",
-     "Valore": "Ricercato"
-    }
+     "Valore": "Ricercato",
+     "Taglia": "M"
+    },
+    "tagliaStimata": true
    },
    {
     "nome": "Pistola per colla a caldo",
@@ -2574,8 +2724,10 @@
     "campi": {
      "CC": "2",
      "Peso": "—",
-     "Valore": "Modico"
-    }
+     "Valore": "Modico",
+     "Taglia": "M"
+    },
+    "tagliaStimata": true
    },
    {
     "nome": "Polvere coagulante",
@@ -2584,8 +2736,10 @@
     "campi": {
      "CC": "1",
      "Peso": "0,5",
-     "Valore": "Modico"
-    }
+     "Valore": "Modico",
+     "Taglia": "P"
+    },
+    "tagliaStimata": true
    },
    {
     "nome": "Pomata per ustioni",
@@ -2594,8 +2748,10 @@
     "campi": {
      "CC": "1",
      "Peso": "—",
-     "Valore": "Modico"
-    }
+     "Valore": "Modico",
+     "Taglia": "P"
+    },
+    "tagliaStimata": true
    },
    {
     "nome": "Puntatore laser",
@@ -2604,8 +2760,10 @@
     "campi": {
      "CC": "2",
      "Peso": "—",
-     "Valore": "Modico"
-    }
+     "Valore": "Modico",
+     "Taglia": "P"
+    },
+    "tagliaStimata": true
    },
    {
     "nome": "Rampino",
@@ -2614,8 +2772,10 @@
     "campi": {
      "CC": "2",
      "Peso": "1",
-     "Valore": "Modico"
-    }
+     "Valore": "Modico",
+     "Taglia": "M"
+    },
+    "tagliaStimata": true
    },
    {
     "nome": "Rete da pesca (2×2 m)",
@@ -2624,8 +2784,10 @@
     "campi": {
      "CC": "1",
      "Peso": "1,5",
-     "Valore": "Modico"
-    }
+     "Valore": "Modico",
+     "Taglia": "M"
+    },
+    "tagliaStimata": true
    },
    {
     "nome": "Rotolo di bende",
@@ -2634,8 +2796,10 @@
     "campi": {
      "CC": "1",
      "Peso": "—",
-     "Valore": "Modico"
-    }
+     "Valore": "Modico",
+     "Taglia": "P"
+    },
+    "tagliaStimata": true
    },
    {
     "nome": "Rotolo di carta vetrata",
@@ -2644,8 +2808,10 @@
     "campi": {
      "CC": "1",
      "Peso": "0,5",
-     "Valore": "Modico"
-    }
+     "Valore": "Modico",
+     "Taglia": "P"
+    },
+    "tagliaStimata": true
    },
    {
     "nome": "Rotolo di nastro adesivo",
@@ -2654,8 +2820,10 @@
     "campi": {
      "CC": "1",
      "Peso": "0,5",
-     "Valore": "Modico"
-    }
+     "Valore": "Modico",
+     "Taglia": "P"
+    },
+    "tagliaStimata": true
    },
    {
     "nome": "Rotolo di nastro isolante",
@@ -2664,8 +2832,10 @@
     "campi": {
      "CC": "1",
      "Peso": "—",
-     "Valore": "Modico"
-    }
+     "Valore": "Modico",
+     "Taglia": "P"
+    },
+    "tagliaStimata": true
    },
    {
     "nome": "Sacco a pelo",
@@ -2674,8 +2844,10 @@
     "campi": {
      "CC": "2",
      "Peso": "1,5",
-     "Valore": "Ricercato"
-    }
+     "Valore": "Ricercato",
+     "Taglia": "G"
+    },
+    "tagliaStimata": true
    },
    {
     "nome": "Saldatore a fiamma",
@@ -2684,8 +2856,10 @@
     "campi": {
      "CC": "3",
      "Peso": "2",
-     "Valore": "Ricercato"
-    }
+     "Valore": "Ricercato",
+     "Taglia": "M"
+    },
+    "tagliaStimata": true
    },
    {
     "nome": "Saldatore a mano",
@@ -2694,8 +2868,10 @@
     "campi": {
      "CC": "2",
      "Peso": "0,5",
-     "Valore": "Modico"
-    }
+     "Valore": "Modico",
+     "Taglia": "P"
+    },
+    "tagliaStimata": true
    },
    {
     "nome": "Scala a pioli (4 m)",
@@ -2704,8 +2880,10 @@
     "campi": {
      "CC": "2",
      "Peso": "8",
-     "Valore": "Modico"
-    }
+     "Valore": "Modico",
+     "Taglia": "MG"
+    },
+    "tagliaStimata": true
    },
    {
     "nome": "Sega circolare",
@@ -2714,8 +2892,10 @@
     "campi": {
      "CC": "3",
      "Peso": "4",
-     "Valore": "Ricercato"
-    }
+     "Valore": "Ricercato",
+     "Taglia": "G"
+    },
+    "tagliaStimata": true
    },
    {
     "nome": "Segaccio",
@@ -2724,8 +2904,10 @@
     "campi": {
      "CC": "2",
      "Peso": "0,5",
-     "Valore": "Modico"
-    }
+     "Valore": "Modico",
+     "Taglia": "M"
+    },
+    "tagliaStimata": true
    },
    {
     "nome": "Sigarette (20)",
@@ -2734,8 +2916,10 @@
     "campi": {
      "CC": "1",
      "Peso": "—",
-     "Valore": "Ricercato"
-    }
+     "Valore": "Ricercato",
+     "Taglia": "P"
+    },
+    "tagliaStimata": true
    },
    {
     "nome": "Sigaro",
@@ -2744,8 +2928,10 @@
     "campi": {
      "CC": "1",
      "Peso": "—",
-     "Valore": "Modico"
-    }
+     "Valore": "Modico",
+     "Taglia": "MP"
+    },
+    "tagliaStimata": true
    },
    {
     "nome": "Siringa",
@@ -2754,8 +2940,10 @@
     "campi": {
      "CC": "2",
      "Peso": "0,5",
-     "Valore": "Modico"
-    }
+     "Valore": "Modico",
+     "Taglia": "P"
+    },
+    "tagliaStimata": true
    },
    {
     "nome": "Smerigliatrice",
@@ -2764,8 +2952,10 @@
     "campi": {
      "CC": "3",
      "Peso": "2,5",
-     "Valore": "Ricercato"
-    }
+     "Valore": "Ricercato",
+     "Taglia": "M"
+    },
+    "tagliaStimata": true
    },
    {
     "nome": "Stecca da frattura",
@@ -2774,8 +2964,10 @@
     "campi": {
      "CC": "1",
      "Peso": "—",
-     "Valore": "Modico"
-    }
+     "Valore": "Modico",
+     "Taglia": "P"
+    },
+    "tagliaStimata": true
    },
    {
     "nome": "Stetoscopio",
@@ -2784,8 +2976,10 @@
     "campi": {
      "CC": "2",
      "Peso": "0,5",
-     "Valore": "Modico"
-    }
+     "Valore": "Modico",
+     "Taglia": "P"
+    },
+    "tagliaStimata": true
    },
    {
     "nome": "Tagliola",
@@ -2794,8 +2988,10 @@
     "campi": {
      "CC": "2",
      "Peso": "2",
-     "Valore": "Ricercato"
-    }
+     "Valore": "Ricercato",
+     "Taglia": "M"
+    },
+    "tagliaStimata": true
    },
    {
     "nome": "Tenda piccola",
@@ -2804,8 +3000,10 @@
     "campi": {
      "CC": "1",
      "Peso": "2",
-     "Valore": "Modico"
-    }
+     "Valore": "Modico",
+     "Taglia": "G"
+    },
+    "tagliaStimata": true
    },
    {
     "nome": "Tenda grande",
@@ -2814,8 +3012,10 @@
     "campi": {
      "CC": "2",
      "Peso": "8",
-     "Valore": "Ricercato"
-    }
+     "Valore": "Ricercato",
+     "Taglia": "MG"
+    },
+    "tagliaStimata": true
    },
    {
     "nome": "Torcia elettrica",
@@ -2824,8 +3024,10 @@
     "campi": {
      "CC": "3",
      "Peso": "0,5",
-     "Valore": "Ricercato"
-    }
+     "Valore": "Ricercato",
+     "Taglia": "P"
+    },
+    "tagliaStimata": true
    },
    {
     "nome": "Trapano a mano",
@@ -2834,8 +3036,10 @@
     "campi": {
      "CC": "2",
      "Peso": "1",
-     "Valore": "Modico"
-    }
+     "Valore": "Modico",
+     "Taglia": "M"
+    },
+    "tagliaStimata": true
    },
    {
     "nome": "Tronchesi",
@@ -2844,8 +3048,10 @@
     "campi": {
      "CC": "2",
      "Peso": "0,5",
-     "Valore": "Modico"
-    }
+     "Valore": "Modico",
+     "Taglia": "P"
+    },
+    "tagliaStimata": true
    },
    {
     "nome": "Ventilatore portatile",
@@ -2854,8 +3060,10 @@
     "campi": {
      "CC": "2",
      "Peso": "—",
-     "Valore": "Modico"
-    }
+     "Valore": "Modico",
+     "Taglia": "M"
+    },
+    "tagliaStimata": true
    },
    {
     "nome": "Amaca",
@@ -2865,8 +3073,10 @@
      "CC": "1",
      "Peso": "0,5",
      "Valore": "Modico",
-     "Effetto": "dormire sollevati da terra"
-    }
+     "Effetto": "dormire sollevati da terra",
+     "Taglia": "M"
+    },
+    "tagliaStimata": true
    },
    {
     "nome": "Antibiotici (5 pillole)",
@@ -2876,8 +3086,10 @@
      "CC": "1",
      "Peso": "—",
      "Valore": "**Ricercato**",
-     "Effetto": "senza farmacie sono preziosi. 1 ciclo = 5 pillole: guarisce ferita infetta, dissenteria, polmonite (cap. 10, §10.2)"
-    }
+     "Effetto": "senza farmacie sono preziosi. 1 ciclo = 5 pillole: guarisce ferita infetta, dissenteria, polmonite (cap. 10, §10.2)",
+     "Taglia": "P"
+    },
+    "tagliaStimata": true
    },
    {
     "nome": "Bengala (razzo a mano)",
@@ -2887,8 +3099,10 @@
      "CC": "1",
      "Peso": "0,5",
      "Valore": "Modico",
-     "Effetto": "luce rossa per 15 minuti, visibile a chilometri (esca); in mischia come torcia ardente: Infiammante 1"
-    }
+     "Effetto": "luce rossa per 15 minuti, visibile a chilometri (esca); in mischia come torcia ardente: Infiammante 1",
+     "Taglia": "P"
+    },
+    "tagliaStimata": true
    },
    {
     "nome": "Carrello della spesa",
@@ -2898,8 +3112,10 @@
      "CC": "1",
      "Peso": "15",
      "Valore": "Irrisorio",
-     "Effetto": "porta fino a 60 kg su strada; rumore Normale"
-    }
+     "Effetto": "porta fino a 60 kg su strada; rumore Normale",
+     "Taglia": "MG"
+    },
+    "tagliaStimata": true
    },
    {
     "nome": "Coltello multiuso",
@@ -2909,8 +3125,10 @@
      "CC": "2",
      "Peso": "—",
      "Valore": "Modico",
-     "Effetto": "vale come cacciavite, forbici, apriscatole e cavatappi"
-    }
+     "Effetto": "vale come cacciavite, forbici, apriscatole e cavatappi",
+     "Taglia": "P"
+    },
+    "tagliaStimata": true
    },
    {
     "nome": "Corda in nylon (20 m)",
@@ -2920,8 +3138,10 @@
      "CC": "1",
      "Peso": "1,5",
      "Valore": "Modico",
-     "Effetto": ""
-    }
+     "Effetto": "",
+     "Taglia": "M"
+    },
+    "tagliaStimata": true
    },
    {
     "nome": "Filo spinato (10 m)",
@@ -2931,8 +3151,10 @@
      "CC": "1",
      "Peso": "1,5",
      "Valore": "Modico",
-     "Effetto": "per barricate (cap. 12)"
-    }
+     "Effetto": "per barricate (cap. 12)",
+     "Taglia": "M"
+    },
+    "tagliaStimata": true
    },
    {
     "nome": "Filtro per acqua portatile",
@@ -2942,8 +3164,10 @@
      "CC": "2",
      "Peso": "0,5",
      "Valore": "Ricercato",
-     "Effetto": "depura 50 razioni d'acqua da tossine e patogeni, poi va cambiato"
-    }
+     "Effetto": "depura 50 razioni d'acqua da tossine e patogeni, poi va cambiato",
+     "Taglia": "M"
+    },
+    "tagliaStimata": true
    },
    {
     "nome": "Imbrago e moschettoni",
@@ -2953,8 +3177,10 @@
      "CC": "2",
      "Peso": "1",
      "Valore": "Ricercato",
-     "Effetto": "+10% ai test di Atletica per arrampicarsi o calarsi con una corda"
-    }
+     "Effetto": "+10% ai test di Atletica per arrampicarsi o calarsi con una corda",
+     "Taglia": "M"
+    },
+    "tagliaStimata": true
    },
    {
     "nome": "Mascherine FFP2 (5)",
@@ -2964,8 +3190,10 @@
      "CC": "1",
      "Peso": "—",
      "Valore": "Modico",
-     "Effetto": "filtrano polveri e fumo leggero (non i gas); annullano il rischio di fluidi zombi in bocca (cap. 10, §3.1)"
-    }
+     "Effetto": "filtrano polveri e fumo leggero (non i gas); annullano il rischio di fluidi zombi in bocca (cap. 10, §3.1)",
+     "Taglia": "P"
+    },
+    "tagliaStimata": true
    },
    {
     "nome": "Megafono",
@@ -2975,8 +3203,10 @@
      "CC": "2",
      "Peso": "1",
      "Valore": "Modico",
-     "Effetto": "farsi sentire da lontano; esca rumorosa"
-    }
+     "Effetto": "farsi sentire da lontano; esca rumorosa",
+     "Taglia": "M"
+    },
+    "tagliaStimata": true
    },
    {
     "nome": "Occhiali protettivi o visiera",
@@ -2986,8 +3216,10 @@
      "CC": "1",
      "Peso": "—",
      "Valore": "Modico",
-     "Effetto": "proteggono gli occhi da schizzi e schegge; annullano il rischio di fluidi zombi negli occhi (cap. 10, §3.1)"
-    }
+     "Effetto": "proteggono gli occhi da schizzi e schegge; annullano il rischio di fluidi zombi negli occhi (cap. 10, §3.1)",
+     "Taglia": "P"
+    },
+    "tagliaStimata": true
    },
    {
     "nome": "Pastiglie potabilizzanti (10)",
@@ -2997,8 +3229,10 @@
      "CC": "1",
      "Peso": "—",
      "Valore": "Ricercato",
-     "Effetto": "1 pastiglia depura 1 razione d'acqua in 30 minuti"
-    }
+     "Effetto": "1 pastiglia depura 1 razione d'acqua in 30 minuti",
+     "Taglia": "P"
+    },
+    "tagliaStimata": true
    },
    {
     "nome": "Petardi (5)",
@@ -3008,8 +3242,10 @@
      "CC": "1",
      "Peso": "—",
      "Valore": "Modico",
-     "Effetto": "esca rumorosa usa e getta"
-    }
+     "Effetto": "esca rumorosa usa e getta",
+     "Taglia": "P"
+    },
+    "tagliaStimata": true
    },
    {
     "nome": "Sementi (busta)",
@@ -3019,8 +3255,10 @@
      "CC": "1",
      "Peso": "—",
      "Valore": "Modico",
-     "Effetto": "per un orto (cap. 12, §9.3)"
-    }
+     "Effetto": "per un orto (cap. 12, §9.3)",
+     "Taglia": "P"
+    },
+    "tagliaStimata": true
    },
    {
     "nome": "Silenziatore",
@@ -3030,8 +3268,10 @@
      "CC": "2",
      "Peso": "0,5",
      "Valore": "Ricercato",
-     "Effetto": "per pistole e fucili con canna filettata; toglie la proprietà Rumoroso a 1 arma (non alle armi a pallettoni)"
-    }
+     "Effetto": "per pistole e fucili con canna filettata; toglie la proprietà Rumoroso a 1 arma (non alle armi a pallettoni)",
+     "Taglia": "P"
+    },
+    "tagliaStimata": true
    },
    {
     "nome": "Tagliabulloni",
@@ -3041,8 +3281,10 @@
      "CC": "2",
      "Peso": "3",
      "Valore": "Ricercato",
-     "Effetto": "taglia catene, lucchetti e recinzioni"
-    }
+     "Effetto": "taglia catene, lucchetti e recinzioni",
+     "Taglia": "G"
+    },
+    "tagliaStimata": true
    },
    {
     "nome": "Tanica vuota (20 l)",
@@ -3052,8 +3294,10 @@
      "CC": "1",
      "Peso": "1,5",
      "Valore": "Modico",
-     "Effetto": ""
-    }
+     "Effetto": "",
+     "Taglia": "G"
+    },
+    "tagliaStimata": true
    },
    {
     "nome": "Telo impermeabile (3×3 m)",
@@ -3063,8 +3307,10 @@
      "CC": "1",
      "Peso": "1",
      "Valore": "Modico",
-     "Effetto": "riparo dalla pioggia, raccolta d'acqua piovana"
-    }
+     "Effetto": "riparo dalla pioggia, raccolta d'acqua piovana",
+     "Taglia": "M"
+    },
+    "tagliaStimata": true
    },
    {
     "nome": "Vitamine e integratori (30)",
@@ -3074,8 +3320,10 @@
      "CC": "1",
      "Peso": "—",
      "Valore": "Modico",
-     "Effetto": "1 al giorno: +5% ai test di contrazione delle malattie, non il Morbo né i veleni (cap. 10, §10.2)"
-    }
+     "Effetto": "1 al giorno: +5% ai test di contrazione delle malattie, non il Morbo né i veleni (cap. 10, §10.2)",
+     "Taglia": "P"
+    },
+    "tagliaStimata": true
    },
    {
     "nome": "Candele (1d6)",
@@ -3085,8 +3333,10 @@
      "CC": "1",
      "Peso": "—",
      "Valore": "Irrisorio",
-     "Effetto": "ognuna fa luce per 6 ore in un raggio di 3 m (penombra, cap. 8, §10)"
-    }
+     "Effetto": "ognuna fa luce per 6 ore in un raggio di 3 m (penombra, cap. 8, §10)",
+     "Taglia": "P"
+    },
+    "tagliaStimata": true
    },
    {
     "nome": "Computer portatile",
@@ -3096,8 +3346,10 @@
      "CC": "3",
      "Peso": "2",
      "Valore": "Costoso",
-     "Effetto": "funziona con batteria carica (4 ore) o corrente; con Elettronica si leggono archivi, mappe e documenti"
-    }
+     "Effetto": "funziona con batteria carica (4 ore) o corrente; con Elettronica si leggono archivi, mappe e documenti",
+     "Taglia": "M"
+    },
+    "tagliaStimata": true
    },
    {
     "nome": "Estintore",
@@ -3107,8 +3359,10 @@
      "CC": "2",
      "Peso": "6",
      "Valore": "Modico",
-     "Effetto": "spegne un incendio piccolo (un'auto, una stanza) in 1 round; come arma vedi §11"
-    }
+     "Effetto": "spegne un incendio piccolo (un'auto, una stanza) in 1 round; come arma vedi §11",
+     "Taglia": "G"
+    },
+    "tagliaStimata": true
    },
    {
     "nome": "Gioielli",
@@ -3118,8 +3372,10 @@
      "CC": "1",
      "Peso": "—",
      "Valore": "Ricercato",
-     "Effetto": "valgono come un lingotto d'oro per il baratto"
-    }
+     "Effetto": "valgono come un lingotto d'oro per il baratto",
+     "Taglia": "P"
+    },
+    "tagliaStimata": true
    },
    {
     "nome": "Padella",
@@ -3129,8 +3385,10 @@
      "CC": "1",
      "Peso": "1",
      "Valore": "Irrisorio",
-     "Effetto": "cucinare; come arma vedi §11"
-    }
+     "Effetto": "cucinare; come arma vedi §11",
+     "Taglia": "M"
+    },
+    "tagliaStimata": true
    },
    {
     "nome": "Candelotti da cava",
@@ -3140,8 +3398,10 @@
      "CC": "2",
      "Peso": "0,5",
      "Valore": "Ricercato",
-     "Effetto": "arma da lancio: come la bomba a mano (§13), Assordante, Ordigno difettoso"
-    }
+     "Effetto": "arma da lancio: come la bomba a mano (§13), Assordante, Ordigno difettoso",
+     "Taglia": "P"
+    },
+    "tagliaStimata": true
    },
    {
     "nome": "Galline (1)",
@@ -3151,8 +3411,10 @@
      "CC": "—",
      "Peso": "2",
      "Valore": "Modico",
-     "Effetto": "1 uovo ogni 2 giorni (¼ di razione di cibo) se nutrita; regole degli animali nel bestiario"
-    }
+     "Effetto": "1 uovo ogni 2 giorni (¼ di razione di cibo) se nutrita; regole degli animali nel bestiario",
+     "Taglia": "G"
+    },
+    "tagliaStimata": true
    },
    {
     "nome": "Cane da guardia",
@@ -3162,8 +3424,10 @@
      "CC": "—",
      "Peso": "—",
      "Valore": "—",
-     "Effetto": "animale da avvicinare con Bestialismo; profilo nel bestiario (vedi Compagno Animale)"
-    }
+     "Effetto": "animale da avvicinare con Bestialismo; profilo nel bestiario (vedi Compagno Animale)",
+     "Taglia": "G"
+    },
+    "tagliaStimata": true
    },
    {
     "nome": "Kit di pronto soccorso",
@@ -3173,8 +3437,10 @@
      "Abilità": "Medicina",
      "Peso": "1",
      "Valore": "Ricercato",
-     "Usi principali": "30 min per utilizzo. 1 utilizzo: fino a 2 livelli di ustione. 1 utilizzo: 2d4 PF. 2 utilizzi: 1 PR (in una zona con 0+ PR) e 2d4 PF."
-    }
+     "Usi principali": "30 min per utilizzo. 1 utilizzo: fino a 2 livelli di ustione. 1 utilizzo: 2d4 PF. 2 utilizzi: 1 PR (in una zona con 0+ PR) e 2d4 PF.",
+     "Taglia": "M"
+    },
+    "tagliaStimata": true
    },
    {
     "nome": "Kit chirurgico",
@@ -3184,8 +3450,10 @@
      "Abilità": "Medicina",
      "Peso": "3",
      "Valore": "Costoso",
-     "Usi principali": "30 min per utilizzo. 1 utilizzo: fino a 3 livelli di ustione. 1 utilizzo: 1 PR e 2d4 PF. 2 utilizzi: 2 PR e 2d4 PF +1 per grado in Medicina. 3 utilizzi: 3 PR e 3d4 PF +2 per grado. Vale anche come kit di pronto soccorso."
-    }
+     "Usi principali": "30 min per utilizzo. 1 utilizzo: fino a 3 livelli di ustione. 1 utilizzo: 1 PR e 2d4 PF. 2 utilizzi: 2 PR e 2d4 PF +1 per grado in Medicina. 3 utilizzi: 3 PR e 3d4 PF +2 per grado. Vale anche come kit di pronto soccorso.",
+     "Taglia": "G"
+    },
+    "tagliaStimata": true
    },
    {
     "nome": "Cassetta degli attrezzi",
@@ -3195,8 +3463,10 @@
      "Abilità": "Fabbricare, Meccanica",
      "Peso": "5",
      "Valore": "Ricercato",
-     "Usi principali": "Fabbricare: riparare oggetti semplici (+1 RES, 2 utilizzi). Meccanica: ricaricare o modificare fino a 5 proiettili (vedi §14.2)."
-    }
+     "Usi principali": "Fabbricare: riparare oggetti semplici (+1 RES, 2 utilizzi). Meccanica: ricaricare o modificare fino a 5 proiettili (vedi §14.2).",
+     "Taglia": "G"
+    },
+    "tagliaStimata": true
    },
    {
     "nome": "Officina portatile",
@@ -3206,8 +3476,10 @@
      "Abilità": "Fabbricare, Meccanica, Elettronica",
      "Peso": "15",
      "Valore": "Prezioso",
-     "Usi principali": "Come la cassetta degli attrezzi, più lavori su metallo, armi da fuoco e veicoli. Elettronica: riparare e modificare apparecchi (2 utilizzi)."
-    }
+     "Usi principali": "Come la cassetta degli attrezzi, più lavori su metallo, armi da fuoco e veicoli. Elettronica: riparare e modificare apparecchi (2 utilizzi).",
+     "Taglia": "MG"
+    },
+    "tagliaStimata": true
    },
    {
     "nome": "Kit da elettricista",
@@ -3217,8 +3489,10 @@
      "Abilità": "Elettronica",
      "Peso": "2",
      "Valore": "Ricercato",
-     "Usi principali": "riparare un apparecchio (+1 RES, 2 utilizzi); collegare batterie, pannelli e generatori; aggirare un allarme (CC 4)"
-    }
+     "Usi principali": "riparare un apparecchio (+1 RES, 2 utilizzi); collegare batterie, pannelli e generatori; aggirare un allarme (CC 4)",
+     "Taglia": "M"
+    },
+    "tagliaStimata": true
    },
    {
     "nome": "Kit da scasso",
@@ -3228,8 +3502,10 @@
      "Abilità": "Manualità",
      "Peso": "0,5",
      "Valore": "Ricercato",
-     "Usi principali": "scassinare (CC metà di quello della serratura). Serrature CC 1 non richiedono kit."
-    }
+     "Usi principali": "scassinare (CC metà di quello della serratura). Serrature CC 1 non richiedono kit.",
+     "Taglia": "P"
+    },
+    "tagliaStimata": true
    },
    {
     "nome": "Armatura di fortuna",
@@ -3242,8 +3518,10 @@
      "Peso": "0,5",
      "Valore": "Irrisorio",
      "Zone tipiche": "braccia, gambe",
-     "Note": "riviste, cartone e nastro adesivo; si fa con Fabbricare in 1 ora; Morbida"
-    }
+     "Note": "riviste, cartone e nastro adesivo; si fa con Fabbricare in 1 ora; Morbida",
+     "Taglia": "P"
+    },
+    "tagliaStimata": true
    },
    {
     "nome": "Cuoio",
@@ -3256,8 +3534,10 @@
      "Peso": "0,5",
      "Valore": "Modico",
      "Zone tipiche": "tutte",
-     "Note": "giubbotto, pantaloni e stivali in pelle; Morbida"
-    }
+     "Note": "giubbotto, pantaloni e stivali in pelle; Morbida",
+     "Taglia": "P"
+    },
+    "tagliaStimata": true
    },
    {
     "nome": "Ignifugo",
@@ -3270,8 +3550,10 @@
      "Peso": "1",
      "Valore": "Ricercato",
      "Zone tipiche": "tutte",
-     "Note": "tenuta da vigile del fuoco; +3 AD contro fuoco e freddo; Morbida"
-    }
+     "Note": "tenuta da vigile del fuoco; +3 AD contro fuoco e freddo; Morbida",
+     "Taglia": "M"
+    },
+    "tagliaStimata": true
    },
    {
     "nome": "Antitaglio",
@@ -3284,8 +3566,10 @@
      "Peso": "0,5",
      "Valore": "Ricercato",
      "Zone tipiche": "braccia, gambe, torso",
-     "Note": "kevlar: guanti e maniche da macellaio, pantaloni da boscaiolo; +5 AD contro taglio; Morbida"
-    }
+     "Note": "kevlar: guanti e maniche da macellaio, pantaloni da boscaiolo; +5 AD contro taglio; Morbida",
+     "Taglia": "P"
+    },
+    "tagliaStimata": true
    },
    {
     "nome": "Protezioni da moto o sportive",
@@ -3298,8 +3582,10 @@
      "Peso": "0,5",
      "Valore": "Ricercato",
      "Zone tipiche": "tutte",
-     "Note": "casco, paraschiena, gomitiere, ginocchiere"
-    }
+     "Note": "casco, paraschiena, gomitiere, ginocchiere",
+     "Taglia": "P"
+    },
+    "tagliaStimata": true
    },
    {
     "nome": "Antisommossa",
@@ -3312,8 +3598,10 @@
      "Peso": "1",
      "Valore": "Ricercato",
      "Zone tipiche": "tutte",
-     "Note": "tenuta della polizia"
-    }
+     "Note": "tenuta della polizia",
+     "Taglia": "M"
+    },
+    "tagliaStimata": true
    },
    {
     "nome": "Lamiera",
@@ -3326,8 +3614,10 @@
      "Peso": "3",
      "Valore": "Ricercato",
      "Zone tipiche": "tutte",
-     "Note": "piastre fatte in casa, lamiere, chiusini; Rumorosa"
-    }
+     "Note": "piastre fatte in casa, lamiere, chiusini; Rumorosa",
+     "Taglia": "G"
+    },
+    "tagliaStimata": true
    },
    {
     "nome": "Antiproiettile",
@@ -3340,8 +3630,10 @@
      "Peso": "2",
      "Valore": "Costoso",
      "Zone tipiche": "testa, torso, ventre",
-     "Note": "giubbotto ed elmetto in kevlar; Morbida (senza piastra balistica)"
-    }
+     "Note": "giubbotto ed elmetto in kevlar; Morbida (senza piastra balistica)",
+     "Taglia": "M"
+    },
+    "tagliaStimata": true
    },
    {
     "nome": "Tuta da artificiere",
@@ -3354,8 +3646,10 @@
      "Peso": "4",
      "Valore": "Prezioso",
      "Zone tipiche": "tutte",
-     "Note": "+5 AD contro esplosioni e fuoco; Rigida, Calda"
-    }
+     "Note": "+5 AD contro esplosioni e fuoco; Rigida, Calda",
+     "Taglia": "G"
+    },
+    "tagliaStimata": true
    },
    {
     "nome": "Abiti da lavoro pesanti",
@@ -3368,8 +3662,10 @@
      "Peso": "0,5",
      "Valore": "Irrisorio",
      "Zone tipiche": "tutte",
-     "Note": "jeans spessi, giacca da lavoro, tuta da meccanico; Morbida"
-    }
+     "Note": "jeans spessi, giacca da lavoro, tuta da meccanico; Morbida",
+     "Taglia": "P"
+    },
+    "tagliaStimata": true
    },
    {
     "nome": "Imbottito",
@@ -3382,8 +3678,10 @@
      "Peso": "0,5",
      "Valore": "Modico",
      "Zone tipiche": "tutte",
-     "Note": "giubbotto imbottito, gambeson da rievocazione; +2 AD contro impatto; Morbida"
-    }
+     "Note": "giubbotto imbottito, gambeson da rievocazione; +2 AD contro impatto; Morbida",
+     "Taglia": "P"
+    },
+    "tagliaStimata": true
    },
    {
     "nome": "Cuoio spesso",
@@ -3396,8 +3694,10 @@
      "Peso": "1",
      "Valore": "Ricercato",
      "Zone tipiche": "tutte",
-     "Note": "cuoio da sella o da moto pesante, cuoio bollito; Morbida"
-    }
+     "Note": "cuoio da sella o da moto pesante, cuoio bollito; Morbida",
+     "Taglia": "M"
+    },
+    "tagliaStimata": true
    },
    {
     "nome": "Gomma e copertoni",
@@ -3410,8 +3710,10 @@
      "Peso": "1",
      "Valore": "Irrisorio",
      "Zone tipiche": "braccia, gambe, torso",
-     "Note": "camere d'aria e copertoni tagliati; +2 AD contro taglio; si fa con Fabbricare; Morbida, Calda"
-    }
+     "Note": "camere d'aria e copertoni tagliati; +2 AD contro taglio; si fa con Fabbricare; Morbida, Calda",
+     "Taglia": "M"
+    },
+    "tagliaStimata": true
    },
    {
     "nome": "Plastica rigida",
@@ -3424,8 +3726,10 @@
      "Peso": "0,5",
      "Valore": "Irrisorio",
      "Zone tipiche": "braccia, gambe",
-     "Note": "bidoni e tubi in PVC tagliati, parastinchi; si fa con Fabbricare; Fragile"
-    }
+     "Note": "bidoni e tubi in PVC tagliati, parastinchi; si fa con Fabbricare; Fragile",
+     "Taglia": "P"
+    },
+    "tagliaStimata": true
    },
    {
     "nome": "Legno",
@@ -3438,8 +3742,10 @@
      "Peso": "1,5",
      "Valore": "Irrisorio",
      "Zone tipiche": "torso, braccia",
-     "Note": "doghe, assi, pannelli legati; si fa con Fabbricare; Rigida"
-    }
+     "Note": "doghe, assi, pannelli legati; si fa con Fabbricare; Rigida",
+     "Taglia": "M"
+    },
+    "tagliaStimata": true
    },
    {
     "nome": "Elmetto da cantiere",
@@ -3452,8 +3758,10 @@
      "Peso": "0,5",
      "Valore": "Modico",
      "Zone tipiche": "testa",
-     "Note": "anche caschetto da speleologia o da arrampicata"
-    }
+     "Note": "anche caschetto da speleologia o da arrampicata",
+     "Taglia": "P"
+    },
+    "tagliaStimata": true
    },
    {
     "nome": "Maglia d'acciaio",
@@ -3466,8 +3774,10 @@
      "Peso": "2,5",
      "Valore": "Costoso",
      "Zone tipiche": "braccia, torso, ventre",
-     "Note": "cotta da rievocazione, guanti e grembiuli da macellaio, tuta antisqualo; +3 AD contro taglio e affondo; Rumorosa"
-    }
+     "Note": "cotta da rievocazione, guanti e grembiuli da macellaio, tuta antisqualo; +3 AD contro taglio e affondo; Rumorosa",
+     "Taglia": "M"
+    },
+    "tagliaStimata": true
    },
    {
     "nome": "Piastre d'acciaio (rievocazione)",
@@ -3480,8 +3790,10 @@
      "Peso": "4",
      "Valore": "Costoso",
      "Zone tipiche": "tutte",
-     "Note": "armatura da combattimento medievale sportivo (HMB); Rumorosa, Rigida"
-    }
+     "Note": "armatura da combattimento medievale sportivo (HMB); Rumorosa, Rigida",
+     "Taglia": "G"
+    },
+    "tagliaStimata": true
    },
    {
     "nome": "Piastra balistica (inserto)",
@@ -3494,8 +3806,10 @@
      "Peso": "3",
      "Valore": "Costoso",
      "Zone tipiche": "solo torso",
-     "Note": "inserto in acciaio o ceramica dentro un giubbotto Antiproiettile; se la RES scende si rompe la piastra e non il giubbotto; Rigida"
-    }
+     "Note": "inserto in acciaio o ceramica dentro un giubbotto Antiproiettile; se la RES scende si rompe la piastra e non il giubbotto; Rigida",
+     "Taglia": "G"
+    },
+    "tagliaStimata": true
    },
    {
     "nome": "Accetta",
@@ -4888,6 +5202,240 @@
     }
    },
    {
+    "nome": ".22 LR",
+    "sezione": "Munizioni",
+    "tipo": "Munizioni",
+    "campi": {
+     "CC": "1",
+     "Quantità": "20",
+     "Valore": "Modico",
+     "Armi": "Carabina .22",
+     "Peso": "—",
+     "Taglia": "P"
+    }
+   },
+   {
+    "nome": "9×19 mm",
+    "sezione": "Munizioni",
+    "tipo": "Munizioni",
+    "campi": {
+     "CC": "1",
+     "Quantità": "10",
+     "Valore": "Modico",
+     "Armi": "pistole, pistola mitragliatrice, mitraglietta",
+     "Peso": "—",
+     "Taglia": "P"
+    }
+   },
+   {
+    "nome": ".44 Magnum",
+    "sezione": "Munizioni",
+    "tipo": "Munizioni",
+    "campi": {
+     "CC": "1",
+     "Quantità": "10",
+     "Valore": "Modico",
+     "Armi": "pistola magnum, revolver",
+     "Peso": "—",
+     "Taglia": "P"
+    }
+   },
+   {
+    "nome": "5,56×45 mm",
+    "sezione": "Munizioni",
+    "tipo": "Munizioni",
+    "campi": {
+     "CC": "1",
+     "Quantità": "10",
+     "Valore": "Modico",
+     "Armi": "fucile d'assalto",
+     "Peso": "—",
+     "Taglia": "P"
+    }
+   },
+   {
+    "nome": "7,62×51 mm",
+    "sezione": "Munizioni",
+    "tipo": "Munizioni",
+    "campi": {
+     "CC": "1",
+     "Quantità": "5",
+     "Valore": "Modico",
+     "Armi": "fucile da caccia, di precisione, mitragliatrice",
+     "Peso": "—",
+     "Taglia": "P"
+    }
+   },
+   {
+    "nome": "Cal. 12 / cal. 20",
+    "sezione": "Munizioni",
+    "tipo": "Munizioni",
+    "campi": {
+     "CC": "1",
+     "Quantità": "10",
+     "Valore": "Modico",
+     "Armi": "doppietta, fucili a pompa",
+     "Peso": "—",
+     "Taglia": "P"
+    }
+   },
+   {
+    "nome": "Freccia o dardo",
+    "sezione": "Munizioni",
+    "tipo": "Munizioni",
+    "campi": {
+     "CC": "1",
+     "Quantità": "10",
+     "Valore": "Modico",
+     "Armi": "archi, balestra",
+     "Peso": "—",
+     "Taglia": "P"
+    }
+   },
+   {
+    "nome": "Arpione",
+    "sezione": "Munizioni",
+    "tipo": "Munizioni",
+    "campi": {
+     "CC": "2",
+     "Quantità": "3",
+     "Valore": "Modico",
+     "Armi": "fucile subacqueo",
+     "Peso": "—",
+     "Taglia": "P"
+    }
+   },
+   {
+    "nome": "Sassi o biglie",
+    "sezione": "Munizioni",
+    "tipo": "Munizioni",
+    "campi": {
+     "CC": "—",
+     "Quantità": "20",
+     "Valore": "Irrisorio",
+     "Armi": "fionda",
+     "Peso": "—",
+     "Taglia": "P"
+    }
+   },
+   {
+    "nome": "Razzo di segnalazione",
+    "sezione": "Munizioni",
+    "tipo": "Munizioni",
+    "campi": {
+     "CC": "1",
+     "Quantità": "3",
+     "Valore": "Modico",
+     "Armi": "pistola lanciarazzi",
+     "Peso": "—",
+     "Taglia": "P"
+    }
+   },
+   {
+    "nome": "Cartuccia taser",
+    "sezione": "Munizioni",
+    "tipo": "Munizioni",
+    "campi": {
+     "CC": "2",
+     "Quantità": "3",
+     "Valore": "Ricercato",
+     "Armi": "taser",
+     "Peso": "—",
+     "Taglia": "P"
+    }
+   },
+   {
+    "nome": "Razzo anticarro",
+    "sezione": "Munizioni",
+    "tipo": "Munizioni",
+    "campi": {
+     "CC": "3",
+     "Quantità": "1",
+     "Valore": "Ricercato",
+     "Armi": "lanciarazzi (ex missile 85 mm)",
+     "Peso": "—",
+     "Taglia": "P"
+    }
+   },
+   {
+    "nome": "Colpo da mortaio (60 mm)",
+    "sezione": "Munizioni",
+    "tipo": "Munizioni",
+    "campi": {
+     "CC": "3",
+     "Quantità": "1",
+     "Valore": "Ricercato",
+     "Armi": "mortaio",
+     "Peso": "—",
+     "Taglia": "P"
+    }
+   },
+   {
+    "nome": ".38 Special",
+    "sezione": "Munizioni",
+    "tipo": "Munizioni",
+    "campi": {
+     "CC": "1",
+     "Quantità": "10",
+     "Valore": "Modico",
+     "Armi": "revolver .38",
+     "Peso": "—",
+     "Taglia": "P"
+    }
+   },
+   {
+    "nome": "Piombini",
+    "sezione": "Munizioni",
+    "tipo": "Munizioni",
+    "campi": {
+     "CC": "—",
+     "Quantità": "100",
+     "Valore": "Irrisorio",
+     "Armi": "fucile ad aria compressa",
+     "Peso": "—",
+     "Taglia": "P"
+    }
+   },
+   {
+    "nome": "Chiodi per sparachiodi",
+    "sezione": "Munizioni",
+    "tipo": "Munizioni",
+    "campi": {
+     "CC": "1",
+     "Quantità": "50",
+     "Valore": "Modico",
+     "Armi": "sparachiodi",
+     "Peso": "—",
+     "Taglia": "P"
+    }
+   },
+   {
+    "nome": "Dardi corti",
+    "sezione": "Munizioni",
+    "tipo": "Munizioni",
+    "campi": {
+     "CC": "1",
+     "Quantità": "10",
+     "Valore": "Modico",
+     "Armi": "balestra pistola",
+     "Peso": "—",
+     "Taglia": "P"
+    }
+   },
+   {
+    "nome": "Munizioni ricaricate a mano",
+    "sezione": "Munizioni",
+    "tipo": "Munizioni",
+    "campi": {
+     "CC": "1",
+     "Quantità": "10",
+     "Valore": "Irrisorio",
+     "Armi": "qualsiasi arma da fuoco; Instabile; si fanno con Meccanica e la cassetta degli attrezzi",
+     "Peso": "—",
+     "Taglia": "P"
+    }
+   },
+   {
     "nome": "Benzina o gasolio",
     "sezione": "Carburante",
     "tipo": "Oggetto",
@@ -4896,8 +5444,10 @@
      "Quantità": "5 l (tanica)",
      "Peso": "4",
      "Valore": "Modico",
-     "Note": "un pieno ≈ Costoso"
-    }
+     "Note": "un pieno ≈ Costoso",
+     "Taglia": "G"
+    },
+    "tagliaStimata": true
    },
    {
     "nome": "Bombola di gas (GPL)",
@@ -4908,8 +5458,10 @@
      "Quantità": "1 bombola",
      "Peso": "8",
      "Valore": "Modico",
-     "Note": "fornelli, bruciatore a gas"
-    }
+     "Note": "fornelli, bruciatore a gas",
+     "Taglia": "G"
+    },
+    "tagliaStimata": true
    },
    {
     "nome": "Maschera antigas",
@@ -4919,8 +5471,10 @@
      "CC": "3",
      "Peso": "0,5",
      "Valore": "Ricercato",
-     "Effetto": "annulla i rischi da sostanze nell'aria (fumo, gas, polveri); +5% contro l'irradiamento"
-    }
+     "Effetto": "annulla i rischi da sostanze nell'aria (fumo, gas, polveri); +5% contro l'irradiamento",
+     "Taglia": "M"
+    },
+    "tagliaStimata": true
    },
    {
     "nome": "Filtro per maschera antigas",
@@ -4930,8 +5484,10 @@
      "CC": "2",
      "Peso": "0,5",
      "Valore": "Modico",
-     "Effetto": "dura almeno 5 ore"
-    }
+     "Effetto": "dura almeno 5 ore",
+     "Taglia": "P"
+    },
+    "tagliaStimata": true
    },
    {
     "nome": "Tuta protettiva (NBC)",
@@ -4941,8 +5497,10 @@
      "CC": "2",
      "Peso": "3",
      "Valore": "Costoso",
-     "Effetto": "annulla il contatto con liquidi e sostanze sulla pelle; +20% contro l'irradiamento, non cumulabile con la maschera; le [P] sotto la tuta non sono raggiungibili. Contro il contagio: annulla i fluidi su pelle e ferite coperte, ma non ferma morsi e graffi (cap. 10, §3.1)"
-    }
+     "Effetto": "annulla il contatto con liquidi e sostanze sulla pelle; +20% contro l'irradiamento, non cumulabile con la maschera; le [P] sotto la tuta non sono raggiungibili. Contro il contagio: annulla i fluidi su pelle e ferite coperte, ma non ferma morsi e graffi (cap. 10, §3.1)",
+     "Taglia": "G"
+    },
+    "tagliaStimata": true
    },
    {
     "nome": "Contatore Geiger",
@@ -4952,8 +5510,10 @@
      "CC": "3",
      "Peso": "0,5",
      "Valore": "Ricercato",
-     "Effetto": "rileva e misura le radiazioni: dice il livello di una zona o di un oggetto"
-    }
+     "Effetto": "rileva e misura le radiazioni: dice il livello di una zona o di un oggetto",
+     "Taglia": "M"
+    },
+    "tagliaStimata": true
    },
    {
     "nome": "Dosimetro",
@@ -4963,8 +5523,10 @@
      "CC": "2",
      "Peso": "—",
      "Valore": "Modico",
-     "Effetto": "si porta addosso e segna la dose accumulata: dice se sei contaminato"
-    }
+     "Effetto": "si porta addosso e segna la dose accumulata: dice se sei contaminato",
+     "Taglia": "P"
+    },
+    "tagliaStimata": true
    },
    {
     "nome": "Pillole di ioduro di potassio (10)",
@@ -4974,8 +5536,10 @@
      "CC": "1",
      "Peso": "—",
      "Valore": "Ricercato",
-     "Effetto": "1 pillola protegge la tiroide per 24 ore: +20% ai test di Salute contro l'irradiazione"
-    }
+     "Effetto": "1 pillola protegge la tiroide per 24 ore: +20% ai test di Salute contro l'irradiazione",
+     "Taglia": "P"
+    },
+    "tagliaStimata": true
    },
    {
     "nome": "Grembiule piombato",
@@ -4985,8 +5549,10 @@
      "CC": "2",
      "Peso": "4",
      "Valore": "Ricercato",
-     "Effetto": "da radiologia; copre torso e ventre: +10% contro l'irradiamento, cumulabile con maschera o tuta; AD 1, RES 1"
-    }
+     "Effetto": "da radiologia; copre torso e ventre: +10% contro l'irradiamento, cumulabile con maschera o tuta; AD 1, RES 1",
+     "Taglia": "G"
+    },
+    "tagliaStimata": true
    },
    {
     "nome": "Kit di decontaminazione",
@@ -4996,8 +5562,10 @@
      "CC": "1",
      "Peso": "2",
      "Valore": "Ricercato",
-     "Effetto": "5 utilizzi (sapone, spazzole, teli, sacchi): in 30 minuti toglie la contaminazione da una persona o da un oggetto fino a taglia grande"
-    }
+     "Effetto": "5 utilizzi (sapone, spazzole, teli, sacchi): in 30 minuti toglie la contaminazione da una persona o da un oggetto fino a taglia grande",
+     "Taglia": "M"
+    },
+    "tagliaStimata": true
    },
    {
     "nome": "Radio a pile o a manovella",
@@ -5007,8 +5575,10 @@
      "CC": "2",
      "Peso": "0,5",
      "Valore": "Modico",
-     "Effetto": "ascoltare notiziari e frequenze dei sopravvissuti"
-    }
+     "Effetto": "ascoltare notiziari e frequenze dei sopravvissuti",
+     "Taglia": "M"
+    },
+    "tagliaStimata": true
    },
    {
     "nome": "Walkie-talkie (coppia)",
@@ -5018,8 +5588,10 @@
      "CC": "3",
      "Peso": "0,5",
      "Valore": "Ricercato",
-     "Effetto": "comunicare fino a circa 3 km; batterie piccole"
-    }
+     "Effetto": "comunicare fino a circa 3 km; batterie piccole",
+     "Taglia": "M"
+    },
+    "tagliaStimata": true
    },
    {
     "nome": "Pannello solare pieghevole",
@@ -5029,8 +5601,10 @@
      "CC": "3",
      "Peso": "2",
      "Valore": "Ricercato",
-     "Effetto": "ricarica 4 batterie piccole o un apparecchio in un giorno di sole"
-    }
+     "Effetto": "ricarica 4 batterie piccole o un apparecchio in un giorno di sole",
+     "Taglia": "M"
+    },
+    "tagliaStimata": true
    },
    {
     "nome": "Generatore portatile",
@@ -5040,8 +5614,10 @@
      "CC": "4",
      "Peso": "25",
      "Valore": "Costoso",
-     "Effetto": "corrente per un edificio piccolo; 1 l di benzina = 2 ore; rumore Forte"
-    }
+     "Effetto": "corrente per un edificio piccolo; 1 l di benzina = 2 ore; rumore Forte",
+     "Taglia": "MG"
+    },
+    "tagliaStimata": true
    },
    {
     "nome": "Visore notturno",
@@ -5051,8 +5627,10 @@
      "CC": "4",
      "Peso": "0,5",
      "Valore": "Prezioso",
-     "Effetto": "annulla i malus del buio fino a 50 m; batterie piccole (8 ore)"
-    }
+     "Effetto": "annulla i malus del buio fino a 50 m; batterie piccole (8 ore)",
+     "Taglia": "M"
+    },
+    "tagliaStimata": true
    },
    {
     "nome": "Altoparlante a batteria",
@@ -5062,8 +5640,10 @@
      "CC": "2",
      "Peso": "0,5",
      "Valore": "Modico",
-     "Effetto": "esca rumorosa comandata a distanza (10 m) o a tempo; 8 ore di batteria"
-    }
+     "Effetto": "esca rumorosa comandata a distanza (10 m) o a tempo; 8 ore di batteria",
+     "Taglia": "M"
+    },
+    "tagliaStimata": true
    },
    {
     "nome": "Drone con telecamera",
@@ -5073,8 +5653,10 @@
      "CC": "4",
      "Peso": "1",
      "Valore": "Costoso",
-     "Effetto": "esplora fino a 500 m per 20 minuti, poi va ricaricato; ronzio udibile da vicino"
-    }
+     "Effetto": "esplora fino a 500 m per 20 minuti, poi va ricaricato; ronzio udibile da vicino",
+     "Taglia": "M"
+    },
+    "tagliaStimata": true
    },
    {
     "nome": "Lampada a dinamo",
@@ -5084,8 +5666,10 @@
      "CC": "2",
      "Peso": "0,5",
      "Valore": "Modico",
-     "Effetto": "luce senza batterie: 1 minuto di manovella = 10 minuti di luce"
-    }
+     "Effetto": "luce senza batterie: 1 minuto di manovella = 10 minuti di luce",
+     "Taglia": "M"
+    },
+    "tagliaStimata": true
    },
    {
     "nome": "Torcia frontale",
@@ -5095,7 +5679,65 @@
      "CC": "2",
      "Peso": "—",
      "Valore": "Ricercato",
-     "Effetto": "luce a mani libere; batterie piccole (10 ore)"
+     "Effetto": "luce a mani libere; batterie piccole (10 ore)",
+     "Taglia": "P"
+    },
+    "tagliaStimata": true
+   },
+   {
+    "nome": "Anfetamine",
+    "sezione": "Droghe",
+    "tipo": "Droga",
+    "campi": {
+     "Dose": "pillola",
+     "CC": "2",
+     "Valore": "Ricercato",
+     "Effetto": "2 round con +1 SA e +1 SR; poi 1d4 round con +20% al range di fallimento critico",
+     "Dip.": "10%",
+     "Peso": "—",
+     "Taglia": "P"
+    }
+   },
+   {
+    "nome": "Cocaina",
+    "sezione": "Droghe",
+    "tipo": "Droga",
+    "campi": {
+     "Dose": "bustina",
+     "CC": "3",
+     "Valore": "Ricercato",
+     "Effetto": "24 ore immune alla paura, +10% a Intuito e Sensorialità; poi 24 ore senza sonno, paranoia, -20% Intuito",
+     "Dip.": "15%",
+     "Peso": "—",
+     "Taglia": "P"
+    }
+   },
+   {
+    "nome": "Metanfetamina",
+    "sezione": "Droghe",
+    "tipo": "Droga",
+    "campi": {
+     "Dose": "dose",
+     "CC": "3",
+     "Valore": "Prezioso",
+     "Effetto": "2d4 round: +4 danni in mischia e +5 negli attacchi localizzati a distanza; poi 2d6 round a -30% agli attacchi",
+     "Dip.": "15%",
+     "Peso": "—",
+     "Taglia": "P"
+    }
+   },
+   {
+    "nome": "Steroidi",
+    "sezione": "Droghe",
+    "tipo": "Droga",
+    "campi": {
+     "Dose": "2 siringhe",
+     "CC": "2",
+     "Valore": "Ricercato",
+     "Effetto": "3 ore: gambe +3 m Movimento e +2 danni ai calci, oppure braccia +20% FOR e +2 danni a pugni e mischia; poi 3 lesioni dirette a ogni arto trattato",
+     "Dip.": "5%",
+     "Peso": "—",
+     "Taglia": "P"
     }
    },
    {
@@ -5106,8 +5748,10 @@
      "CC": "2",
      "Peso": "—",
      "Valore": "Ricercato",
-     "Effetto": "antidoto del veleno per topi"
-    }
+     "Effetto": "antidoto del veleno per topi",
+     "Taglia": "P"
+    },
+    "tagliaStimata": true
    },
    {
     "nome": "Atropina (autoiniettore)",
@@ -5117,8 +5761,10 @@
      "CC": "3",
      "Peso": "—",
      "Valore": "Costoso",
-     "Effetto": "annulla il pesticida"
-    }
+     "Effetto": "annulla il pesticida",
+     "Taglia": "P"
+    },
+    "tagliaStimata": true
    },
    {
     "nome": "Siero antiofidico",
@@ -5128,8 +5774,10 @@
      "CC": "3",
      "Peso": "—",
      "Valore": "Costoso",
-     "Effetto": "annulla il veleno di vipera; scade dopo 1 anno senza frigo"
-    }
+     "Effetto": "annulla il veleno di vipera; scade dopo 1 anno senza frigo",
+     "Taglia": "P"
+    },
+    "tagliaStimata": true
    },
    {
     "nome": "Siero antiofidico specifico",
@@ -5139,8 +5787,10 @@
      "CC": "4",
      "Peso": "—",
      "Valore": "Prezioso",
-     "Effetto": "annulla il veleno di serpente esotico (non quello di vipera); solo in zoo, rettilari e grandi ospedali; scade dopo 1 anno senza frigo"
-    }
+     "Effetto": "annulla il veleno di serpente esotico (non quello di vipera); solo in zoo, rettilari e grandi ospedali; scade dopo 1 anno senza frigo",
+     "Taglia": "P"
+    },
+    "tagliaStimata": true
    },
    {
     "nome": "Materiali semplici (gomma, legno, plastica, stoffa, vetro; Res 0-2)",
@@ -5149,8 +5799,10 @@
     "campi": {
      "CC": "1",
      "Peso": "2-8",
-     "Valore": "Modico"
-    }
+     "Valore": "Modico",
+     "Taglia": "G"
+    },
+    "tagliaStimata": true
    },
    {
     "nome": "Materiali complessi (metalli, cemento, ceramica; Res 2-3)",
@@ -5159,8 +5811,10 @@
     "campi": {
      "CC": "2",
      "Peso": "5-20",
-     "Valore": "Modico"
-    }
+     "Valore": "Modico",
+     "Taglia": "G"
+    },
+    "tagliaStimata": true
    },
    {
     "nome": "Kevlar e tessuti tecnici",
@@ -5169,10 +5823,36 @@
     "campi": {
      "CC": "3",
      "Peso": "3",
-     "Valore": "Costoso"
-    }
+     "Valore": "Costoso",
+     "Taglia": "G"
+    },
+    "tagliaStimata": true
    }
   ],
+  "pacchetti": {
+   "Agente di polizia": "pistola semiautomatica 9 mm (2), 10 colpi 9×19 (1), fondina (1), manganello telescopico (1), manette (1), torcia elettrica (2), walkie-talkie (2), cintura con portaoggetti (1), laccio emostatico (1)",
+   "Militare": "fucile d'assalto (4), 10 colpi 5,56×45 (1), gilet tattico (2), coltello (1), kit di pronto soccorso (2), bussola (2)",
+   "Medico o infermiere": "kit chirurgico (4), kit di pronto soccorso (2), antibiotici (2), antidolorifici (1), laccio emostatico (1), stetoscopio (1), marsupio (1)",
+   "Vigile del fuoco o soccorritore": "ascia (2), ignifugo sul torso (6), torcia elettrica (2), kit di pronto soccorso (2)",
+   "Meccanico": "cassetta degli attrezzi (2), chiave inglese (1), piede di porco (2), tanica di benzina 5 l (1), nastro adesivo (1), cuoio sulle braccia (2), torcia elettrica (2), olio lubrificante (1)",
+   "Elettricista o tecnico": "kit da elettricista (2), torcia elettrica (2), radio (1), walkie-talkie (2), cacciavite (1), nastro isolante (1), saldatore a mano (1), pannello solare pieghevole (2)",
+   "Operaio o muratore": "piede di porco (2), martello (1), cassetta degli attrezzi (2), casco (protezioni sulla testa) (2), cuoio sulle braccia (2), corda (1), nastro adesivo (1), badile (1)",
+   "Artigiano": "cassetta degli attrezzi (2), saldatore a mano (1), martello (1), segaccio (1), trapano a mano (1), pistola per colla a caldo (1), nastro adesivo (1), coltello (1), cuoio sul torso (grembiule) (3)",
+   "Contadino o allevatore": "doppietta (4), 10 cartucce cal. 12 (1), coltello (1), corda (1), badile (1), 2 razioni di cibo (2), accendino (1), coperta leggera (1)",
+   "Cacciatore o guardia forestale": "fucile da caccia a otturatore (4), 5 colpi 7,62×51 (1), coltello (1), binocolo (1), bussola (2), accendino (1), sacco a pelo (2). Variante: arco da caccia (2), 20 frecce (2) e tenda piccola (1) al posto di fucile e colpi",
+   "Camionista o corriere": "2 taniche di benzina 5 l (2), mappa stradale (0,5), taccuino (0,5), cassetta degli attrezzi (2), piede di porco (2), torcia elettrica (2), walkie-talkie (2), coperta leggera (1)",
+   "Insegnante o ricercatore": "1 manuale utile (2), kit di pronto soccorso (2), lente d'ingrandimento (1), radio (1), binocolo (1), torcia elettrica (2), bussola (2), taccuino e penna (1)",
+   "Commerciante": "40 sigarette (4), lingotto d'oro (2), alcool 1 l (1), coltello (1), marsupio (1), mazzo di carte (1), torcia elettrica (2)",
+   "Politico o dirigente": "walkie-talkie (2), megafono (1), lingotto d'oro (2), orologio da polso (2), 20 sigarette (2), alcool 1 l (1), ombrello (1), taccuino e penna (1)",
+   "Artista o atleta": "mazza da baseball (2), protezioni sportive sulle braccia (4), borraccia (1), marsupio (1), petardi (1), mazzo di carte (1), razione d'acqua (2)",
+   "Maestro di arti marziali": "bastone (1), spada (2), imbottito sulle gambe (paratibie e cosciali) (4), kit di pronto soccorso (2), borraccia (1), razione d'acqua (2)",
+   "Schermidore o rievocatore storico": "spada (2), cuoio sul torso e sulle braccia (5), elmo (lamiera sulla testa) (2), coltello (1), kit di pronto soccorso (2)",
+   "Buttafuori o guardia giurata": "tirapugni (1), manganello telescopico (1), torcia elettrica (2), walkie-talkie (2), manette (1), cuoio sul torso e sulle braccia (5)",
+   "Macellaio o cuoco": "machete o mannaia (1), coltello (1), antitaglio sulle braccia (4), accendino (1), fornello da campo (1), sale (0,5), pentolino (0,5), 2 razioni di cibo (2), borraccia (1)",
+   "Tiratore sportivo o arciere": "pistola semiautomatica 9 mm (2), 20 colpi 9×19 (2), carabina .22 (2), 20 colpi .22 LR (1), fondina (1), mirino telescopico (2), binocolo (1), borraccia (1). Variante arciere: arco da caccia (2), balestra (4), 30 frecce o dardi (3), coltello (1), binocolo (1), borraccia (1)",
+   "Criminale": "kit da scasso (2), coltello (1), pistola vecchia (1), 10 colpi 9×19 (1), tirapugni (1), tasca nascosta (2), 20 sigarette (2), piede di porco (2)",
+   "Senzatetto": "sacco a pelo (2), coperta leggera (1), coltello (1), accendino (1), tubo di ferro (1), borraccia (1), zaino piccolo in più (1), armatura di fortuna su braccia e torso (2,5), 3 oggetti di spazzatura assortita (1,5)"
+  },
   "armature": [
    {
     "nome": "Armatura di fortuna",
@@ -5185,8 +5865,10 @@
      "Peso": "0,5",
      "Valore": "Irrisorio",
      "Zone tipiche": "braccia, gambe",
-     "Note": "riviste, cartone e nastro adesivo; si fa con Fabbricare in 1 ora; Morbida"
-    }
+     "Note": "riviste, cartone e nastro adesivo; si fa con Fabbricare in 1 ora; Morbida",
+     "Taglia": "P"
+    },
+    "tagliaStimata": true
    },
    {
     "nome": "Cuoio",
@@ -5199,8 +5881,10 @@
      "Peso": "0,5",
      "Valore": "Modico",
      "Zone tipiche": "tutte",
-     "Note": "giubbotto, pantaloni e stivali in pelle; Morbida"
-    }
+     "Note": "giubbotto, pantaloni e stivali in pelle; Morbida",
+     "Taglia": "P"
+    },
+    "tagliaStimata": true
    },
    {
     "nome": "Ignifugo",
@@ -5213,8 +5897,10 @@
      "Peso": "1",
      "Valore": "Ricercato",
      "Zone tipiche": "tutte",
-     "Note": "tenuta da vigile del fuoco; +3 AD contro fuoco e freddo; Morbida"
-    }
+     "Note": "tenuta da vigile del fuoco; +3 AD contro fuoco e freddo; Morbida",
+     "Taglia": "M"
+    },
+    "tagliaStimata": true
    },
    {
     "nome": "Antitaglio",
@@ -5227,8 +5913,10 @@
      "Peso": "0,5",
      "Valore": "Ricercato",
      "Zone tipiche": "braccia, gambe, torso",
-     "Note": "kevlar: guanti e maniche da macellaio, pantaloni da boscaiolo; +5 AD contro taglio; Morbida"
-    }
+     "Note": "kevlar: guanti e maniche da macellaio, pantaloni da boscaiolo; +5 AD contro taglio; Morbida",
+     "Taglia": "P"
+    },
+    "tagliaStimata": true
    },
    {
     "nome": "Protezioni da moto o sportive",
@@ -5241,8 +5929,10 @@
      "Peso": "0,5",
      "Valore": "Ricercato",
      "Zone tipiche": "tutte",
-     "Note": "casco, paraschiena, gomitiere, ginocchiere"
-    }
+     "Note": "casco, paraschiena, gomitiere, ginocchiere",
+     "Taglia": "P"
+    },
+    "tagliaStimata": true
    },
    {
     "nome": "Antisommossa",
@@ -5255,8 +5945,10 @@
      "Peso": "1",
      "Valore": "Ricercato",
      "Zone tipiche": "tutte",
-     "Note": "tenuta della polizia"
-    }
+     "Note": "tenuta della polizia",
+     "Taglia": "M"
+    },
+    "tagliaStimata": true
    },
    {
     "nome": "Lamiera",
@@ -5269,8 +5961,10 @@
      "Peso": "3",
      "Valore": "Ricercato",
      "Zone tipiche": "tutte",
-     "Note": "piastre fatte in casa, lamiere, chiusini; Rumorosa"
-    }
+     "Note": "piastre fatte in casa, lamiere, chiusini; Rumorosa",
+     "Taglia": "G"
+    },
+    "tagliaStimata": true
    },
    {
     "nome": "Antiproiettile",
@@ -5283,8 +5977,10 @@
      "Peso": "2",
      "Valore": "Costoso",
      "Zone tipiche": "testa, torso, ventre",
-     "Note": "giubbotto ed elmetto in kevlar; Morbida (senza piastra balistica)"
-    }
+     "Note": "giubbotto ed elmetto in kevlar; Morbida (senza piastra balistica)",
+     "Taglia": "M"
+    },
+    "tagliaStimata": true
    },
    {
     "nome": "Tuta da artificiere",
@@ -5297,8 +5993,10 @@
      "Peso": "4",
      "Valore": "Prezioso",
      "Zone tipiche": "tutte",
-     "Note": "+5 AD contro esplosioni e fuoco; Rigida, Calda"
-    }
+     "Note": "+5 AD contro esplosioni e fuoco; Rigida, Calda",
+     "Taglia": "G"
+    },
+    "tagliaStimata": true
    },
    {
     "nome": "Abiti da lavoro pesanti",
@@ -5311,8 +6009,10 @@
      "Peso": "0,5",
      "Valore": "Irrisorio",
      "Zone tipiche": "tutte",
-     "Note": "jeans spessi, giacca da lavoro, tuta da meccanico; Morbida"
-    }
+     "Note": "jeans spessi, giacca da lavoro, tuta da meccanico; Morbida",
+     "Taglia": "P"
+    },
+    "tagliaStimata": true
    },
    {
     "nome": "Imbottito",
@@ -5325,8 +6025,10 @@
      "Peso": "0,5",
      "Valore": "Modico",
      "Zone tipiche": "tutte",
-     "Note": "giubbotto imbottito, gambeson da rievocazione; +2 AD contro impatto; Morbida"
-    }
+     "Note": "giubbotto imbottito, gambeson da rievocazione; +2 AD contro impatto; Morbida",
+     "Taglia": "P"
+    },
+    "tagliaStimata": true
    },
    {
     "nome": "Cuoio spesso",
@@ -5339,8 +6041,10 @@
      "Peso": "1",
      "Valore": "Ricercato",
      "Zone tipiche": "tutte",
-     "Note": "cuoio da sella o da moto pesante, cuoio bollito; Morbida"
-    }
+     "Note": "cuoio da sella o da moto pesante, cuoio bollito; Morbida",
+     "Taglia": "M"
+    },
+    "tagliaStimata": true
    },
    {
     "nome": "Gomma e copertoni",
@@ -5353,8 +6057,10 @@
      "Peso": "1",
      "Valore": "Irrisorio",
      "Zone tipiche": "braccia, gambe, torso",
-     "Note": "camere d'aria e copertoni tagliati; +2 AD contro taglio; si fa con Fabbricare; Morbida, Calda"
-    }
+     "Note": "camere d'aria e copertoni tagliati; +2 AD contro taglio; si fa con Fabbricare; Morbida, Calda",
+     "Taglia": "M"
+    },
+    "tagliaStimata": true
    },
    {
     "nome": "Plastica rigida",
@@ -5367,8 +6073,10 @@
      "Peso": "0,5",
      "Valore": "Irrisorio",
      "Zone tipiche": "braccia, gambe",
-     "Note": "bidoni e tubi in PVC tagliati, parastinchi; si fa con Fabbricare; Fragile"
-    }
+     "Note": "bidoni e tubi in PVC tagliati, parastinchi; si fa con Fabbricare; Fragile",
+     "Taglia": "P"
+    },
+    "tagliaStimata": true
    },
    {
     "nome": "Legno",
@@ -5381,8 +6089,10 @@
      "Peso": "1,5",
      "Valore": "Irrisorio",
      "Zone tipiche": "torso, braccia",
-     "Note": "doghe, assi, pannelli legati; si fa con Fabbricare; Rigida"
-    }
+     "Note": "doghe, assi, pannelli legati; si fa con Fabbricare; Rigida",
+     "Taglia": "M"
+    },
+    "tagliaStimata": true
    },
    {
     "nome": "Elmetto da cantiere",
@@ -5395,8 +6105,10 @@
      "Peso": "0,5",
      "Valore": "Modico",
      "Zone tipiche": "testa",
-     "Note": "anche caschetto da speleologia o da arrampicata"
-    }
+     "Note": "anche caschetto da speleologia o da arrampicata",
+     "Taglia": "P"
+    },
+    "tagliaStimata": true
    },
    {
     "nome": "Maglia d'acciaio",
@@ -5409,8 +6121,10 @@
      "Peso": "2,5",
      "Valore": "Costoso",
      "Zone tipiche": "braccia, torso, ventre",
-     "Note": "cotta da rievocazione, guanti e grembiuli da macellaio, tuta antisqualo; +3 AD contro taglio e affondo; Rumorosa"
-    }
+     "Note": "cotta da rievocazione, guanti e grembiuli da macellaio, tuta antisqualo; +3 AD contro taglio e affondo; Rumorosa",
+     "Taglia": "M"
+    },
+    "tagliaStimata": true
    },
    {
     "nome": "Piastre d'acciaio (rievocazione)",
@@ -5423,8 +6137,10 @@
      "Peso": "4",
      "Valore": "Costoso",
      "Zone tipiche": "tutte",
-     "Note": "armatura da combattimento medievale sportivo (HMB); Rumorosa, Rigida"
-    }
+     "Note": "armatura da combattimento medievale sportivo (HMB); Rumorosa, Rigida",
+     "Taglia": "G"
+    },
+    "tagliaStimata": true
    },
    {
     "nome": "Piastra balistica (inserto)",
@@ -5437,8 +6153,10 @@
      "Peso": "3",
      "Valore": "Costoso",
      "Zone tipiche": "solo torso",
-     "Note": "inserto in acciaio o ceramica dentro un giubbotto Antiproiettile; se la RES scende si rompe la piastra e non il giubbotto; Rigida"
-    }
+     "Note": "inserto in acciaio o ceramica dentro un giubbotto Antiproiettile; se la RES scende si rompe la piastra e non il giubbotto; Rigida",
+     "Taglia": "G"
+    },
+    "tagliaStimata": true
    }
   ]
  },
